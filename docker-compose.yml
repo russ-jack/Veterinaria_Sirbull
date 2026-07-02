@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sirbull_backend
+    volumes:
+      - sirbull_backend_data:/app/
+    environment:
+      - DB_URL=postgresql://sirbull_user:sirbull_pass@db:5432/sirbull_db
+      - SECRET_KEY=${SECRET_KEY:-fallback-dev-sirbull-2026}
+    depends_on:
+      db:
+        condition: service_healthy
+    # Expuesto por si se requiere debug, pero el frontend llama a nginx
+    ports:
+      - "8000:8000"
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sirbull_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
+
+  db:
+    image: postgres:15-alpine
+    container_name: sirbull_db
+    environment:
+      - POSTGRES_USER=sirbull_user
+      - POSTGRES_PASSWORD=sirbull_pass
+      - POSTGRES_DB=sirbull_db
+    volumes:
+      - sirbull_pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sirbull_user -d sirbull_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sirbull_backend_data:
+  sirbull_pg_data:
