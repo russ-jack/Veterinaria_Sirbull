@@ -90,6 +90,8 @@ class Proveedor(Base):
     ruc = Column(String, unique=True, index=True)
     nombre = Column(String)
     telefono = Column(String, nullable=True)
+    
+    productos = relationship("Producto", back_populates="proveedor")
 
 class Producto(Base):
     __tablename__ = "productos"
@@ -100,6 +102,9 @@ class Producto(Base):
     precio = Column(Float)
     stock = Column(Integer, default=0)
     stock_minimo = Column(Integer, default=5)
+    proveedor_id = Column(Integer, ForeignKey("proveedores.id"), nullable=True)
+
+    proveedor = relationship("Proveedor", back_populates="productos")
 
 class Venta(Base):
     __tablename__ = "ventas"

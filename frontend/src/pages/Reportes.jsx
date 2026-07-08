@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { useToast } from '../components/ui/ToastProvider'
+import { TableSkeleton } from '../components/ui/Skeleton'
 import api from '../api/axiosConfig'
 import { BarChart2, Calendar, Download, TrendingUp, Package, Users, Activity } from 'lucide-react'
 import { 
@@ -9,8 +11,13 @@ import {
 } from 'recharts'
 import jsPDF from 'jspdf'
 import 'jspdf-autotable'
+import PageHeader from '../components/ui/PageHeader'
+import StatCard from '../components/ui/StatCard'
+import Button from '../components/ui/Button'
+import Input from '../components/ui/Input'
 
 export default function Reportes() {
+  const toast = useToast();
   const [ventas, setVentas] = useState([])
   const [productos, setProductos] = useState([])
   const [citas, setCitas] = useState([])
@@ -33,7 +40,7 @@ export default function Reportes() {
         api.get('/api/reportes/ventas', { params }),
         api.get('/api/reportes/productos', { params }),
         api.get('/api/reportes/citas', { params }),
-        api.get('/api/reportes/demografia') // Demografía es general, no suele filtrarse por fecha
+        api.get('/api/reportes/demografia')
       ])
       
       setVentas(vRes.data)
@@ -51,7 +58,7 @@ export default function Reportes() {
     fetchReportes()
   }, [fechaInicio, fechaFin])
 
-  const COLORS = ['#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe']
+  const COLORS = ['#22d3ee', '#818cf8', '#c084fc', '#f472b6', '#34d399']
 
   const exportPDF = () => {
     const doc = new jsPDF()
@@ -65,7 +72,6 @@ export default function Reportes() {
     doc.text(`Período: ${fechaInicio} a ${fechaFin}`, 14, 38)
     doc.text(`Generado el: ${new Date().toLocaleString()}`, 14, 43)
 
-    // Tabla de Ventas
     const totalVentas = ventas.reduce((acc, curr) => acc + curr.total, 0)
     doc.setFontSize(12)
     doc.text(`Resumen de Ingresos Totales: $${totalVentas.toFixed(2)}`, 14, 53)
@@ -76,10 +82,9 @@ export default function Reportes() {
       body: ventasRows,
       startY: 60,
       theme: 'grid',
-      headStyles: { fillColor: [37, 99, 235] }
+      headStyles: { fillColor: [34, 211, 238] }
     })
 
-    // Tabla Top Productos
     const finalY = doc.lastAutoTable.finalY || 60
     doc.text("Top Productos Más Vendidos", 14, finalY + 15)
     
@@ -89,172 +94,175 @@ export default function Reportes() {
       body: prodRows,
       startY: finalY + 20,
       theme: 'grid',
-      headStyles: { fillColor: [37, 99, 235] }
+      headStyles: { fillColor: [129, 140, 248] }
     })
 
     doc.save(`Reporte_Sirbull_${fechaInicio}_a_${fechaFin}.pdf`)
   }
 
-  return (
-    <div className="space-y-6 relative z-10">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h2 className="text-3xl font-bold text-gray-800 flex items-center">
-            <BarChart2 className="w-8 h-8 mr-3 text-clinical-blue drop-shadow-sm" />
-            Reportes y Analíticas
-          </h2>
-          <p className="text-gray-500 mt-1">Dashboard de inteligencia de negocios</p>
+  const totalVentas = ventas.reduce((acc, curr) => acc + curr.total, 0)
+  const totalCitas = citas.reduce((acc, curr) => acc + curr.cantidad, 0)
+  const citasCompletadas = citas.filter(c => c.estado === 'Completada').reduce((acc, curr) => acc + curr.cantidad, 0)
+  const totalPacientes = demografia.reduce((acc, curr) => acc + curr.cantidad, 0)
+
+  // Custom Tooltip for Recharts to match Dark Theme
+  const CustomTooltip = ({ active, payload, label }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-[#0f0a1c]/90 border border-white/10 p-3 rounded-lg shadow-xl backdrop-blur-md">
+          <p className="text-white font-bold text-sm mb-1">{label}</p>
+          {payload.map((entry, index) => (
+            <p key={index} className="text-sm" style={{ color: entry.color }}>
+              {entry.name}: {entry.name === 'Ingresos' ? '$' : ''}{entry.value}
+            </p>
+          ))}
         </div>
-        
-        <div className="flex flex-wrap items-center gap-3 glass-panel p-2">
-          <div className="flex items-center space-x-2 bg-white/50 rounded-lg px-3 py-1">
-            <Calendar className="w-4 h-4 text-clinical-blue" />
-            <input 
-              type="date" 
-              value={fechaInicio} 
-              onChange={e => setFechaInicio(e.target.value)}
-              className="bg-transparent border-none text-sm font-bold text-gray-700 outline-none"
-            />
-            <span className="text-gray-400">-</span>
-            <input 
-              type="date" 
-              value={fechaFin} 
-              onChange={e => setFechaFin(e.target.value)}
-              className="bg-transparent border-none text-sm font-bold text-gray-700 outline-none"
-            />
-          </div>
-          <button onClick={exportPDF} className="btn-3d flex items-center py-2 px-4 shadow-md">
-            <Download className="w-4 h-4 mr-2" />
-            Exportar PDF
-          </button>
+      )
+    }
+    return null
+  }
+
+  return (
+    <div className="space-y-6 animate-fade-in-up">
+      <PageHeader 
+        title="Reportes y Analíticas" 
+        description="Métricas de rendimiento e ingresos"
+        actions={
+          <Button onClick={exportPDF} variant="primary">
+            <Download className="w-4 h-4 mr-2" /> Exportar PDF
+          </Button>
+        }
+      />
+
+      <div className="bg-[#0f0a1c]/80 backdrop-blur-xl border border-white/5 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row gap-4 items-end z-20 relative">
+        <div className="w-full md:w-auto flex-1">
+          <Input 
+            label="Fecha Inicio"
+            type="date"
+            value={fechaInicio}
+            onChange={(e) => setFechaInicio(e.target.value)}
+          />
+        </div>
+        <div className="w-full md:w-auto flex-1">
+          <Input 
+            label="Fecha Fin"
+            type="date"
+            value={fechaFin}
+            onChange={(e) => setFechaFin(e.target.value)}
+          />
         </div>
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StatCard title="Ingresos Totales" value={`$${totalVentas.toFixed(2)}`} icon={TrendingUp} trend="+12%" color="text-cyan-400" />
+        <StatCard title="Citas Atendidas" value={citasCompletadas} icon={Activity} trend="+5%" color="text-green-400" />
+        <StatCard title="Total Citas" value={totalCitas} icon={Calendar} trend="Estable" color="text-purple-400" />
+        <StatCard title="Pacientes Activos" value={totalPacientes} icon={Users} trend="Creciendo" color="text-blue-400" />
+      </div>
+
       {loading ? (
-        <div className="flex justify-center p-20"><div className="animate-spin rounded-full h-12 w-12 border-b-4 border-clinical-blue drop-shadow-md"></div></div>
+        <TableSkeleton />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           
-          {/* Gráfico 1: Ventas en el tiempo (Area) */}
-          <div className="glass-panel p-6">
-            <h3 className="font-bold text-lg text-gray-800 mb-4 flex items-center drop-shadow-sm">
-              <TrendingUp className="w-5 h-5 mr-2 text-green-500" />
-              Evolución de Ingresos ($)
+          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+              <TrendingUp className="w-5 h-5 mr-2 text-cyan-400" /> Evolución de Ingresos
             </h3>
-            <div className="h-[300px] w-full">
-              {ventas.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-gray-400">Sin datos en este rango</div>
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={ventas} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#2563eb" stopOpacity={0.8}/>
-                        <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                    <XAxis dataKey="fecha" tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} />
-                    <YAxis tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} tickFormatter={(val) => `$${val}`} />
-                    <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                    <Area type="monotone" dataKey="total" stroke="#2563eb" strokeWidth={3} fillOpacity={1} fill="url(#colorTotal)" />
-                  </AreaChart>
-                </ResponsiveContainer>
-              )}
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={ventas}>
+                  <defs>
+                    <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#22d3ee" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#22d3ee" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                  <XAxis dataKey="fecha" stroke="rgba(255,255,255,0.3)" tick={{fill: '#94a3b8', fontSize: 12}} />
+                  <YAxis stroke="rgba(255,255,255,0.3)" tick={{fill: '#94a3b8', fontSize: 12}} tickFormatter={(val) => `$${val}`} />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Area type="monotone" dataKey="total" name="Ingresos" stroke="#22d3ee" strokeWidth={3} fillOpacity={1} fill="url(#colorTotal)" />
+                </AreaChart>
+              </ResponsiveContainer>
             </div>
           </div>
 
-          {/* Gráfico 2: Top Productos (Bar) */}
-          <div className="glass-panel p-6">
-            <h3 className="font-bold text-lg text-gray-800 mb-4 flex items-center drop-shadow-sm">
-              <Package className="w-5 h-5 mr-2 text-indigo-500" />
-              Top 10 Productos Más Vendidos
+          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+              <Package className="w-5 h-5 mr-2 text-purple-400" /> Top Productos Vendidos
             </h3>
-            <div className="h-[300px] w-full">
-              {productos.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-gray-400">Sin datos en este rango</div>
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={productos} layout="vertical" margin={{ top: 0, right: 30, left: 40, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" />
-                    <XAxis type="number" hide />
-                    <YAxis dataKey="nombre" type="category" axisLine={false} tickLine={false} tick={{fill: '#475569', fontSize: 11}} width={120} />
-                    <Tooltip cursor={{fill: 'transparent'}} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                    <Bar dataKey="cantidad" fill="#60a5fa" radius={[0, 4, 4, 0]} barSize={20}>
-                      {productos.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              )}
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={productos} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
+                  <XAxis type="number" stroke="rgba(255,255,255,0.3)" tick={{fill: '#94a3b8', fontSize: 12}} />
+                  <YAxis dataKey="nombre" type="category" stroke="rgba(255,255,255,0.3)" tick={{fill: '#94a3b8', fontSize: 12}} width={120} />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Bar dataKey="cantidad" name="Vendidos" fill="#c084fc" radius={[0, 4, 4, 0]}>
+                    {productos.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
             </div>
           </div>
 
-          {/* Gráfico 3: Citas por Mes (Line) */}
-          <div className="glass-panel p-6">
-            <h3 className="font-bold text-lg text-gray-800 mb-4 flex items-center drop-shadow-sm">
-              <Activity className="w-5 h-5 mr-2 text-orange-500" />
-              Volumen de Citas
+          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+              <Activity className="w-5 h-5 mr-2 text-green-400" /> Estado de Citas Médicas
             </h3>
-            <div className="h-[300px] w-full">
-              {citas.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-gray-400">Sin datos en este rango</div>
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={citas} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                    <XAxis dataKey="mes" tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} />
-                    <YAxis tick={{fill: '#64748b', fontSize: 12}} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                    <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                    <Line type="monotone" dataKey="Completada" stroke="#22c55e" strokeWidth={3} dot={{r: 4, strokeWidth: 2}} />
-                    <Line type="monotone" dataKey="Programada" stroke="#eab308" strokeWidth={3} dot={{r: 4, strokeWidth: 2}} />
-                    <Line type="monotone" dataKey="Cancelada" stroke="#ef4444" strokeWidth={3} dot={{r: 4, strokeWidth: 2}} />
-                  </LineChart>
-                </ResponsiveContainer>
-              )}
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={citas}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={60}
+                    outerRadius={100}
+                    paddingAngle={5}
+                    dataKey="cantidad"
+                    nameKey="estado"
+                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    labelLine={false}
+                  >
+                    {citas.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip content={<CustomTooltip />} />
+                  <Legend wrapperStyle={{ color: '#94a3b8' }} />
+                </PieChart>
+              </ResponsiveContainer>
             </div>
           </div>
 
-          {/* Gráfico 4: Demografía (Pie) */}
-          <div className="glass-panel p-6">
-            <h3 className="font-bold text-lg text-gray-800 mb-4 flex items-center drop-shadow-sm">
-              <Users className="w-5 h-5 mr-2 text-pink-500" />
-              Distribución Demográfica de Pacientes
+          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+              <Users className="w-5 h-5 mr-2 text-blue-400" /> Distribución Demográfica (Especies)
             </h3>
-            <div className="h-[300px] w-full relative">
-              {demografia.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-gray-400">No hay pacientes registrados</div>
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={demografia}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={70}
-                      outerRadius={100}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {demografia.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                      ))}
-                    </Pie>
-                    <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                    <Legend verticalAlign="bottom" height={36} />
-                  </PieChart>
-                </ResponsiveContainer>
-              )}
-              {demografia.length > 0 && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none -mt-8">
-                  <div className="text-center">
-                    <p className="text-3xl font-black text-clinical-blue">{demografia.reduce((a, b) => a + b.value, 0)}</p>
-                    <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Total</p>
-                  </div>
-                </div>
-              )}
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={demografia}
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    dataKey="cantidad"
+                    nameKey="especie"
+                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    labelLine={false}
+                  >
+                    {demografia.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[(index + 2) % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip content={<CustomTooltip />} />
+                </PieChart>
+              </ResponsiveContainer>
             </div>
           </div>
 

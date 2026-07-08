@@ -1,14 +1,22 @@
 import { useState, useEffect } from 'react'
+import { useToast } from '../components/ui/ToastProvider'
+import { TableSkeleton } from '../components/ui/Skeleton'
 import api from '../api/axiosConfig'
-import { Calendar as CalendarIcon, Clock, CheckCircle, XCircle, AlertCircle, Trash2, User, PawPrint } from 'lucide-react'
+import { Calendar as CalendarIcon, Clock, CheckCircle, XCircle, AlertCircle, Trash2, User, PawPrint, Plus } from 'lucide-react'
 import { RoleGate } from '../components/RoleGate'
+import PageHeader from '../components/ui/PageHeader'
+import DataTable from '../components/ui/DataTable'
+import Button from '../components/ui/Button'
+import Modal from '../components/ui/Modal'
+import Input from '../components/ui/Input'
+import StatusBadge from '../components/ui/StatusBadge'
 
 export default function Citas() {
+  const toast = useToast();
   const [citas, setCitas] = useState([])
   const [clientes, setClientes] = useState([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-  
+    
   const [showForm, setShowForm] = useState(false)
   const [newCita, setNewCita] = useState({ mascota_id: '', fecha_hora: '', motivo: '' })
 
@@ -49,8 +57,8 @@ export default function Citas() {
       setShowForm(false)
       fetchCitas()
     } catch (err) {
-      setError("Error al programar la cita. Verifica los datos.")
-      setTimeout(() => setError(null), 3000)
+      toast.error("Error al programar la cita. Verifica los datos.")
+      setTimeout(() => toast.error(null), 3000)
     }
   }
 
@@ -59,8 +67,8 @@ export default function Citas() {
       await api.put(`/api/citas/${id}/estado?estado=${estado}`)
       fetchCitas()
     } catch (err) {
-      setError("Error al actualizar estado.")
-      setTimeout(() => setError(null), 3000)
+      toast.error("Error al actualizar estado.")
+      setTimeout(() => toast.error(null), 3000)
     }
   }
 
@@ -70,8 +78,8 @@ export default function Citas() {
       await api.delete(`/api/citas/${id}`)
       fetchCitas()
     } catch(err) {
-      setError("Error al eliminar la cita.")
-      setTimeout(() => setError(null), 3000)
+      toast.error("Error al eliminar la cita.")
+      setTimeout(() => toast.error(null), 3000)
     }
   }
 
@@ -84,143 +92,139 @@ export default function Citas() {
     return m ? m : { nombre: 'Desconocido', especie: '', propietario_nombre: 'Desconocido' }
   }
 
+  const columns = [
+    { 
+      header: 'Fecha y Hora', 
+      accessor: 'fecha_hora',
+      render: (item) => {
+        const dateObj = new Date(item.fecha_hora)
+        return (
+          <div className="font-bold flex items-center">
+            <Clock className="w-4 h-4 mr-2 text-cyan-400" />
+            {dateObj.toLocaleDateString()} {dateObj.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+          </div>
+        )
+      }
+    },
+    { 
+      header: 'Paciente', 
+      accessor: 'mascota_id',
+      render: (item) => {
+        const mascotaInfo = getMascotaInfo(item.mascota_id)
+        return (
+          <div>
+            <p className="font-bold text-white flex items-center">
+              <PawPrint className="w-3 h-3 mr-1 text-cyan-400" /> {mascotaInfo.nombre} 
+              <span className="text-xs text-slate-500 font-normal ml-1">({mascotaInfo.especie})</span>
+            </p>
+            <p className="text-xs text-slate-400 flex items-center mt-0.5">
+              <User className="w-3 h-3 mr-1" /> Dueño: {mascotaInfo.propietario_nombre}
+            </p>
+          </div>
+        )
+      }
+    },
+    { header: 'Motivo', accessor: 'motivo' },
+    { 
+      header: 'Estado', 
+      accessor: 'estado',
+      render: (item) => <StatusBadge status={item.estado} />
+    },
+    { 
+      header: 'Acciones', 
+      accessor: 'acciones',
+      render: (item) => {
+        const isCompleted = item.estado === 'Completada' || item.estado === 'Completado'
+        const isCancelled = item.estado === 'Cancelada'
+        
+        return (
+          <div className="flex items-center space-x-2">
+            {!isCompleted && !isCancelled && (
+              <>
+                <button onClick={() => updateEstado(item.id, 'Completada')} className="text-green-500 hover:text-green-400 bg-green-500/10 hover:bg-green-500/20 p-2 rounded-xl transition-colors" title="Marcar como Completada">
+                  <CheckCircle className="w-4 h-4" />
+                </button>
+                <button onClick={() => updateEstado(item.id, 'Cancelada')} className="text-orange-500 hover:text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 p-2 rounded-xl transition-colors" title="Cancelar Cita">
+                  <XCircle className="w-4 h-4" />
+                </button>
+              </>
+            )}
+            <RoleGate allowedRoles={['Administrador', 'Veterinario']}>
+              <button onClick={() => handleDeleteCita(item.id)} className="text-red-500 hover:text-red-400 bg-red-500/10 hover:bg-red-500/20 p-2 rounded-xl transition-colors" title="Eliminar Cita">
+                <Trash2 className="w-4 h-4" />
+              </button>
+            </RoleGate>
+          </div>
+        )
+      }
+    }
+  ]
+
   return (
-    <div className="space-y-6 relative z-10">
-      <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-3xl font-bold text-gray-800 flex items-center">
-            <CalendarIcon className="w-8 h-8 mr-3 text-clinical-blue drop-shadow-sm" />
-            Agenda de Citas
-          </h2>
-          <p className="text-gray-500 mt-1">Programación y seguimiento de pacientes</p>
-        </div>
-        <button 
-          onClick={() => setShowForm(!showForm)}
-          className="btn-3d flex items-center"
-        >
-          + Nueva Cita
-        </button>
-      </div>
+    <div className="space-y-6 animate-fade-in-up">
+      <PageHeader 
+        title="Agenda de Citas" 
+        description="Programación y seguimiento de pacientes"
+        actions={
+          <Button onClick={() => setShowForm(true)} variant="primary">
+            <Plus className="w-4 h-4 mr-2" /> Nueva Cita
+          </Button>
+        }
+      />
 
-      {error && (
-        <div className="bg-red-50 text-red-600 p-4 rounded-xl flex items-center border border-red-100 shadow-sm">
-          <AlertCircle className="w-5 h-5 mr-2" />
-          {error}
-        </div>
-      )}
-
-      {showForm && (
-        <div className="glass-panel p-6">
-          <h3 className="text-lg font-bold text-gray-800 mb-4 drop-shadow-sm">Programar Nueva Cita</h3>
-          <form onSubmit={handleCreateCita} className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <select 
-              required
-              value={newCita.mascota_id}
-              onChange={e => setNewCita({...newCita, mascota_id: e.target.value})}
-              className="input-3d"
-            >
-              <option value="">Selecciona un paciente...</option>
-              {allMascotas.map(m => (
-                <option key={m.id} value={m.id}>{m.nombre} (Dueño: {m.propietario_nombre})</option>
-              ))}
-            </select>
+      
+      <Modal isOpen={showForm} onClose={() => setShowForm(false)} title="Programar Nueva Cita" maxWidth="max-w-2xl">
+        <form onSubmit={handleCreateCita} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Paciente</label>
+              <select 
+                required
+                value={newCita.mascota_id}
+                onChange={e => setNewCita({...newCita, mascota_id: e.target.value})}
+                className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 outline-none transition-all"
+              >
+                <option value="" className="bg-slate-900">Selecciona un paciente...</option>
+                {allMascotas.map(m => (
+                  <option key={m.id} value={m.id} className="bg-slate-900">{m.nombre} (Dueño: {m.propietario_nombre})</option>
+                ))}
+              </select>
+            </div>
             
-            <input 
+            <Input 
+              label="Fecha y Hora"
               type="datetime-local" 
               required
               value={newCita.fecha_hora}
               onChange={e => setNewCita({...newCita, fecha_hora: e.target.value})}
-              className="input-3d"
             />
             
-            <input 
-              type="text" 
-              placeholder="Motivo (Ej. Vacunación, Consulta)"
-              required
-              value={newCita.motivo}
-              onChange={e => setNewCita({...newCita, motivo: e.target.value})}
-              className="input-3d"
-            />
-            
-            <div className="md:col-span-3 flex justify-end space-x-2 mt-2">
-              <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-gray-500 hover:text-gray-700 font-medium">Cancelar</button>
-              <button type="submit" className="btn-3d">Agendar Cita</button>
+            <div className="md:col-span-2">
+              <Input 
+                label="Motivo (Ej. Vacunación, Consulta)"
+                type="text" 
+                required
+                value={newCita.motivo}
+                onChange={e => setNewCita({...newCita, motivo: e.target.value})}
+              />
             </div>
-          </form>
-        </div>
-      )}
+          </div>
+          
+          <div className="flex justify-end space-x-3 pt-4">
+            <Button type="button" variant="ghost" onClick={() => setShowForm(false)}>Cancelar</Button>
+            <Button type="submit" variant="primary">Agendar Cita</Button>
+          </div>
+        </form>
+      </Modal>
 
       {loading ? (
-        <div className="flex justify-center p-12"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-clinical-blue"></div></div>
-      ) : citas.length === 0 ? (
-        <div className="glass-panel p-12 text-center text-gray-500">
-          <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-300 drop-shadow-sm" />
-          <p className="text-lg font-medium">No hay citas programadas.</p>
-        </div>
+        <TableSkeleton />
       ) : (
-        <div className="glass-panel overflow-hidden relative z-0">
-          <table className="w-full text-left">
-            <thead className="bg-gray-50/50 text-gray-600 text-sm uppercase tracking-wider">
-              <tr>
-                <th className="p-4">Fecha y Hora</th>
-                <th className="p-4">Paciente</th>
-                <th className="p-4">Motivo</th>
-                <th className="p-4">Estado</th>
-                <th className="p-4 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100/50 text-sm relative">
-              {citas.map((cita) => {
-                const dateObj = new Date(cita.fecha_hora);
-                const isCompleted = cita.estado === 'Completada';
-                const isCancelled = cita.estado === 'Cancelada';
-                const mascotaInfo = getMascotaInfo(cita.mascota_id);
-                
-                return (
-                  <tr key={cita.id} className={`table-row-3d ${isCompleted ? 'bg-green-50/30' : isCancelled ? 'bg-red-50/30' : ''}`}>
-                    <td className="p-4">
-                      <div className="font-bold text-gray-800 flex items-center">
-                        <Clock className="w-4 h-4 mr-2 text-clinical-blue/70" />
-                        {dateObj.toLocaleDateString()} {dateObj.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
-                      </div>
-                    </td>
-                    <td className="p-4">
-                      <p className="font-bold text-gray-800 flex items-center"><PawPrint className="w-3 h-3 mr-1 text-clinical-blue/70" /> {mascotaInfo.nombre} <span className="text-xs text-gray-500 font-normal ml-1">({mascotaInfo.especie})</span></p>
-                      <p className="text-xs text-gray-500 flex items-center mt-0.5"><User className="w-3 h-3 mr-1 text-gray-400" /> Dueño: {mascotaInfo.propietario_nombre}</p>
-                    </td>
-                    <td className="p-4 text-gray-600 font-medium">{cita.motivo}</td>
-                    <td className="p-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
-                        isCompleted ? 'bg-green-100 text-green-800' : 
-                        isCancelled ? 'bg-red-100 text-red-800' : 
-                        'bg-yellow-100 text-yellow-800'
-                      }`}>
-                        {cita.estado}
-                      </span>
-                    </td>
-                    <td className="p-4 text-right space-x-2">
-                      {!isCompleted && !isCancelled && (
-                        <>
-                          <button onClick={() => updateEstado(cita.id, 'Completada')} className="text-green-500 hover:text-green-700 bg-green-50 hover:bg-green-100 p-1.5 rounded-full shadow-inner" title="Marcar como Completada">
-                            <CheckCircle className="w-5 h-5" />
-                          </button>
-                          <button onClick={() => updateEstado(cita.id, 'Cancelada')} className="text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 p-1.5 rounded-full shadow-inner ml-2" title="Cancelar Cita">
-                            <XCircle className="w-5 h-5" />
-                          </button>
-                        </>
-                      )}
-                      <RoleGate allowedRoles={['Administrador', 'Veterinario']}>
-                        <button onClick={() => handleDeleteCita(cita.id)} className="text-gray-400 hover:text-red-600 p-1.5 rounded ml-2 transition-all" title="Eliminar Cita">
-                          <Trash2 className="w-5 h-5" />
-                        </button>
-                      </RoleGate>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+        <DataTable 
+          columns={columns}
+          data={citas}
+          emptyMessage="No hay citas programadas"
+        />
       )}
     </div>
   )

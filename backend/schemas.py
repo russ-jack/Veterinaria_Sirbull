@@ -69,6 +69,9 @@ class RegistroClienteRequest(BaseModel):
     telefono: str
     email: EmailStr
 
+class RecuperarPasswordRequest(BaseModel):
+    email: EmailStr
+
 # --- Cita Schemas ---
 class CitaBase(BaseModel):
     fecha_hora: datetime
@@ -93,6 +96,7 @@ class ProductoBase(BaseModel):
     precio: float
     stock: int
     stock_minimo: int
+    proveedor_id: Optional[int] = None
 
 class ProductoCreate(ProductoBase):
     pass

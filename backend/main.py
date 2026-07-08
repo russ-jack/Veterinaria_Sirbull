@@ -473,3 +473,14 @@ def registrar_cliente(request: schemas.RegistroClienteRequest, db: Session = Dep
     db.add(nuevo_cliente)
     db.commit()
     return {"detail": "Registro exitoso"}
+
+@app.post("/api/recuperar-password")
+def recuperar_password(request: schemas.RecuperarPasswordRequest, db: Session = Depends(get_db)):
+    # Buscamos si existe un cliente con ese email
+    cliente = db.query(models.Cliente).filter(models.Cliente.email == request.email).first()
+    
+    # Práctica recomendada de seguridad: Devolver SIEMPRE el mismo mensaje 
+    # exista o no el email en la BD, para evitar "Account Enumeration".
+    # (Como es mock para la universidad, no enviamos correo real).
+    
+    return {"detail": "Si el correo está registrado, recibirás un enlace de recuperación."}

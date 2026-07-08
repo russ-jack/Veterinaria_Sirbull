@@ -2,13 +2,21 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import api from '../api/axiosConfig'
-import { Shield, Hexagon, ArrowLeft } from 'lucide-react'
+import { Shield, Hexagon, ArrowLeft, Mail, Lock, User } from 'lucide-react'
+import Card from '../components/ui/Card'
+import Button from '../components/ui/Button'
+import Input from '../components/ui/Input'
+import Modal from '../components/ui/Modal'
 
 export default function Login() {
   const [username, setUsername] = useState('admin')
   const [password, setPassword] = useState('admin123')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [showForgotModal, setShowForgotModal] = useState(false)
+  const [forgotEmail, setForgotEmail] = useState('')
+  const [forgotMsg, setForgotMsg] = useState('')
+  const [forgotLoading, setForgotLoading] = useState(false)
   const navigate = useNavigate()
   
   const login = useAuthStore(state => state.login)
@@ -34,6 +42,20 @@ export default function Login() {
       setError('Credenciales incorrectas o acceso denegado.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleForgotSubmit = async (e) => {
+    e.preventDefault()
+    setForgotLoading(true)
+    setForgotMsg('')
+    try {
+      const res = await api.post('/api/recuperar-password', { email: forgotEmail })
+      setForgotMsg(res.data.detail || 'Si el correo está registrado, recibirás un enlace.')
+    } catch (err) {
+      setForgotMsg('Error al procesar la solicitud.')
+    } finally {
+      setForgotLoading(false)
     }
   }
 
@@ -77,7 +99,7 @@ export default function Login() {
         </div>
 
         {/* Login Card matching RegisterModal styling */}
-        <div className="bg-[#0f0a1c] border border-cyan-500/20 rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden">
+        <Card variant="spotlight">
           <div className="px-6 py-5 border-b border-white/5 flex justify-between items-center bg-white/5">
             <h2 className="text-xl font-bold text-white flex items-center tracking-tight">
               <Shield className="w-5 h-5 text-cyan-400 mr-2"/> Iniciar Sesión
@@ -87,27 +109,23 @@ export default function Login() {
           <div className="p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
               
-              <div>
-                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Usuario / ID</label>
-                <input 
-                  type="text" 
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all font-mono"
-                  required
-                />
-              </div>
+              <Input
+                label="Usuario / ID"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+                icon={User}
+              />
               
-              <div>
-                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Contraseña / Passphrase</label>
-                <input 
-                  type="password" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all font-mono tracking-widest"
-                  required
-                />
-              </div>
+              <Input
+                label="Contraseña / Passphrase"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                icon={Lock}
+              />
 
               {error && (
                 <div className="p-3 rounded-lg bg-red-500/10 text-red-400 text-sm font-medium border border-red-500/20 flex items-center">
@@ -116,29 +134,62 @@ export default function Login() {
                 </div>
               )}
 
-              <button 
-                type="submit" 
-                disabled={loading}
-                className="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-extrabold py-3 px-4 rounded-xl transition-all flex justify-center items-center shadow-[0_0_20px_rgba(34,211,238,0.3)] mt-8"
-              >
-                {loading ? (
-                  <div className="flex items-center">
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-slate-900 mr-2"></div>
-                    AUTENTICANDO...
-                  </div>
-                ) : (
-                  'ACCEDER'
-                )}
-              </button>
+              <div className="flex justify-end">
+                <button 
+                  type="button"
+                  onClick={() => setShowForgotModal(true)}
+                  className="text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors outline-none"
+                >
+                  ¿Olvidaste tu contraseña?
+                </button>
+              </div>
+
+              <div className="pt-2">
+                <Button 
+                  type="submit" 
+                  variant="primary" 
+                  className="w-full py-3" 
+                  isLoading={loading}
+                >
+                  ACCEDER
+                </Button>
+              </div>
             </form>
           </div>
-        </div>
+        </Card>
         
         {/* Footer info */}
         <div className="text-center mt-6">
           <p className="text-xs text-slate-600 font-mono">Terminal encriptada de extremo a extremo.</p>
         </div>
       </div>
+
+      {/* Forgot Password Modal */}
+      <Modal isOpen={showForgotModal} onClose={() => setShowForgotModal(false)} title="Recuperar Contraseña">
+        <form onSubmit={handleForgotSubmit} className="space-y-4">
+          <Input 
+            label="Ingresa tu Email"
+            type="email" 
+            required
+            value={forgotEmail}
+            onChange={e => setForgotEmail(e.target.value)}
+            icon={Mail}
+          />
+          {forgotMsg && (
+            <div className="p-3 rounded-lg bg-cyan-500/10 text-cyan-400 text-sm font-medium border border-cyan-500/20">
+              {forgotMsg}
+            </div>
+          )}
+          <div className="flex justify-end space-x-3 pt-4">
+            <Button type="button" variant="ghost" onClick={() => setShowForgotModal(false)}>
+              Cancelar
+            </Button>
+            <Button type="submit" variant="primary" isLoading={forgotLoading}>
+              Recuperar
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   )
 }

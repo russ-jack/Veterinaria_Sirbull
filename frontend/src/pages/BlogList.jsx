@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Hexagon, ArrowLeft, BookOpen, Clock } from 'lucide-react';
 import { blogData } from '../data/blogData';
+import Card from '../components/ui/Card';
 
 export default function BlogList() {
   return (
@@ -42,27 +43,25 @@ export default function BlogList() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {blogData.map((post) => (
-            <Link 
-              to={`/blog/${post.slug}`}
-              key={post.id}
-              className="bg-[#0f0a1c] border border-white/5 rounded-3xl overflow-hidden shadow-xl group hover:border-cyan-500/30 hover:-translate-y-2 transition-all duration-300 flex flex-col"
-            >
-              <div className="h-56 overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a1c] to-transparent z-10"></div>
-                <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              </div>
-              <div className="p-8 flex flex-col flex-grow -mt-10 relative z-20">
-                <div className="flex items-center text-xs font-bold text-cyan-400 uppercase tracking-widest mb-4">
-                  <BookOpen className="w-4 h-4 mr-2" /> Blog <span className="mx-3 text-slate-700">|</span> <Clock className="w-4 h-4 mr-2" /> {post.readTime}
+            <Link to={`/blog/${post.slug}`} key={post.id} className="block group">
+              <Card variant="spotlight" className="h-full flex flex-col p-0 overflow-hidden hover:-translate-y-2 transition-transform duration-500">
+                <div className="h-56 overflow-hidden relative">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a1c] to-transparent z-10"></div>
+                  <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-3 leading-snug group-hover:text-cyan-300 transition-colors">{post.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed flex-grow mb-6">
-                  {post.shortDesc}
-                </p>
-                <div className="flex items-center text-xs text-slate-500 font-mono">
-                  {post.date} • {post.author}
+                <div className="p-8 flex flex-col flex-grow -mt-10 relative z-20">
+                  <div className="flex items-center text-xs font-bold text-cyan-400 uppercase tracking-widest mb-4">
+                    <BookOpen className="w-4 h-4 mr-2" /> Blog <span className="mx-3 text-slate-700">|</span> <Clock className="w-4 h-4 mr-2" /> {post.readTime}
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-3 leading-snug group-hover:text-cyan-300 transition-colors">{post.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed flex-grow mb-6">
+                    {post.shortDesc}
+                  </p>
+                  <div className="flex items-center text-xs text-slate-500 font-mono">
+                    {post.date} • {post.author}
+                  </div>
                 </div>
-              </div>
+              </Card>
             </Link>
           ))}
         </div>

@@ -1,36 +1,51 @@
 import { useState, useEffect } from 'react'
+import { useToast } from '../components/ui/ToastProvider'
+import { TableSkeleton } from '../components/ui/Skeleton'
 import api from '../api/axiosConfig'
-import { ShoppingCart, Search, Plus, Minus, Trash2, Printer, User, Package } from 'lucide-react'
+import { ShoppingCart, Search, Plus, Minus, Trash2, Printer, User, Package, DollarSign } from 'lucide-react'
 import { RoleGate } from '../components/RoleGate'
+import PageHeader from '../components/ui/PageHeader'
+import DataTable from '../components/ui/DataTable'
+import Button from '../components/ui/Button'
+import Modal from '../components/ui/Modal'
+import Input from '../components/ui/Input'
+import StatusBadge from '../components/ui/StatusBadge'
 import jsPDF from 'jspdf'
 import 'jspdf-autotable'
 
 export default function Ventas() {
+  const toast = useToast();
+  const [ventas, setVentas] = useState([])
   const [clientes, setClientes] = useState([])
   const [productos, setProductos] = useState([])
   
+  const [showPOS, setShowPOS] = useState(false)
   const [selectedCliente, setSelectedCliente] = useState('')
   const [metodoPago, setMetodoPago] = useState('Efectivo')
   const [carrito, setCarrito] = useState([])
   const [searchProd, setSearchProd] = useState('')
   
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [ventaExitosa, setVentaExitosa] = useState(null)
+  const [loading, setLoading] = useState(true)
+    
+  const fetchData = async () => {
+    try {
+      setLoading(true)
+      const [ventasRes, cliRes, prodRes] = await Promise.all([
+        api.get('/api/ventas'),
+        api.get('/api/clientes'),
+        api.get('/api/productos')
+      ])
+      setVentas(ventasRes.data)
+      setClientes(cliRes.data)
+      setProductos(prodRes.data)
+    } catch (err) {
+      toast.error("Error al cargar datos del sistema.")
+    } finally {
+      setLoading(false)
+    }
+  }
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [cli, prod] = await Promise.all([
-          api.get('/api/clientes'),
-          api.get('/api/productos')
-        ])
-        setClientes(cli.data)
-        setProductos(prod.data)
-      } catch (err) {
-        setError("Error al cargar datos.")
-      }
-    }
     fetchData()
   }, [])
 
@@ -43,8 +58,8 @@ export default function Ventas() {
     const exists = carrito.find(item => item.producto_id === prod.id)
     if (exists) {
       if (exists.cantidad >= prod.stock) {
-        setError(`Stock máximo de ${prod.nombre} alcanzado.`)
-        setTimeout(() => setError(null), 3000)
+        toast.error(`Stock máximo de ${prod.nombre} alcanzado.`)
+        setTimeout(() => toast.error(null), 3000)
         return
       }
       setCarrito(carrito.map(item => item.producto_id === prod.id ? { ...item, cantidad: item.cantidad + 1 } : item))
@@ -79,7 +94,7 @@ export default function Ventas() {
     doc.setFontSize(10)
     doc.text(`Fecha: ${new Date().toLocaleString()}`, 14, 40)
     doc.text(`Cliente: ${clienteNombre}`, 14, 45)
-    doc.text(`Método de Pago: ${metodoPago}`, 14, 50)
+    doc.text(`Método de Pago: ${ventaData.metodo_pago}`, 14, 50)
     
     const tableColumn = ["Producto", "Cant.", "Precio Unit.", "Subtotal"]
     const tableRows = []
@@ -99,28 +114,27 @@ export default function Ventas() {
       body: tableRows,
       startY: 55,
       theme: 'grid',
-      headStyles: { fillColor: [37, 99, 235] }
+      headStyles: { fillColor: [34, 211, 238] }
     })
 
     const finalY = doc.lastAutoTable.finalY || 55
     doc.setFontSize(12)
     doc.setFont(undefined, 'bold')
-    doc.text(`TOTAL: $${total.toFixed(2)}`, 14, finalY + 10)
+    doc.text(`TOTAL: $${ventaData.total.toFixed(2)}`, 14, finalY + 10)
 
     doc.save(`Recibo_Sirbull_${Date.now()}.pdf`)
   }
 
   const handleCheckout = async () => {
     if (!selectedCliente) {
-      setError("Por favor seleccione un cliente.")
+      toast.error("Por favor seleccione un cliente.")
       return
     }
     if (carrito.length === 0) {
-      setError("El carrito está vacío.")
+      toast.error("El carrito está vacío.")
       return
     }
 
-    setLoading(true)
     try {
       const payload = {
         cliente_id: parseInt(selectedCliente),
@@ -137,152 +151,195 @@ export default function Ventas() {
       const clienteInfo = clientes.find(c => c.id === parseInt(selectedCliente))
       generatePDF(res.data, clienteInfo ? clienteInfo.nombre : 'Consumidor Final')
       
-      setVentaExitosa("¡Venta registrada exitosamente!")
+      toast.success("¡Venta registrada exitosamente!")
       setCarrito([])
       setSelectedCliente('')
+      setShowPOS(false)
       
-      const prodRes = await api.get('/api/productos')
-      setProductos(prodRes.data)
+      fetchData() // refresh all (ventas and stock)
       
-      setTimeout(() => setVentaExitosa(null), 5000)
+      setTimeout(() => toast.success(null), 5000)
     } catch (err) {
-      setError(err.response?.data?.detail || "Error al procesar la venta.")
-      setTimeout(() => setError(null), 5000)
-    } finally {
-      setLoading(false)
+      toast.error(err.response?.data?.detail || "Error al procesar la venta.")
+      setTimeout(() => toast.error(null), 5000)
     }
   }
 
+  const columns = [
+    {
+      header: 'ID / Fecha',
+      accessor: 'fecha',
+      render: (item) => {
+        const date = new Date(item.fecha)
+        return (
+          <div>
+            <p className="font-bold text-white flex items-center">
+              <ShoppingCart className="w-4 h-4 mr-2 text-cyan-400" />
+              VNT-{String(item.id).padStart(4, '0')}
+            </p>
+            <p className="text-xs text-slate-500 mt-1">{date.toLocaleString()}</p>
+          </div>
+        )
+      }
+    },
+    {
+      header: 'Cliente',
+      accessor: 'cliente_id',
+      render: (item) => {
+        const clienteInfo = clientes.find(c => c.id === item.cliente_id)
+        return <span className="font-medium text-slate-300">{clienteInfo ? clienteInfo.nombre : `ID: ${item.cliente_id}`}</span>
+      }
+    },
+    {
+      header: 'Total',
+      accessor: 'total',
+      render: (item) => <span className="font-bold text-cyan-400">${item.total.toFixed(2)}</span>
+    },
+    {
+      header: 'Pago',
+      accessor: 'metodo_pago',
+      render: (item) => <StatusBadge status={item.metodo_pago} />
+    }
+  ]
+
   return (
-    <div className="space-y-6 relative z-10">
-      <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-3xl font-bold text-gray-800 flex items-center">
-            <ShoppingCart className="w-8 h-8 mr-3 text-clinical-blue drop-shadow-sm" />
-            Punto de Venta
-          </h2>
-          <p className="text-gray-500 mt-1">Facturación y venta de productos</p>
-        </div>
-      </div>
+    <div className="space-y-6 animate-fade-in-up">
+      <PageHeader 
+        title="Historial de Ventas" 
+        description="Listado de transacciones y facturación"
+        actions={
+          <RoleGate allowedRoles={['Administrador', 'Recepcionista']}>
+            <Button onClick={() => setShowPOS(true)} variant="primary">
+              <Plus className="w-4 h-4 mr-2" /> Nueva Venta
+            </Button>
+          </RoleGate>
+        }
+      />
 
-      {error && <div className="bg-red-50 text-red-600 p-4 rounded-xl font-bold shadow-sm">{error}</div>}
-      {ventaExitosa && <div className="bg-green-50 text-green-700 p-4 rounded-xl font-bold flex items-center shadow-sm"><Printer className="w-5 h-5 mr-2"/> {ventaExitosa} - El recibo PDF se ha descargado.</div>}
+            
+      {loading ? (
+        <TableSkeleton />
+      ) : (
+        <DataTable 
+          columns={columns}
+          data={ventas}
+          emptyMessage="No hay ventas registradas."
+        />
+      )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* Catálogo de Productos */}
-        <div className="lg:col-span-2 glass-panel p-6 flex flex-col h-[70vh]">
-          <div className="relative mb-4">
-            <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
-            <input 
-              type="text"
-              placeholder="Buscar producto por nombre o código..."
-              value={searchProd}
-              onChange={(e) => setSearchProd(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 input-3d"
-            />
-          </div>
+      {/* POS Modal */}
+      <Modal isOpen={showPOS} onClose={() => setShowPOS(false)} title="Punto de Venta" maxWidth="max-w-6xl">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
-          <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pr-2">
-            {filteredProductos.map(prod => (
-              <div key={prod.id} onClick={() => addToCart(prod)} className="card-3d cursor-pointer flex flex-col justify-between p-4 group">
-                <div>
-                  <div className="text-xs text-clinical-blue font-mono mb-1">{prod.codigo}</div>
-                  <h4 className="font-bold text-gray-800 leading-tight group-hover:text-clinical-accent transition-colors">{prod.nombre}</h4>
-                </div>
-                <div className="mt-4 flex justify-between items-end">
-                  <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full shadow-inner font-bold">Stock: {prod.stock}</span>
-                  <span className="text-lg font-black text-clinical-blue">${prod.precio.toFixed(2)}</span>
-                </div>
-              </div>
-            ))}
-            {filteredProductos.length === 0 && (
-              <div className="col-span-full flex flex-col items-center justify-center text-gray-400 py-12">
-                <Package className="w-12 h-12 mb-2 text-gray-300 drop-shadow-sm" />
-                <p>No se encontraron productos con stock.</p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Panel lateral: Carrito y Checkout */}
-        <div className="lg:col-span-1 glass-panel p-6 flex flex-col h-[70vh]">
-          <h3 className="font-bold text-lg border-b border-gray-200/50 pb-3 mb-4 flex items-center drop-shadow-sm">
-            <User className="w-5 h-5 mr-2 text-clinical-blue" />
-            Datos de Venta
-          </h3>
-          
-          <div className="space-y-4 mb-6">
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">Cliente</label>
-              <select 
-                value={selectedCliente} 
-                onChange={e => setSelectedCliente(e.target.value)}
-                className="w-full input-3d"
-              >
-                <option value="">-- Seleccionar Cliente --</option>
-                {clientes.map(c => <option key={c.id} value={c.id}>{c.nombre} ({c.dni})</option>)}
-              </select>
+          {/* Catálogo de Productos */}
+          <div className="lg:col-span-2 flex flex-col h-[60vh]">
+            <div className="relative mb-4">
+              <Search className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
+              <input 
+                type="text"
+                placeholder="Buscar producto por nombre o código..."
+                value={searchProd}
+                onChange={(e) => setSearchProd(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 bg-black/50 border border-white/10 rounded-xl text-white focus:ring-1 focus:ring-cyan-500 outline-none"
+              />
             </div>
             
-            <div>
-              <label className="text-sm text-gray-600 mb-1 block">Método de Pago</label>
-              <select 
-                value={metodoPago} 
-                onChange={e => setMetodoPago(e.target.value)}
-                className="w-full input-3d"
-              >
-                <option value="Efectivo">Efectivo</option>
-                <option value="Tarjeta">Tarjeta de Crédito / Débito</option>
-                <option value="Transferencia">Transferencia</option>
-              </select>
+            <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pr-2">
+              {filteredProductos.map(prod => (
+                <div key={prod.id} onClick={() => addToCart(prod)} className="bg-[#0f0a1c]/80 border border-white/5 rounded-xl cursor-pointer flex flex-col justify-between p-4 group hover:border-cyan-500/50 transition-colors">
+                  <div>
+                    <div className="text-xs text-cyan-400 font-mono mb-1">{prod.codigo}</div>
+                    <h4 className="font-bold text-white leading-tight group-hover:text-cyan-400 transition-colors">{prod.nombre}</h4>
+                  </div>
+                  <div className="mt-4 flex justify-between items-end">
+                    <span className="text-xs bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded-md font-bold">Stock: {prod.stock}</span>
+                    <span className="text-lg font-black text-white">${prod.precio.toFixed(2)}</span>
+                  </div>
+                </div>
+              ))}
+              {filteredProductos.length === 0 && (
+                <div className="col-span-full flex flex-col items-center justify-center text-slate-500 py-12">
+                  <Package className="w-12 h-12 mb-2 opacity-50" />
+                  <p>No se encontraron productos con stock.</p>
+                </div>
+              )}
             </div>
           </div>
 
-          <h3 className="font-bold text-lg border-b border-gray-200/50 pb-3 mb-4 drop-shadow-sm">Carrito</h3>
-          <div className="flex-1 overflow-y-auto space-y-3 mb-4 pr-1">
-            {carrito.length === 0 ? (
-              <p className="text-gray-400 text-sm text-center mt-8">El carrito está vacío</p>
-            ) : (
-              carrito.map(item => (
-                <div key={item.producto_id} className="flex justify-between items-center bg-white/50 p-2 rounded-xl border border-white shadow-sm hover:scale-[1.02] transition-transform">
-                  <div className="flex-1">
-                    <p className="font-bold text-sm text-gray-800 line-clamp-1">{item.nombre}</p>
-                    <p className="text-xs text-clinical-blue font-bold">${item.precio_unitario.toFixed(2)}</p>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <button onClick={() => updateCartQty(item.producto_id, -1)} className="p-1 bg-gray-200 rounded-full text-gray-600 hover:bg-gray-300 shadow-inner"><Minus className="w-3 h-3" /></button>
-                    <span className="text-sm font-bold w-4 text-center">{item.cantidad}</span>
-                    <button onClick={() => updateCartQty(item.producto_id, 1)} className="p-1 bg-gray-200 rounded-full text-gray-600 hover:bg-gray-300 shadow-inner"><Plus className="w-3 h-3" /></button>
-                    <button onClick={() => removeFromCart(item.producto_id)} className="p-1 text-red-500 hover:bg-red-100 rounded-full ml-1"><Trash2 className="w-4 h-4" /></button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-          
-          <div className="border-t border-gray-200/50 pt-4">
-            <div className="flex justify-between items-center mb-4">
-              <span className="font-bold text-gray-600">Total:</span>
-              <span className="text-3xl font-black text-clinical-blue drop-shadow-sm">${total.toFixed(2)}</span>
+          {/* Panel lateral: Carrito y Checkout */}
+          <div className="lg:col-span-1 flex flex-col h-[60vh] bg-black/20 p-4 rounded-xl border border-white/5">
+            <h3 className="font-bold text-lg border-b border-white/10 pb-3 mb-4 flex items-center text-white">
+              <User className="w-5 h-5 mr-2 text-cyan-400" />
+              Datos de Venta
+            </h3>
+            
+            <div className="space-y-4 mb-6">
+              <div>
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">Cliente</label>
+                <select 
+                  value={selectedCliente} 
+                  onChange={e => setSelectedCliente(e.target.value)}
+                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:ring-1 focus:ring-cyan-500 outline-none"
+                >
+                  <option value="" className="bg-slate-900">-- Seleccionar Cliente --</option>
+                  {clientes.map(c => <option key={c.id} value={c.id} className="bg-slate-900">{c.nombre} ({c.dni})</option>)}
+                </select>
+              </div>
+              
+              <div>
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">Método de Pago</label>
+                <select 
+                  value={metodoPago} 
+                  onChange={e => setMetodoPago(e.target.value)}
+                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:ring-1 focus:ring-cyan-500 outline-none"
+                >
+                  <option value="Efectivo" className="bg-slate-900">Efectivo</option>
+                  <option value="Tarjeta" className="bg-slate-900">Tarjeta de Crédito / Débito</option>
+                  <option value="Transferencia" className="bg-slate-900">Transferencia</option>
+                </select>
+              </div>
             </div>
-            <RoleGate allowedRoles={['Administrador', 'Recepcionista']}>
-              <button 
+
+            <h3 className="font-bold text-lg border-b border-white/10 pb-3 mb-4 text-white">Carrito</h3>
+            <div className="flex-1 overflow-y-auto space-y-3 mb-4 pr-1">
+              {carrito.length === 0 ? (
+                <p className="text-slate-500 text-sm text-center mt-8 italic">El carrito está vacío</p>
+              ) : (
+                carrito.map(item => (
+                  <div key={item.producto_id} className="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5">
+                    <div className="flex-1">
+                      <p className="font-bold text-sm text-white line-clamp-1">{item.nombre}</p>
+                      <p className="text-xs text-cyan-400 font-bold">${item.precio_unitario.toFixed(2)}</p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <button onClick={() => updateCartQty(item.producto_id, -1)} className="p-1 bg-white/10 rounded-lg text-white hover:bg-white/20"><Minus className="w-3 h-3" /></button>
+                      <span className="text-sm font-bold w-4 text-center text-white">{item.cantidad}</span>
+                      <button onClick={() => updateCartQty(item.producto_id, 1)} className="p-1 bg-white/10 rounded-lg text-white hover:bg-white/20"><Plus className="w-3 h-3" /></button>
+                      <button onClick={() => removeFromCart(item.producto_id)} className="p-1 text-red-500 hover:bg-red-500/20 rounded-lg ml-1"><Trash2 className="w-4 h-4" /></button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+            
+            <div className="border-t border-white/10 pt-4">
+              <div className="flex justify-between items-center mb-4">
+                <span className="font-bold text-slate-400">Total:</span>
+                <span className="text-3xl font-black text-cyan-400">${total.toFixed(2)}</span>
+              </div>
+              <Button 
                 onClick={handleCheckout}
-                disabled={loading || carrito.length === 0}
-                className={`w-full py-3 rounded-xl font-bold text-white flex justify-center items-center transition-all shadow-md ${loading || carrito.length === 0 ? 'bg-gray-400 cursor-not-allowed shadow-none' : 'bg-gradient-to-b from-green-500 to-green-600 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-1'}`}
+                disabled={carrito.length === 0}
+                variant="primary"
+                className="w-full flex justify-center py-4"
               >
-                {loading ? 'Procesando...' : (
-                  <>
-                    <Printer className="w-5 h-5 mr-2 drop-shadow-sm" />
-                    Cobrar e Imprimir
-                  </>
-                )}
-              </button>
-            </RoleGate>
+                <DollarSign className="w-5 h-5 mr-2" />
+                Cobrar e Imprimir
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      </Modal>
     </div>
   )
 }

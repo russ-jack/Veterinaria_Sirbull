@@ -4,6 +4,15 @@ import { Hexagon, Calendar, FileText, Lock, PawPrint, ChevronRight, Shield, Stet
 import api from '../api/axiosConfig';
 import { blogData } from '../data/blogData';
 import { useAuthStore } from '../store/authStore';
+import ThreeHero from '../components/ui/ThreeHero';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import Modal from '../components/ui/Modal';
+import Input from '../components/ui/Input';
+import Button from '../components/ui/Button';
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Hardcoded Data for Services and Blog
 const servicesData = [
@@ -80,9 +89,29 @@ export default function Landing() {
   const { isAuthenticated, role } = useAuthStore();
   
   const dashboardLink = role === 'Cliente' ? '/portal' : '/dashboard';
+
+  const containerRef = React.useRef(null);
+
+  useGSAP(() => {
+    // Animación de los servicios
+    gsap.fromTo('.service-card', 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 0.8, 
+        stagger: 0.2,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#servicios',
+          start: 'top 80%',
+        }
+      }
+    );
+  }, { scope: containerRef });
   
   return (
-    <div className="min-h-screen bg-[#06030F] font-sans text-slate-300 relative overflow-x-hidden selection:bg-cyan-500 selection:text-white">
+    <div ref={containerRef} className="min-h-screen bg-[#06030F] font-sans text-slate-300 relative overflow-x-hidden selection:bg-cyan-500 selection:text-white">
       
       {/* Background Video (User's custom background) */}
       <video 
@@ -267,83 +296,12 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Right Column: 3D SVG Asset */}
+          {/* Right Column: 3D Scene Asset */}
           <div className="lg:col-span-5 relative flex justify-center items-center h-[500px]">
             {/* Core glowing orb behind the 3D model */}
             <div className="absolute w-[300px] h-[300px] bg-cyan-500/20 rounded-full blur-[80px] animate-pulse-soft"></div>
             
-            {/* 3D SVG Composite (Simulating the Caduceus with Paw) */}
-            <div className="relative animate-float z-10 preserve-3d w-full h-full flex items-center justify-center">
-              <svg width="400" height="500" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-[0_20px_40px_rgba(34,211,238,0.4)]">
-                <defs>
-                  {/* Metallic Silver Gradient */}
-                  <linearGradient id="silver-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#f8fafc" />
-                    <stop offset="20%" stopColor="#94a3b8" />
-                    <stop offset="50%" stopColor="#e2e8f0" />
-                    <stop offset="80%" stopColor="#64748b" />
-                    <stop offset="100%" stopColor="#cbd5e1" />
-                  </linearGradient>
-                  
-                  {/* Glowing Cyan Gradient */}
-                  <linearGradient id="cyan-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#67e8f9" />
-                    <stop offset="50%" stopColor="#06b6d4" />
-                    <stop offset="100%" stopColor="#0891b2" />
-                  </linearGradient>
-
-                  {/* Drop Shadow Filter for 3D depth */}
-                  <filter id="shadow-3d" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="10" dy="15" stdDeviation="10" floodColor="#000000" floodOpacity="0.6"/>
-                    <feDropShadow dx="-5" dy="-5" stdDeviation="5" floodColor="#ffffff" floodOpacity="0.3"/>
-                  </filter>
-                  
-                  {/* Intense Cyan Glow Filter */}
-                  <filter id="intense-glow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="8" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur"/>
-                      <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <g filter="url(#shadow-3d)">
-                  {/* Central Staff */}
-                  <rect x="185" y="150" width="30" height="300" rx="15" fill="url(#silver-metal)" />
-                  
-                  {/* Top Paw Print Background Base */}
-                  <circle cx="200" cy="120" r="70" fill="url(#silver-metal)" />
-                  
-                  {/* Paw Print Glowing Pads */}
-                  <g filter="url(#intense-glow)">
-                    {/* Main Pad */}
-                    <path d="M200 150 C 180 150, 160 130, 170 100 C 180 80, 220 80, 230 100 C 240 130, 220 150, 200 150 Z" fill="url(#cyan-glow)" />
-                    {/* Toes */}
-                    <ellipse cx="150" cy="80" rx="15" ry="25" fill="url(#cyan-glow)" transform="rotate(-30 150 80)" />
-                    <ellipse cx="180" cy="50" rx="15" ry="25" fill="url(#cyan-glow)" transform="rotate(-10 180 50)" />
-                    <ellipse cx="220" cy="50" rx="15" ry="25" fill="url(#cyan-glow)" transform="rotate(10 220 50)" />
-                    <ellipse cx="250" cy="80" rx="15" ry="25" fill="url(#cyan-glow)" transform="rotate(30 250 80)" />
-                  </g>
-
-                  {/* Metallic Wings (Left) */}
-                  <path d="M120 140 Q 60 140 40 180 Q 80 160 130 170 Z" fill="url(#silver-metal)" />
-                  <path d="M125 155 Q 50 160 30 200 Q 70 180 130 185 Z" fill="url(#silver-metal)" />
-                  
-                  {/* Metallic Wings (Right) */}
-                  <path d="M280 140 Q 340 140 360 180 Q 320 160 270 170 Z" fill="url(#silver-metal)" />
-                  <path d="M275 155 Q 350 160 370 200 Q 330 180 270 185 Z" fill="url(#silver-metal)" />
-
-                  {/* Entwined DNA/Snakes (Abstract 3D Ribbons) */}
-                  <path d="M185 200 C 120 230, 120 270, 185 300 C 250 330, 250 370, 185 400" fill="none" stroke="url(#silver-metal)" strokeWidth="15" strokeLinecap="round" />
-                  <path d="M215 200 C 280 230, 280 270, 215 300 C 150 330, 150 370, 215 400" fill="none" stroke="url(#cyan-glow)" strokeWidth="10" strokeLinecap="round" filter="url(#intense-glow)" />
-                  
-                  {/* Overlay staff segments to create 3D intertwine effect */}
-                  <rect x="185" y="240" width="30" height="20" fill="url(#silver-metal)" />
-                  <rect x="185" y="340" width="30" height="20" fill="url(#silver-metal)" />
-                </g>
-              </svg>
-            </div>
+            <ThreeHero />
           </div>
           
         </div>
@@ -395,7 +353,7 @@ export default function Landing() {
                 <div 
                   key={service.id} 
                   onClick={() => setSelectedItem(service)}
-                  className="bg-[#0f0a1c]/80 backdrop-blur-xl border-t border-l border-white/10 border-r border-b border-black rounded-2xl shadow-[0_10px_40px_rgba(34,211,238,0.02)] p-8 flex items-start group hover:border-cyan-500/50 hover:bg-[#0f0a1c] transition-all duration-300 cursor-pointer"
+                  className="service-card bg-[#0f0a1c]/80 backdrop-blur-xl border-t border-l border-white/10 border-r border-b border-black rounded-2xl shadow-[0_10px_40px_rgba(34,211,238,0.02)] p-8 flex items-start group hover:border-cyan-500/50 hover:bg-[#0f0a1c] transition-all duration-300 cursor-pointer"
                 >
                   <div className="flex-shrink-0 mr-6">
                     <Icon className={`w-12 h-12 ${service.color} group-hover:scale-110 transition-transform ${service.shadow}`} strokeWidth={1.5} />
@@ -493,9 +451,24 @@ export default function Landing() {
 
 // Reusable Expandable Modal for Services and Blog
 function ExpandableModal({ item, onClose }) {
+  const navigate = useNavigate();
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+  const user = useAuthStore(state => state.user);
+
   if (!item) return null;
   const isService = item.type === 'service';
   const Icon = item.icon || null;
+
+  const handleProgramarCita = () => {
+    onClose();
+    if (isAuthenticated && user?.rol === 'Cliente') {
+      navigate('/portal');
+    } else if (isAuthenticated) {
+      navigate('/dashboard');
+    } else {
+      navigate('/login');
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
@@ -541,7 +514,7 @@ function ExpandableModal({ item, onClose }) {
               ))}
             </ul>
 
-            <button onClick={onClose} className="w-full py-4 rounded-xl bg-cyan-500 text-slate-900 font-bold hover:bg-cyan-400 transition-colors shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+            <button onClick={handleProgramarCita} className="w-full py-4 rounded-xl bg-cyan-500 text-slate-900 font-bold hover:bg-cyan-400 transition-colors shadow-[0_0_20px_rgba(34,211,238,0.3)]">
               Cerrar y Programar Cita
             </button>
           </div>
@@ -592,60 +565,87 @@ function RegisterModal({ onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[100] flex items-center justify-center p-4">
-      <div className="bg-[#0f0a1c] border border-cyan-500/20 rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.8)] w-full max-w-lg overflow-hidden animate-modal-bounce">
-        <div className="px-6 py-5 border-b border-white/5 flex justify-between items-center bg-white/5">
-          <h2 className="text-xl font-bold text-white flex items-center tracking-tight">
-            <Shield className="w-5 h-5 text-cyan-400 mr-2"/> Registro de Cliente
-          </h2>
-          <button onClick={onClose} className="text-slate-500 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10">&times;</button>
+    <Modal isOpen={true} onClose={onClose} title="Registro de Cliente" maxWidth="max-w-xl">
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="col-span-2">
+            <Input 
+              label="Nombre Completo"
+              required 
+              type="text" 
+              value={formData.nombre} 
+              onChange={e => setFormData({...formData, nombre: e.target.value})} 
+            />
+          </div>
+          <Input 
+            label="DNI / ID"
+            required 
+            type="text" 
+            value={formData.dni} 
+            onChange={e => setFormData({...formData, dni: e.target.value})} 
+          />
+          <Input 
+            label="Teléfono"
+            required 
+            type="text" 
+            value={formData.telefono} 
+            onChange={e => setFormData({...formData, telefono: e.target.value})} 
+          />
+          <div className="col-span-2">
+            <Input 
+              label="Email"
+              required 
+              type="email" 
+              value={formData.email} 
+              onChange={e => setFormData({...formData, email: e.target.value})} 
+            />
+          </div>
         </div>
-        <div className="p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2">
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Nombre Completo</label>
-                <input required type="text" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all" value={formData.nombre} onChange={e => setFormData({...formData, nombre: e.target.value})} />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">DNI / ID</label>
-                <input required type="text" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all" value={formData.dni} onChange={e => setFormData({...formData, dni: e.target.value})} />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Teléfono</label>
-                <input required type="text" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all" value={formData.telefono} onChange={e => setFormData({...formData, telefono: e.target.value})} />
-              </div>
-              <div className="col-span-2">
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Email</label>
-                <input required type="email" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
-              </div>
-            </div>
-            
-            <div className="border-t border-white/5 pt-5 mt-5">
-              <h3 className="text-xs font-bold text-cyan-500 uppercase tracking-widest mb-4">Credenciales de Acceso</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Usuario</label>
-                  <input required type="text" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all" value={formData.username} onChange={e => setFormData({...formData, username: e.target.value})} />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Contraseña</label>
-                  <input required type="password" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
-                </div>
-              </div>
-            </div>
+        
+        <div className="border-t border-white/5 pt-5 mt-5">
+          <h3 className="text-xs font-bold text-cyan-500 uppercase tracking-widest mb-4">Inventa tus datos para iniciar sesión luego</h3>
+          
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20 flex items-start">
+            <div className="w-2 h-2 rounded-full bg-red-500 animate-ping mr-2 mt-1 flex-shrink-0"></div>
+            ATENCIÓN: Aquí debes inventar un usuario y contraseña NUEVOS para tu cuenta. No introduzcas contraseñas de otros sitios.
+          </div>
 
-            {error && <div className="p-3 rounded-lg bg-red-500/10 text-red-400 text-sm font-medium border border-red-500/20">{error}</div>}
-
-            <div className="flex justify-end space-x-3 pt-6">
-              <button type="button" onClick={onClose} className="px-6 py-2 rounded-xl text-slate-400 font-bold hover:text-white transition-colors">Cancelar</button>
-              <button type="submit" disabled={loading} className="px-6 py-2 rounded-xl bg-cyan-500 text-slate-900 font-bold hover:bg-cyan-400 transition-colors shadow-[0_0_20px_rgba(34,211,238,0.3)]">
-                {loading ? 'Procesando...' : 'Registrar'}
-              </button>
-            </div>
-          </form>
+          <div className="grid grid-cols-2 gap-4">
+            <Input 
+              label="Crea un Usuario (ej. juan123)"
+              required 
+              type="text" 
+              value={formData.username} 
+              onChange={e => setFormData({...formData, username: e.target.value})} 
+            />
+            <Input 
+              label="Inventa una Contraseña"
+              required 
+              type="password" 
+              value={formData.password} 
+              onChange={e => setFormData({...formData, password: e.target.value})} 
+            />
+          </div>
         </div>
-      </div>
-    </div>
+
+        {error && <div className="p-3 rounded-lg bg-red-500/10 text-red-400 text-sm font-medium border border-red-500/20">{error}</div>}
+
+        <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0 pt-6">
+          <button 
+            type="button" 
+            onClick={() => { onClose(); navigate('/login'); }} 
+            className="text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+          >
+            ¿Ya tienes cuenta? Inicia Sesión
+          </button>
+          <div className="flex space-x-3">
+            <Button type="button" variant="ghost" onClick={onClose}>Cancelar</Button>
+            <Button type="submit" variant="primary" isLoading={loading}>
+              Registrar
+            </Button>
+          </div>
+        </div>
+      </form>
+    </Modal>
   );
 }
