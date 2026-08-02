@@ -21,7 +21,7 @@ const getUserFromToken = (token) => {
   }
 };
 
-const initialToken = localStorage.getItem('token') || null;
+const initialToken = typeof window !== 'undefined' ? localStorage.getItem('token') || null : null;
 
 export const useAuthStore = create((set) => ({
   token: initialToken,
@@ -29,11 +29,17 @@ export const useAuthStore = create((set) => ({
   role: getRoleFromToken(initialToken),
   username: getUserFromToken(initialToken),
   login: (token) => {
+    if (!token) return;
     localStorage.setItem('token', token);
-    set({ token, isAuthenticated: true, role: getRoleFromToken(token), username: getUserFromToken(token) });
+    set({
+      token,
+      isAuthenticated: true,
+      role: getRoleFromToken(token),
+      username: getUserFromToken(token),
+    });
   },
   logout: () => {
     localStorage.removeItem('token');
     set({ token: null, isAuthenticated: false, role: null, username: null });
-  }
+  },
 }))

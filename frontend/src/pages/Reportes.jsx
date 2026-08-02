@@ -109,8 +109,8 @@ export default function Reportes() {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-[#0f0a1c]/90 border border-white/10 p-3 rounded-lg shadow-xl backdrop-blur-md">
-          <p className="text-white font-bold text-sm mb-1">{label}</p>
+        <div className="bg-white border border-slate-200 p-3 rounded-lg shadow-xl backdrop-blur-md">
+          <p className="text-slate-900 font-bold text-sm mb-1">{label}</p>
           {payload.map((entry, index) => (
             <p key={index} className="text-sm" style={{ color: entry.color }}>
               {entry.name}: {entry.name === 'Ingresos' ? '$' : ''}{entry.value}
@@ -134,7 +134,7 @@ export default function Reportes() {
         }
       />
 
-      <div className="bg-[#0f0a1c]/80 backdrop-blur-xl border border-white/5 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row gap-4 items-end z-20 relative">
+      <div className="bg-white backdrop-blur-xl border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row gap-4 items-end z-20 relative">
         <div className="w-full md:w-auto flex-1">
           <Input 
             label="Fecha Inicio"
@@ -154,8 +154,8 @@ export default function Reportes() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard title="Ingresos Totales" value={`$${totalVentas.toFixed(2)}`} icon={TrendingUp} trend="+12%" color="text-cyan-400" />
-        <StatCard title="Citas Atendidas" value={citasCompletadas} icon={Activity} trend="+5%" color="text-green-400" />
+        <StatCard title="Ingresos Totales" value={`$${totalVentas.toFixed(2)}`} icon={TrendingUp} trend="+12%" color="text-indigo-600" />
+        <StatCard title="Citas Atendidas" value={citasCompletadas} icon={Activity} trend="+5%" color="text-emerald-600" />
         <StatCard title="Total Citas" value={totalCitas} icon={Calendar} trend="Estable" color="text-purple-400" />
         <StatCard title="Pacientes Activos" value={totalPacientes} icon={Users} trend="Creciendo" color="text-blue-400" />
       </div>
@@ -165,9 +165,9 @@ export default function Reportes() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           
-          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
-            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
-              <TrendingUp className="w-5 h-5 mr-2 text-cyan-400" /> Evolución de Ingresos
+          <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center">
+              <TrendingUp className="w-5 h-5 mr-2 text-indigo-600" /> Evolución de Ingresos
             </h3>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
@@ -188,8 +188,8 @@ export default function Reportes() {
             </div>
           </div>
 
-          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
-            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+          <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center">
               <Package className="w-5 h-5 mr-2 text-purple-400" /> Top Productos Vendidos
             </h3>
             <div className="h-72">
@@ -209,9 +209,9 @@ export default function Reportes() {
             </div>
           </div>
 
-          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
-            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
-              <Activity className="w-5 h-5 mr-2 text-green-400" /> Estado de Citas Médicas
+          <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center">
+              <Activity className="w-5 h-5 mr-2 text-emerald-600" /> Estado de Citas Médicas
             </h3>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
@@ -239,8 +239,8 @@ export default function Reportes() {
             </div>
           </div>
 
-          <div className="bg-[#0f0a1c]/80 border border-white/5 p-6 rounded-2xl shadow-xl">
-            <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+          <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-xl">
+            <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center">
               <Users className="w-5 h-5 mr-2 text-blue-400" /> Distribución Demográfica (Especies)
             </h3>
             <div className="h-72">

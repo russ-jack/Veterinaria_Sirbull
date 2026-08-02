@@ -25,6 +25,15 @@
 }
 
 @layer components {
+  /* Carrusel del equipo: oculta la barra de scroll nativa */
+  .team-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .team-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Glassmorphism Panel */
   .glass-panel {
     @apply bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl;

@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useReducer, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 
 const ToastContext = createContext(null);
@@ -44,19 +43,11 @@ export const ToastProvider = ({ children }) => {
       
       {/* Toast Container */}
       <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none">
-        <AnimatePresence>
-          {toasts.map((t) => (
-            <motion.div
-              key={t.id}
-              initial={{ opacity: 0, y: 50, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-              className="pointer-events-auto"
-            >
-              <ToastItem toast={t} onClose={() => removeToast(t.id)} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
+        {toasts.map((t) => (
+          <div key={t.id} className="pointer-events-auto">
+            <ToastItem toast={t} onClose={() => removeToast(t.id)} />
+          </div>
+        ))}
       </div>
     </ToastContext.Provider>
   );
@@ -64,9 +55,9 @@ export const ToastProvider = ({ children }) => {
 
 const ToastItem = ({ toast, onClose }) => {
   const config = {
-    success: { icon: CheckCircle2, bg: 'bg-green-500/90', border: 'border-green-400' },
-    error: { icon: AlertCircle, bg: 'bg-red-500/90', border: 'border-red-400' },
-    info: { icon: Info, bg: 'bg-cyan-500/90', border: 'border-cyan-400' }
+    success: { icon: CheckCircle2, bg: 'bg-emerald-600', border: 'border-emerald-500' },
+    error: { icon: AlertCircle, bg: 'bg-rose-600', border: 'border-rose-500' },
+    info: { icon: Info, bg: 'bg-indigo-600', border: 'border-indigo-500' }
   };
   
   const { icon: Icon, bg, border } = config[toast.type] || config.info;

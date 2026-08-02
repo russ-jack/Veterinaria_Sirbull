@@ -1,29 +1,25 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 
-export default function PageHeader({ title, description, actions }) {
+export default function PageHeader({ title, description, icon, actions }) {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8"
-    >
-      <div>
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white mb-2">
-          {title}
-        </h1>
-        {description && (
-          <p className="text-slate-400 font-mono text-sm max-w-2xl">
-            {description}
-          </p>
+    <div className="mb-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div className="flex items-center space-x-4">
+          {icon && <div className="w-10 h-10 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center justify-center text-indigo-600">{icon}</div>}
+          <div>
+            <h1 className="mb-1 text-3xl font-bold text-slate-900 tracking-tight">
+              {title}
+            </h1>
+            {description && <p className="text-slate-500 max-w-2xl">{description}</p>}
+          </div>
+        </div>
+        {actions && (
+          <div className="flex items-center gap-2 shrink-0">
+            {actions}
+          </div>
         )}
       </div>
-      
-      {actions && (
-        <div className="flex items-center gap-3">
-          {actions}
-        </div>
-      )}
-    </motion.div>
+      <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+    </div>
   )
 }

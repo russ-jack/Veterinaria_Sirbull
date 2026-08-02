@@ -1,5 +1,4 @@
-import React, { useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import React from 'react'
 
 export default function Card({ 
   children, 
@@ -7,9 +6,9 @@ export default function Card({
   className = '', 
   ...props 
 }) {
-  const cardRef = useRef(null)
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [isHovering, setIsHovering] = useState(false)
+  const cardRef = React.useRef(null)
+  const [mousePosition, setMousePosition] = React.useState({ x: 0, y: 0 })
+  const [isHovering, setIsHovering] = React.useState(false)
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return
@@ -23,13 +22,13 @@ export default function Card({
   const baseStyles = "rounded-3xl border relative overflow-hidden"
   
   const variants = {
-    default: "bg-[#0f0a1c]/80 border-cyan-500/20 shadow-[0_0_50px_rgba(0,0,0,0.5)] backdrop-blur-md",
-    bento: "bg-black/40 border-white/10 hover:border-cyan-500/30 transition-colors duration-500",
-    spotlight: "bg-[#0f0a1c] border-white/5",
+    default: "bg-white border-slate-100 shadow-sm",
+    bento: "bg-white border-slate-100 hover:border-indigo-200 transition-colors duration-500 shadow-sm",
+    spotlight: "bg-white border-slate-100 shadow-sm",
   }
 
   return (
-    <motion.div
+    <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovering(true)}
@@ -42,13 +41,13 @@ export default function Card({
           className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition duration-300"
           style={{
             opacity: isHovering ? 1 : 0,
-            background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(34,211,238,0.1), transparent 40%)`,
+            background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(99,102,241,0.06), transparent 40%)`,
           }}
         />
       )}
       <div className="relative z-10 h-full w-full">
         {children}
       </div>
-    </motion.div>
+    </div>
   )
 }

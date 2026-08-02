@@ -33,11 +33,11 @@ export default function Auditoria() {
 
   const getActionColor = (accion) => {
     switch (accion) {
-      case 'POST': return 'bg-green-500/10 text-green-400 border border-green-500/20';
-      case 'PUT': return 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
-      case 'DELETE': return 'bg-red-500/10 text-red-400 border border-red-500/20';
-      case 'LOGIN': return 'bg-purple-500/10 text-purple-400 border border-purple-500/20';
-      default: return 'bg-white/5 text-slate-400 border border-white/10';
+      case 'POST': return 'bg-emerald-50 text-emerald-600 border border-emerald-200';
+      case 'PUT': return 'bg-indigo-50 text-indigo-600 border border-indigo-200';
+      case 'DELETE': return 'bg-rose-50 text-rose-600 border border-rose-200';
+      case 'LOGIN': return 'bg-violet-50 text-violet-600 border border-violet-200';
+      default: return 'bg-slate-50 text-slate-400 border border-slate-200';
     }
   };
 
@@ -45,18 +45,18 @@ export default function Auditoria() {
     {
       header: 'ID',
       accessor: 'id',
-      render: (item) => <span className="text-cyan-400/70 font-mono text-xs">#{item.id}</span>
+      render: (item) => <span className="text-indigo-600/70 font-mono text-xs">#{item.id}</span>
     },
     {
       header: 'Fecha / Hora',
       accessor: 'timestamp',
-      render: (item) => <span className="text-slate-300">{new Date(item.timestamp).toLocaleString()}</span>
+      render: (item) => <span className="text-slate-600">{new Date(item.timestamp).toLocaleString()}</span>
     },
     {
       header: 'Usuario ID',
       accessor: 'usuario_id',
       render: (item) => (
-        <span className="font-bold text-white">
+        <span className="font-bold text-slate-900">
           {item.usuario_id ? item.usuario_id : 'Sistema/Anónimo'}
         </span>
       )
@@ -74,7 +74,7 @@ export default function Auditoria() {
       header: 'Endpoint',
       accessor: 'endpoint',
       render: (item) => (
-        <span className="font-mono text-xs text-cyan-400 max-w-[200px] truncate block" title={item.endpoint}>
+        <span className="font-mono text-xs text-indigo-600 max-w-[200px] truncate block" title={item.endpoint}>
           {item.endpoint}
         </span>
       )

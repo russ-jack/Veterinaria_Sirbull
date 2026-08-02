@@ -1,5 +1,4 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 
 export default function Button({ 
   children, 
@@ -12,11 +11,15 @@ export default function Button({
   const baseStyles = "inline-flex items-center justify-center font-bold rounded-xl transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
   
   const variants = {
-    primary: "bg-cyan-500 hover:bg-cyan-400 text-slate-900 shadow-[0_0_20px_rgba(34,211,238,0.3)] hover:shadow-[0_0_30px_rgba(34,211,238,0.5)]",
-    secondary: "bg-slate-800 hover:bg-slate-700 text-white border border-white/10",
-    ghost: "bg-transparent hover:bg-white/5 text-slate-300 hover:text-white",
-    danger: "bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 hover:border-red-500/40",
-    success: "bg-green-500/10 hover:bg-green-500/20 text-green-400 border border-green-500/20"
+    primary: "bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow-md hover:shadow-indigo-600/20",
+    secondary: "bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 shadow-sm",
+    ghost: "bg-transparent hover:bg-slate-100 text-slate-500 hover:text-slate-900",
+    danger: "bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 hover:border-rose-300",
+    success: "bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 hover:border-emerald-300",
+    "3d": "bg-gradient-to-b from-indigo-500 to-indigo-600 shadow-[0_4px_14px_0_rgb(99,102,241,0.35)] hover:shadow-[0_6px_20px_rgba(99,102,241,0.25)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-inner text-white rounded-xl transition-all duration-200 font-bold px-4 py-2",
+    "3d-danger": "bg-gradient-to-b from-rose-500 to-rose-600 shadow-[0_4px_14px_0_rgb(244,63,94,0.35)] hover:shadow-[0_6px_20px_rgba(244,63,94,0.25)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-inner text-white rounded-xl transition-all duration-200 font-bold px-4 py-2",
+    "3d-success": "bg-gradient-to-b from-emerald-500 to-emerald-600 shadow-[0_4px_14px_0_rgb(16,185,129,0.35)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.25)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-inner text-white rounded-xl transition-all duration-200 font-bold px-4 py-2",
+    "3d-secondary": "bg-gradient-to-b from-white to-slate-50 border border-slate-200 shadow-[0_4px_14px_0_rgb(0,0,0,0.04)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-inner text-slate-700 rounded-xl transition-all duration-200 font-bold px-4 py-2"
   }
 
   const sizes = {
@@ -26,10 +29,9 @@ export default function Button({
   }
 
   return (
-    <motion.button
-      whileHover={{ scale: props.disabled || isLoading ? 1 : 1.02 }}
-      whileTap={{ scale: props.disabled || isLoading ? 1 : 0.98 }}
-      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+    <button
+      type="button"
+      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`} 
       disabled={isLoading || props.disabled}
       {...props}
     >
@@ -41,6 +43,6 @@ export default function Button({
       ) : (
         children
       )}
-    </motion.button>
+    </button>
   )
 }

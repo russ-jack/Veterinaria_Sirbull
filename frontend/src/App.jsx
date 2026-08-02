@@ -18,7 +18,6 @@ import BlogPost from './pages/BlogPost'
 import StoreList from './pages/StoreList'
 import Dashboard from './pages/Dashboard'
 import { RoleGate } from './components/RoleGate'
-import { AnimatePresence } from 'framer-motion'
 import { ToastProvider } from './components/ui/ToastProvider'
 import PageTransition from './components/ui/PageTransition'
 
@@ -27,7 +26,7 @@ function Layout({ children }) {
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   
-  const isActive = (path) => location.pathname === path ? "bg-white/10 text-cyan-400" : "hover:bg-white/5 text-slate-300";
+  const isActive = (path) => location.pathname === path ? "bg-indigo-50 text-indigo-700" : "hover:bg-slate-100 text-slate-600";
 
   // Auto-close sidebar on mobile when route changes
   useEffect(() => {
@@ -35,12 +34,12 @@ function Layout({ children }) {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex relative bg-[#06030F] selection:bg-cyan-500 selection:text-white">
+    <div className="min-h-screen flex relative bg-slate-50 selection:bg-indigo-500 selection:text-white">
       
       {/* Mobile Top Bar */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[#0f0a1c]/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-4 z-40">
-        <h1 className="text-xl font-bold text-cyan-400 tracking-wider">SIRBULL PET</h1>
-        <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="text-slate-300 p-2">
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 flex items-center justify-between px-4 z-40">
+        <h1 className="text-xl font-bold text-indigo-600 tracking-wider">SIRBULL PET</h1>
+        <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="text-slate-600 p-2">
           {isSidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
@@ -48,15 +47,15 @@ function Layout({ children }) {
       {/* Sidebar Overlay for Mobile */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
-      <aside className={`fixed lg:static top-0 left-0 bottom-0 w-64 bg-[#0f0a1c] lg:bg-[#0f0a1c]/80 backdrop-blur-2xl border-r border-white/5 shadow-2xl text-white p-6 flex flex-col z-50 transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+      <aside className={`fixed lg:static top-0 left-0 bottom-0 w-64 bg-white lg:bg-white/80 backdrop-blur-2xl border-r border-slate-200 shadow-sm text-slate-700 p-6 flex flex-col z-50 transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div className="flex justify-between items-center mb-8 hidden lg:flex">
-          <h1 className="text-2xl font-bold text-cyan-400 tracking-wider uppercase">Sirbull Pet</h1>
+          <h1 className="text-2xl font-bold text-indigo-600 tracking-wider uppercase">Sirbull Pet</h1>
         </div>
         <nav className="flex-1 space-y-2 overflow-y-auto pr-2">
           <Link to="/dashboard" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/dashboard')}`}>
@@ -88,14 +87,14 @@ function Layout({ children }) {
             </Link>
           </RoleGate>
         </nav>
-        <div className="mt-4 pt-6 border-t border-white/10 flex items-center justify-between">
+        <div className="mt-4 pt-6 border-t border-slate-100 flex items-center justify-between">
           <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Panel Staff</p>
           <button 
             onClick={() => {
               useAuthStore.getState().logout()
               window.location.href = '/'
             }}
-            className="p-2 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+            className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
             title="Cerrar sesión"
           >
             <LogOut className="w-5 h-5" />
@@ -106,7 +105,7 @@ function Layout({ children }) {
       {/* Main Content Area */}
       <main className="flex-1 lg:p-8 pt-20 p-4 lg:pt-8 h-screen overflow-y-auto relative">
         {/* Background Ambient Effect for the entire dashboard */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
         {children}
       </main>
     </div>
@@ -118,71 +117,69 @@ function ProtectedRoute({ children }) {
   return isAuthenticated ? children : <Navigate to="/login" />;
 }
 
-// Router Component to use location in AnimatePresence
+// Router Component
 function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
-        <Route path="/" element={<PageTransition><Landing /></PageTransition>} />
-        <Route path="/blog" element={<PageTransition><BlogList /></PageTransition>} />
-        <Route path="/blog/:slug" element={<PageTransition><BlogPost /></PageTransition>} />
-        <Route path="/tienda" element={<PageTransition><StoreList /></PageTransition>} />
-        
-        <Route path="/portal" element={
-          <ProtectedRoute>
-            <RoleGate allowedRoles={['Cliente']}>
-              <PageTransition><PortalCliente /></PageTransition>
-            </RoleGate>
-          </ProtectedRoute>
-        } />
-        
-        <Route path="/dashboard" element={
-          <ProtectedRoute>
-            <RoleGate allowedRoles={['Administrador', 'Veterinario', 'Recepcionista']}>
-              <Layout><PageTransition><Dashboard /></PageTransition></Layout>
-            </RoleGate>
-          </ProtectedRoute>
-        } />
-        <Route path="/clientes" element={
-          <ProtectedRoute>
-            <Layout><PageTransition><Clientes /></PageTransition></Layout>
-          </ProtectedRoute>
-        } />
-        <Route path="/citas" element={
-          <ProtectedRoute>
-            <Layout><PageTransition><Citas /></PageTransition></Layout>
-          </ProtectedRoute>
-        } />
-        <Route path="/historial" element={
-          <ProtectedRoute>
-            <Layout><PageTransition><Historial /></PageTransition></Layout>
-          </ProtectedRoute>
-        } />
-        <Route path="/inventario" element={
-          <ProtectedRoute>
-            <Layout><PageTransition><Inventario /></PageTransition></Layout>
-          </ProtectedRoute>
-        } />
-        <Route path="/ventas" element={
-          <ProtectedRoute>
-            <Layout><PageTransition><Ventas /></PageTransition></Layout>
-          </ProtectedRoute>
-        } />
-        <Route path="/reportes" element={
-          <ProtectedRoute>
-            <Layout><PageTransition><Reportes /></PageTransition></Layout>
-          </ProtectedRoute>
-        } />
-        <Route path="/auditoria" element={
-          <ProtectedRoute>
-            <Layout><PageTransition><Auditoria /></PageTransition></Layout>
-          </ProtectedRoute>
-        } />
-      </Routes>
-    </AnimatePresence>
+    <Routes location={location}>
+      <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+      <Route path="/" element={<PageTransition><Landing /></PageTransition>} />
+      <Route path="/blog" element={<PageTransition><BlogList /></PageTransition>} />
+      <Route path="/blog/:slug" element={<PageTransition><BlogPost /></PageTransition>} />
+      <Route path="/tienda" element={<PageTransition><StoreList /></PageTransition>} />
+
+      <Route path="/portal" element={
+        <ProtectedRoute>
+          <RoleGate allowedRoles={['Cliente']}>
+            <PageTransition><PortalCliente /></PageTransition>
+          </RoleGate>
+        </ProtectedRoute>
+      } />
+
+      <Route path="/dashboard" element={
+        <ProtectedRoute>
+          <RoleGate allowedRoles={['Administrador', 'Veterinario', 'Recepcionista']}>
+            <Layout><PageTransition><Dashboard /></PageTransition></Layout>
+          </RoleGate>
+        </ProtectedRoute>
+      } />
+      <Route path="/clientes" element={
+        <ProtectedRoute>
+          <Layout><PageTransition><Clientes /></PageTransition></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/citas" element={
+        <ProtectedRoute>
+          <Layout><PageTransition><Citas /></PageTransition></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/historial" element={
+        <ProtectedRoute>
+          <Layout><PageTransition><Historial /></PageTransition></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/inventario" element={
+        <ProtectedRoute>
+          <Layout><PageTransition><Inventario /></PageTransition></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/ventas" element={
+        <ProtectedRoute>
+          <Layout><PageTransition><Ventas /></PageTransition></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/reportes" element={
+        <ProtectedRoute>
+          <Layout><PageTransition><Reportes /></PageTransition></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/auditoria" element={
+        <ProtectedRoute>
+          <Layout><PageTransition><Auditoria /></PageTransition></Layout>
+        </ProtectedRoute>
+      } />
+    </Routes>
   );
 }
 

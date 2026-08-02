@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default function Skeleton({ className = "", variant = "rect" }) {
-  const baseClasses = "animate-pulse bg-slate-800/50 border border-white/5";
+  const baseClasses = "animate-pulse bg-slate-200/60 border border-slate-100";
   
   const variants = {
     rect: "rounded-xl",
@@ -17,8 +17,8 @@ export default function Skeleton({ className = "", variant = "rect" }) {
 // Skeleton structure for Tables
 export function TableSkeleton({ rows = 5, columns = 4 }) {
   return (
-    <div className="w-full bg-[#0f0a1c]/50 rounded-2xl border border-white/5 p-4 overflow-hidden shadow-sm">
-      <div className="flex border-b border-white/10 pb-4 mb-4">
+    <div className="w-full bg-white rounded-2xl border border-slate-100 p-4 overflow-hidden shadow-sm">
+      <div className="flex border-b border-slate-100 pb-4 mb-4">
         {Array(columns).fill(0).map((_, i) => (
           <Skeleton key={`h-${i}`} variant="text" className="h-5 w-24 mx-4 flex-1" />
         ))}
@@ -27,7 +27,7 @@ export function TableSkeleton({ rows = 5, columns = 4 }) {
         {Array(rows).fill(0).map((_, i) => (
           <div key={`r-${i}`} className="flex items-center space-x-4">
             {Array(columns).fill(0).map((_, j) => (
-              <Skeleton key={`c-${i}-${j}`} variant="rect" className="h-8 flex-1 bg-white/5 border-none" />
+              <Skeleton key={`c-${i}-${j}`} variant="rect" className="h-8 flex-1 bg-slate-100/70 border-none" />
             ))}
           </div>
         ))}

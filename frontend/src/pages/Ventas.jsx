@@ -173,8 +173,8 @@ export default function Ventas() {
         const date = new Date(item.fecha)
         return (
           <div>
-            <p className="font-bold text-white flex items-center">
-              <ShoppingCart className="w-4 h-4 mr-2 text-cyan-400" />
+            <p className="font-bold text-slate-900 flex items-center">
+              <ShoppingCart className="w-4 h-4 mr-2 text-indigo-600" />
               VNT-{String(item.id).padStart(4, '0')}
             </p>
             <p className="text-xs text-slate-500 mt-1">{date.toLocaleString()}</p>
@@ -187,13 +187,13 @@ export default function Ventas() {
       accessor: 'cliente_id',
       render: (item) => {
         const clienteInfo = clientes.find(c => c.id === item.cliente_id)
-        return <span className="font-medium text-slate-300">{clienteInfo ? clienteInfo.nombre : `ID: ${item.cliente_id}`}</span>
+        return <span className="font-medium text-slate-600">{clienteInfo ? clienteInfo.nombre : `ID: ${item.cliente_id}`}</span>
       }
     },
     {
       header: 'Total',
       accessor: 'total',
-      render: (item) => <span className="font-bold text-cyan-400">${item.total.toFixed(2)}</span>
+      render: (item) => <span className="font-bold text-indigo-600">${item.total.toFixed(2)}</span>
     },
     {
       header: 'Pago',
@@ -240,20 +240,20 @@ export default function Ventas() {
                 placeholder="Buscar producto por nombre o código..."
                 value={searchProd}
                 onChange={(e) => setSearchProd(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-black/50 border border-white/10 rounded-xl text-white focus:ring-1 focus:ring-cyan-500 outline-none"
+                className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:ring-1 focus:ring-indigo-500 outline-none"
               />
             </div>
             
             <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pr-2">
               {filteredProductos.map(prod => (
-                <div key={prod.id} onClick={() => addToCart(prod)} className="bg-[#0f0a1c]/80 border border-white/5 rounded-xl cursor-pointer flex flex-col justify-between p-4 group hover:border-cyan-500/50 transition-colors">
+                <div key={prod.id} onClick={() => addToCart(prod)} className="bg-white border border-slate-100 rounded-xl cursor-pointer flex flex-col justify-between p-4 group hover:border-indigo-300 transition-colors">
                   <div>
-                    <div className="text-xs text-cyan-400 font-mono mb-1">{prod.codigo}</div>
-                    <h4 className="font-bold text-white leading-tight group-hover:text-cyan-400 transition-colors">{prod.nombre}</h4>
+                    <div className="text-xs text-indigo-600 font-mono mb-1">{prod.codigo}</div>
+                    <h4 className="font-bold text-slate-900 leading-tight group-hover:text-indigo-600 transition-colors">{prod.nombre}</h4>
                   </div>
                   <div className="mt-4 flex justify-between items-end">
-                    <span className="text-xs bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded-md font-bold">Stock: {prod.stock}</span>
-                    <span className="text-lg font-black text-white">${prod.precio.toFixed(2)}</span>
+                    <span className="text-xs bg-indigo-50 text-indigo-600 px-2 py-1 rounded-md font-bold">Stock: {prod.stock}</span>
+                    <span className="text-lg font-black text-slate-900">${prod.precio.toFixed(2)}</span>
                   </div>
                 </div>
               ))}
@@ -267,9 +267,9 @@ export default function Ventas() {
           </div>
 
           {/* Panel lateral: Carrito y Checkout */}
-          <div className="lg:col-span-1 flex flex-col h-[60vh] bg-black/20 p-4 rounded-xl border border-white/5">
-            <h3 className="font-bold text-lg border-b border-white/10 pb-3 mb-4 flex items-center text-white">
-              <User className="w-5 h-5 mr-2 text-cyan-400" />
+          <div className="lg:col-span-1 flex flex-col h-[60vh] bg-white p-4 rounded-xl border border-slate-100">
+            <h3 className="font-bold text-lg border-b border-slate-200 pb-3 mb-4 flex items-center text-slate-900">
+              <User className="w-5 h-5 mr-2 text-indigo-600" />
               Datos de Venta
             </h3>
             
@@ -279,10 +279,10 @@ export default function Ventas() {
                 <select 
                   value={selectedCliente} 
                   onChange={e => setSelectedCliente(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:ring-1 focus:ring-cyan-500 outline-none"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-slate-900 focus:ring-1 focus:ring-indigo-500 outline-none"
                 >
-                  <option value="" className="bg-slate-900">-- Seleccionar Cliente --</option>
-                  {clientes.map(c => <option key={c.id} value={c.id} className="bg-slate-900">{c.nombre} ({c.dni})</option>)}
+                  <option value="" className="bg-white">-- Seleccionar Cliente --</option>
+                  {clientes.map(c => <option key={c.id} value={c.id} className="bg-white">{c.nombre} ({c.dni})</option>)}
                 </select>
               </div>
               
@@ -291,41 +291,41 @@ export default function Ventas() {
                 <select 
                   value={metodoPago} 
                   onChange={e => setMetodoPago(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:ring-1 focus:ring-cyan-500 outline-none"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-slate-900 focus:ring-1 focus:ring-indigo-500 outline-none"
                 >
-                  <option value="Efectivo" className="bg-slate-900">Efectivo</option>
-                  <option value="Tarjeta" className="bg-slate-900">Tarjeta de Crédito / Débito</option>
-                  <option value="Transferencia" className="bg-slate-900">Transferencia</option>
+                  <option value="Efectivo" className="bg-white">Efectivo</option>
+                  <option value="Tarjeta" className="bg-white">Tarjeta de Crédito / Débito</option>
+                  <option value="Transferencia" className="bg-white">Transferencia</option>
                 </select>
               </div>
             </div>
 
-            <h3 className="font-bold text-lg border-b border-white/10 pb-3 mb-4 text-white">Carrito</h3>
+            <h3 className="font-bold text-lg border-b border-slate-200 pb-3 mb-4 text-slate-900">Carrito</h3>
             <div className="flex-1 overflow-y-auto space-y-3 mb-4 pr-1">
               {carrito.length === 0 ? (
                 <p className="text-slate-500 text-sm text-center mt-8 italic">El carrito está vacío</p>
               ) : (
                 carrito.map(item => (
-                  <div key={item.producto_id} className="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5">
+                  <div key={item.producto_id} className="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
                     <div className="flex-1">
-                      <p className="font-bold text-sm text-white line-clamp-1">{item.nombre}</p>
-                      <p className="text-xs text-cyan-400 font-bold">${item.precio_unitario.toFixed(2)}</p>
+                      <p className="font-bold text-sm text-slate-900 line-clamp-1">{item.nombre}</p>
+                      <p className="text-xs text-indigo-600 font-bold">${item.precio_unitario.toFixed(2)}</p>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <button onClick={() => updateCartQty(item.producto_id, -1)} className="p-1 bg-white/10 rounded-lg text-white hover:bg-white/20"><Minus className="w-3 h-3" /></button>
-                      <span className="text-sm font-bold w-4 text-center text-white">{item.cantidad}</span>
-                      <button onClick={() => updateCartQty(item.producto_id, 1)} className="p-1 bg-white/10 rounded-lg text-white hover:bg-white/20"><Plus className="w-3 h-3" /></button>
-                      <button onClick={() => removeFromCart(item.producto_id)} className="p-1 text-red-500 hover:bg-red-500/20 rounded-lg ml-1"><Trash2 className="w-4 h-4" /></button>
+                      <button onClick={() => updateCartQty(item.producto_id, -1)} className="p-1 bg-slate-100 rounded-lg text-slate-900 hover:bg-slate-100"><Minus className="w-3 h-3" /></button>
+                      <span className="text-sm font-bold w-4 text-center text-slate-900">{item.cantidad}</span>
+                      <button onClick={() => updateCartQty(item.producto_id, 1)} className="p-1 bg-slate-100 rounded-lg text-slate-900 hover:bg-slate-100"><Plus className="w-3 h-3" /></button>
+                      <button onClick={() => removeFromCart(item.producto_id)} className="p-1 text-rose-600 hover:bg-rose-100 rounded-lg ml-1"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </div>
                 ))
               )}
             </div>
             
-            <div className="border-t border-white/10 pt-4">
+            <div className="border-t border-slate-200 pt-4">
               <div className="flex justify-between items-center mb-4">
                 <span className="font-bold text-slate-400">Total:</span>
-                <span className="text-3xl font-black text-cyan-400">${total.toFixed(2)}</span>
+                <span className="text-3xl font-black text-indigo-600">${total.toFixed(2)}</span>
               </div>
               <Button 
                 onClick={handleCheckout}

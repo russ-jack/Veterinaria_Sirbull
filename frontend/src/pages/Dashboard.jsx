@@ -34,18 +34,18 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500"></div>
       </div>
     )
   }
 
   const citasColumns = [
     { header: 'Hora', accessor: 'hora' },
-    { header: 'Paciente (Mascota)', accessor: 'mascota', render: (item) => <span className="text-cyan-400 font-bold">{item.mascota}</span> },
+    { header: 'Paciente (Mascota)', accessor: 'mascota', render: (item) => <span className="text-indigo-600 font-bold">{item.mascota}</span> },
     { header: 'Propietario', accessor: 'propietario' },
     { header: 'Motivo', accessor: 'motivo' },
     { header: 'Estado', accessor: 'estado', render: (item) => (
-      <span className="bg-yellow-500/10 text-yellow-400 px-3 py-1 rounded-full text-xs font-bold border border-yellow-500/20">
+      <span className="bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-xs font-bold border border-amber-200">
         {item.estado}
       </span>
     )}
@@ -55,14 +55,14 @@ export default function Dashboard() {
     { header: 'Próxima Dosis', accessor: 'proxima_dosis', render: (item) => {
         const isOverdue = new Date(item.proxima_dosis) < new Date()
         return (
-          <span className={`font-bold px-3 py-1 rounded-full text-xs border ${isOverdue ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-orange-500/10 text-orange-400 border-orange-500/20'}`}>
+          <span className={`font-bold px-3 py-1 rounded-full text-xs border ${isOverdue ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-orange-500/10 text-orange-400 border-orange-500/20'}`}>
             {new Date(item.proxima_dosis).toLocaleDateString()} {isOverdue && "(Vencida)"}
           </span>
         )
       }
     },
-    { header: 'Vacuna', accessor: 'tipo', render: (item) => <span className="font-bold text-white">{item.tipo}</span> },
-    { header: 'Paciente', accessor: 'mascota_nombre', render: (item) => <span className="text-cyan-400 font-bold">{item.mascota_nombre}</span> },
+    { header: 'Vacuna', accessor: 'tipo', render: (item) => <span className="font-bold text-slate-900">{item.tipo}</span> },
+    { header: 'Paciente', accessor: 'mascota_nombre', render: (item) => <span className="text-indigo-600 font-bold">{item.mascota_nombre}</span> },
     { header: 'Propietario / Teléfono', accessor: 'cliente_nombre', render: (item) => (
         <span>{item.cliente_nombre} - <span className="font-mono text-xs text-slate-400 ml-1">{item.cliente_telefono}</span></span>
     )}
@@ -85,7 +85,7 @@ export default function Dashboard() {
       <div className="grid lg:grid-cols-2 gap-8 mb-8">
         {/* Recent Activity */}
         <div className="flex flex-col gap-4">
-          <h3 className="text-lg font-bold text-white flex items-center">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center">
             Próximas Citas
           </h3>
           <DataTable 
@@ -97,7 +97,7 @@ export default function Dashboard() {
 
         {/* Recordatorios de Vacunación */}
         <div className="flex flex-col gap-4">
-          <h3 className="text-lg font-bold text-white flex items-center">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center">
             <Calendar className="w-5 h-5 mr-2 text-orange-400" />
             Alertas de Vacunación
           </h3>

@@ -29,16 +29,26 @@ export default function Login() {
       const formData = new URLSearchParams()
       formData.append('username', username)
       formData.append('password', password)
-      
-      const res = await api.post('/token', formData)
-      login(res.data.access_token)
+
+      const res = await api.post('/token', formData, {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      })
+
+      const token = res?.data?.access_token
+      if (!token) {
+        throw new Error('No se recibió token')
+      }
+
+      login(token)
+
       const role = useAuthStore.getState().role
       if (role === 'Cliente') {
-        navigate('/portal')
+        navigate('/portal', { replace: true })
       } else {
-        navigate('/dashboard')
+        navigate('/dashboard', { replace: true })
       }
     } catch (err) {
+      console.error('Login error', err)
       setError('Credenciales incorrectas o acceso denegado.')
     } finally {
       setLoading(false)

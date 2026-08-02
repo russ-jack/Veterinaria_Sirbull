@@ -11,25 +11,25 @@ const Input = forwardRef(({
   return (
     <div className={`${containerClassName}`}>
       {label && (
-        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+        <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">
           {label}
         </label>
       )}
       <div className="relative">
         {Icon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
             <Icon className="w-5 h-5" />
           </div>
         )}
         <input
           ref={ref}
           className={`
-            w-full bg-black/50 border rounded-xl px-4 py-3 text-white 
+            w-full bg-white border rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 
             outline-none transition-all duration-300
             ${Icon ? 'pl-10' : ''}
             ${error 
-              ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500' 
-              : 'border-white/10 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500'
+              ? 'border-rose-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20' 
+              : 'border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20'
             }
             ${className}
           `}
@@ -37,8 +37,8 @@ const Input = forwardRef(({
         />
       </div>
       {error && (
-        <p className="mt-2 text-xs font-medium text-red-400 flex items-center">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500 mr-2"></span>
+        <p className="mt-2 text-xs font-medium text-rose-600 flex items-center">
+          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mr-2"></span>
           {error}
         </p>
       )}

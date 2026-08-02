@@ -1,23 +1,22 @@
 import React from 'react'
 
-export default function StatusBadge({ status, className = '' }) {
-  // Configuración de colores según el estado
-  // Ajustable a las necesidades específicas (Pendiente, Completado, Cancelado, etc)
-  const configs = {
-    'pendiente': { bg: 'bg-yellow-500/10', text: 'text-yellow-400', border: 'border-yellow-500/20', dot: 'bg-yellow-500' },
-    'completada': { bg: 'bg-green-500/10', text: 'text-green-400', border: 'border-green-500/20', dot: 'bg-green-500' },
-    'completado': { bg: 'bg-green-500/10', text: 'text-green-400', border: 'border-green-500/20', dot: 'bg-green-500' },
-    'cancelada': { bg: 'bg-red-500/10', text: 'text-red-400', border: 'border-red-500/20', dot: 'bg-red-500' },
-    'default': { bg: 'bg-slate-500/10', text: 'text-slate-400', border: 'border-slate-500/20', dot: 'bg-slate-500' },
+export default function StatusBadge({ status, size = 'default' }) {
+  const variants = {
+    activo: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+    pendiente: 'bg-amber-50 text-amber-700 border border-amber-200',
+    vencido: 'bg-rose-50 text-rose-700 border border-rose-200',
+    cancelado: 'bg-slate-100 text-slate-600 border border-slate-200',
+    completado: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
   }
 
-  const normalizedStatus = (status || '').toLowerCase()
-  const config = configs[normalizedStatus] || configs.default
+  const sizeClasses = {
+    default: 'px-3 py-1 rounded-full text-xs font-bold',
+    sm: 'px-2 py-0.5 rounded-full text-[0.75rem] font-bold',
+  }
 
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${config.bg} ${config.text} ${config.border} ${className}`}>
-      <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${config.dot}`}></span>
-      {status || 'Desconocido'}
+    <span className={`inline-block ${sizeClasses[size]} ${variants[status] || variants.pendiente}`}>
+      {status.charAt(0).toUpperCase() + status.slice(1)}
     </span>
   )
 }

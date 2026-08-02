@@ -1,16 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Hexagon, Calendar, FileText, Lock, PawPrint, ChevronRight, Shield, Stethoscope, Syringe, Microscope, SprayCan, BookOpen, Clock, ArrowRight, Menu, X } from 'lucide-react';
-import api from '../api/axiosConfig';
+import { Hexagon, Calendar, ChevronRight, Shield, Stethoscope, Syringe, Microscope, SprayCan, BookOpen, Clock, ArrowRight, Menu, X, Phone, MapPin, MessageCircle, Mail, Smartphone } from 'lucide-react';
 import { blogData } from '../data/blogData';
 import { useAuthStore } from '../store/authStore';
-import ThreeHero from '../components/ui/ThreeHero';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import Modal from '../components/ui/Modal';
-import Input from '../components/ui/Input';
-import Button from '../components/ui/Button';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -82,15 +77,89 @@ const servicesData = [
   }
 ];
 
+// Diapositivas del banner principal
+const heroSlides = [
+  {
+    image: '/slide2.jpg',
+    tagline: 'Tu mascota merece el mejor cuidado. Agenda su cita hoy.',
+    titleLine1: 'Bienestar real para',
+    titleLine2: 'tu mejor amigo,',
+    titleLine3: 'en cada etapa de su vida.',
+    cta: { label: 'Agendar Cita', to: '/login', icon: Calendar, contact: { icon: MapPin, text: 'Av. Los Andes 123, Lima' } }
+  },
+  {
+    image: '/slide3.jpg',
+    tagline: 'Amor y salud para tu familia. Contáctanos ahora.',
+    titleLine1: 'Amor y salud',
+    titleLine2: 'en un solo lugar,',
+    titleLine3: 'para toda tu familia.',
+    cta: { label: 'Contáctanos', to: 'mailto:contacto@sirbullpet.com', icon: MessageCircle, contact: { icon: Phone, text: '(+51) 999 999 999' } }
+  }
+];
+
+// Equipo de expertos
+const teamData = [
+  { name: 'Daniel Logan', role: 'Veterinario', image: 'https://demo.7iquid.com/pethund/wp-content/uploads/2020/07/team_06.jpg' },
+  { name: 'Layla Victoria', role: 'Veterinario', image: 'https://demo.7iquid.com/pethund/wp-content/uploads/2020/07/team_05.jpg' },
+  { name: 'Cindey Harris', role: 'Veterinario', image: 'https://demo.7iquid.com/pethund/wp-content/uploads/2020/07/team_04.jpg' },
+  { name: 'Lucas Tony', role: 'Cuidador de animales', image: 'https://demo.7iquid.com/pethund/wp-content/uploads/2020/07/team_03-1.jpg' },
+  { name: 'Alissa Silva', role: 'Veterinario', image: 'https://demo.7iquid.com/pethund/wp-content/uploads/2020/07/team_02.jpg' },
+  { name: 'Meghan Smith', role: 'Entrenador de mascotas', image: 'https://demo.7iquid.com/pethund/wp-content/uploads/2020/07/team_01.jpg' }
+];
+
+const socialLinks = [
+  { label: 'Twitter', path: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' },
+  { label: 'Facebook', path: 'M13.5 9H16l.5-3h-3V4.5c0-.9.3-1.5 1.7-1.5H16.6V.2C16.3.2 15.2 0 14 0c-2.5 0-4 1.5-4 4.2V6H7v3h3v9h3.5V9z' },
+  { label: 'Instagram', path: 'M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7 3.2 1 2.5 1.4 1.8 2.1 1.1 2.8.7 3.5.4 4.3.1 5.1 0 6 0 7.3 0 8.3 0 12s0 4.7.1 6c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 6 .1s4.7 0 6-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-6s0-4.7-.1-6c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C20.5 1.1 19.8.7 19 .4c-.8-.3-1.7-.5-3-.6C14.7.2 14.3 0 12 0zm0 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2S15.4 5.8 12 5.8zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm6.4-10.4c0-.8-.6-1.4-1.4-1.4s-1.4.6-1.4 1.4.6 1.4 1.4 1.4 1.4-.6 1.4-1.4z' }
+];
+
+const PawIcon = ({ className }) => (
+  <svg viewBox="0 -32 512.00011 512" className={className} fill="currentColor">
+    <path d="m342.382812 239.351562c-23.039062-35.941406-62.277343-57.402343-104.964843-57.402343s-81.925781 21.460937-104.960938 57.402343l-55.515625 86.605469c-9.210937 14.367188-13.460937 30.96875-12.292968 47.996094 1.167968 17.03125 7.648437 32.890625 18.738281 45.875 11.097656 12.972656 25.761719 21.839844 42.40625 25.644531 16.644531 3.804688 33.707031 2.179688 49.339843-4.691406l1.046876-.464844c39.335937-16.945312 84.285156-16.789062 123.519531.464844 10.121093 4.449219 20.84375 6.699219 31.664062 6.699219 5.882813 0 11.800781-.667969 17.664063-2.003907 16.644531-3.800781 31.308594-12.667968 42.410156-25.644531 11.09375-12.972656 17.578125-28.835937 18.75-45.871093 1.171875-17.035157-3.078125-33.632813-12.289062-48.007813zm0 0" />
+    <path d="m91.894531 239.238281c16.515625-6.34375 29.0625-19.652343 35.328125-37.476562 5.964844-16.960938 5.476563-36.109375-1.378906-53.921875-6.859375-17.800782-19.335938-32.332032-35.132812-40.921875-16.59375-9.019531-34.824219-10.488281-51.3125-4.132813-33.171876 12.753906-48.394532 53.746094-33.929688 91.398438 11.554688 29.96875 38.503906 48.886718 65.75 48.886718 6.957031 0 13.933594-1.234374 20.675781-3.832031zm0 0" />
+    <path d="m199.613281 171.386719c41.46875 0 75.207031-38.4375 75.207031-85.683594 0-47.257813-33.738281-85.703125-75.207031-85.703125-41.464843 0-75.199219 38.445312-75.199219 85.703125 0 47.246094 33.734376 85.683594 75.199219 85.683594zm0 0" />
+    <path d="m329.496094 192.4375h.003906c6.378906 2.117188 12.886719 3.128906 19.367188 3.128906 30.242187 0 59.714843-22.011718 70.960937-55.839844 6.476563-19.472656 6.050781-40.0625-1.199219-57.972656-7.585937-18.75-21.644531-32.359375-39.589844-38.324218-17.949218-5.964844-37.359374-3.476563-54.660156 7-16.527344 10.007812-29.191406 26.246093-35.660156 45.71875-13.652344 41.078124 4.640625 84.273437 40.777344 96.289062zm0 0" />
+    <path d="m487.875 182.4375-.011719-.011719c-28.597656-21.125-71.367187-11.96875-95.347656 20.421875-23.957031 32.40625-20.210937 75.972656 8.34375 97.113282 10.414063 7.714843 22.71875 11.402343 35.3125 11.402343 21.949219 0 44.785156-11.203125 60.050781-31.804687 23.953125-32.40625 20.210938-75.972656-8.347656-97.121094zm0 0" />
+  </svg>
+);
+
 export default function Landing() {
-  const [showRegister, setShowRegister] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null); // Stores the full object of the selected Service or Blog
+  const [slideIndex, setSlideIndex] = useState(0);
   const { isAuthenticated, role } = useAuthStore();
   
   const dashboardLink = role === 'Cliente' ? '/portal' : '/dashboard';
 
   const containerRef = React.useRef(null);
+  const teamTrackRef = React.useRef(null);
+  const [teamScroll, setTeamScroll] = useState({ left: false, right: true });
+
+  const scrollTeam = (dir) => {
+    const el = teamTrackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.95, behavior: 'smooth' });
+  };
+
+  const updateTeamScroll = () => {
+    const el = teamTrackRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setTeamScroll({ left: el.scrollLeft > 0, right: el.scrollLeft < maxScroll - 1 });
+  };
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSlideIndex((i) => (i + 1) % heroSlides.length);
+    }, 10000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    updateTeamScroll();
+    window.addEventListener('resize', updateTeamScroll);
+    return () => window.removeEventListener('resize', updateTeamScroll);
+  }, []);
 
   useGSAP(() => {
     // Animación de los servicios
@@ -113,60 +182,72 @@ export default function Landing() {
   return (
     <div ref={containerRef} className="min-h-screen bg-[#06030F] font-sans text-slate-300 relative overflow-x-hidden selection:bg-cyan-500 selection:text-white">
       
-      {/* Background Video (User's custom background) */}
-      <video 
-        autoPlay 
-        loop 
-        muted 
-        playsInline 
-        className="fixed inset-0 w-full h-full object-cover opacity-20 pointer-events-none z-0 mix-blend-screen"
-      >
-        <source src="/fondo_veterinario.mp4" type="video/mp4" />
-      </video>
+      {/* Fondo del banner (slider) */}
+      <div className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        {heroSlides.map((slide, i) => (
+          <img
+            key={i}
+            src={slide.image}
+            alt="Veterinaria Sirbull Pet"
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms] ${i === slideIndex ? 'opacity-100' : 'opacity-0'}`}
+          />
+        ))}
+        <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-black/70 via-black/30 to-transparent"></div>
+      </div>
 
-      {/* Deep Background Effects (Overlays) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Subtle grid */}
-        <div className="absolute inset-0 bg-grid-white opacity-[0.02]"></div>
-        
-        {/* Orbs simulating the dark purple/blue depth in the image */}
-        <div className="absolute top-[10%] right-[10%] w-[600px] h-[600px] rounded-full bg-purple-600/20 blur-[150px] mix-blend-screen"></div>
-        <div className="absolute bottom-[-10%] left-[10%] w-[500px] h-[500px] rounded-full bg-blue-600/20 blur-[120px] mix-blend-screen"></div>
+      {/* Barra superior de contacto (solo pantallas anchas) */}
+      <div className="hidden lg:block relative z-50 bg-[#0b0a12]/95 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-10 sm:px-16 lg:px-24 flex items-center justify-between py-2.5 text-sm">
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2 text-slate-300">
+              <MapPin className="w-4 h-4 text-[#53C49B]" /> Pet Street 123 - Nueva York
+            </span>
+            <a href="mailto:contacto@sirbullpet.com" className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
+              <Mail className="w-4 h-4 text-[#53C49B]" /> correo electrónico@tudominio.com
+            </a>
+            <a href="tel:123456789" className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
+              <Smartphone className="w-4 h-4 text-[#53C49B]" /> (123) 456-789
+            </a>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="#" aria-label="Facebook" className="text-slate-300 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#" aria-label="Twitter" className="text-slate-300 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+            <a href="#" aria-label="Instagram" className="text-slate-300 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* Navbar */}
       <nav className="relative z-50 pt-6 pb-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-10 sm:px-16 lg:px-24">
           <div className="flex justify-between items-center h-16">
             
             {/* Logo */}
             <div className="flex items-center animate-slide-in-left cursor-pointer">
-              <div className="relative mr-3">
-                {/* Glow behind hexagon */}
-                <div className="absolute inset-0 bg-cyan-500 blur-md opacity-40"></div>
-                <Hexagon className="relative w-8 h-8 text-cyan-400 fill-cyan-400/20" />
-              </div>
-              <span className="text-xl font-bold tracking-widest text-white uppercase mt-1">SIRBULL PET</span>
+              <img src="/logo.png" alt="Sirbull Pet" className="h-24 w-auto object-contain" />
             </div>
             
             {/* Links & CTA */}
             <div className="hidden md:flex items-center space-x-8 animate-fade-in-up">
-              <a href="#servicios" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Servicios</a>
-              <Link to="/blog" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Blog</Link>
-              <Link to="/tienda" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Tienda</Link>
-              <a href="#nosotros" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Sobre Nosotros</a>
+              <a href="#servicios" className="text-base font-medium text-white hover:text-white transition-colors">Servicios</a>
+              <Link to="/blog" className="text-base font-medium text-white hover:text-white transition-colors">Blog</Link>
+              <Link to="/tienda" className="text-base font-medium text-white hover:text-white transition-colors">Tienda</Link>
+              <a href="#nosotros" className="text-base font-medium text-white hover:text-white transition-colors">Sobre Nosotros</a>
               {isAuthenticated ? (
-                <Link to={dashboardLink} className="text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors">
+                <Link to={dashboardLink} className="text-base font-medium text-cyan-400 hover:text-cyan-300 transition-colors">
                   Ir al Panel
                 </Link>
               ) : (
-                <Link to="/login" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                <Link to="/login" className="px-5 py-2 bg-[#53C49B] text-white font-bold text-base rounded-md hover:brightness-110 transition-all">
                   Iniciar Sesión
                 </Link>
               )}
-              <button onClick={() => setShowRegister(true)} className="px-5 py-2 rounded-full bg-white text-slate-900 font-bold text-sm shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] transition-all hover:scale-105">
-                Registro de Cliente
-              </button>
             </div>
             
             {/* Mobile Menu Button */}
@@ -214,127 +295,195 @@ export default function Landing() {
                   Iniciar Sesión
                 </Link>
               )}
-              
-              <button 
-                onClick={() => {
-                  setShowMobileMenu(false);
-                  setShowRegister(true);
-                }} 
-                className="w-full py-4 rounded-xl bg-cyan-500 text-slate-900 font-extrabold shadow-[0_0_20px_rgba(34,211,238,0.3)]"
-              >
-                Registro de Cliente
-              </button>
             </div>
           </div>
         </div>
       )}
 
       {/* Hero Section */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 lg:mt-24 mb-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-10 sm:px-16 lg:px-24 mt-12 lg:mt-24 mb-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: Copy & Buttons */}
-          <div className="lg:col-span-7 animate-fade-in-up">
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-4">
-              El futuro de la <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-cyan-500 drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]">salud animal.</span>
+          <div key={slideIndex} className="lg:col-span-12 animate-fade-in-up">
+            <p className={`text-base font-semibold tracking-wide mb-4 ${slideIndex === 0 ? 'text-slate-900' : 'text-white'}`}>
+              {heroSlides[slideIndex].tagline}
+            </p>
+            <h1 className={`z-10 [font-family:Changa] text-left leading-[62px] font-bold text-[60px] w-[580px] mb-8 ${slideIndex === 0 ? 'text-slate-900' : 'text-white'}`}>
+              {heroSlides[slideIndex].titleLine1} {heroSlides[slideIndex].titleLine2} {heroSlides[slideIndex].titleLine3}
             </h1>
             
-            <h2 className="text-xl md:text-2xl font-bold text-white mb-4">
-              Plataforma integral para clínicas locales de vanguardia.
-            </h2>
-            
-            <p className="text-slate-300/80 text-lg max-w-xl mb-12 leading-relaxed">
-              Sirbull Pet es un sistema unificado para su clínica veterinaria. Gestione citas, monitoree signos vitales y conecte con los dueños a través de una interfaz diseñada con velocidad y claridad.
-            </p>
-            
-            {/* Action Buttons Row */}
-            <div className="flex flex-wrap gap-4 items-center">
-              
-              {/* Button 1: Programar Cita */}
-              <button 
-                onClick={() => setShowRegister(true)}
-                className="flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-600/40 to-blue-900/40 border border-cyan-400 text-white hover:brightness-110 transition-all shadow-[0_0_20px_rgba(34,211,238,0.15)] group"
-              >
-                <div className="flex items-center">
-                  <Calendar className="w-6 h-6 mr-3 text-cyan-300" />
-                  <div className="text-left leading-tight mr-4">
-                    <span className="block font-bold text-[13px] tracking-wide">Programar</span>
-                    <span className="block font-bold text-[13px] tracking-wide">Cita</span>
+            {/* CTA + información de contacto por diapositiva */}
+            {(() => {
+              const cta = heroSlides[slideIndex].cta;
+              const CtaIcon = cta.icon;
+              const ContactIcon = cta.contact.icon;
+              const isExternal = cta.to.startsWith('mailto:') || cta.to.startsWith('http');
+              const btnClass = cta.label === 'Agendar Cita'
+                ? "inline-flex items-center px-7 py-3.5 rounded-full bg-[#53C49B] text-white hover:bg-[#3FAE85] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all group"
+                : "inline-flex items-center px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600 text-white hover:brightness-110 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all group";
+              const btnContent = (
+                <>
+                  <div className="flex items-center">
+                    <CtaIcon className="w-6 h-6 mr-3 text-amber-100" />
+                    <div className="text-left leading-tight mr-4">
+                      <span className="block font-bold text-[14px] tracking-wide">{cta.label}</span>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </>
+              );
+              return (
+                <div className="flex flex-wrap items-center gap-5">
+                  {isExternal ? (
+                    <a href={cta.to} className={btnClass}>{btnContent}</a>
+                  ) : (
+                    <Link to={cta.to} className={btnClass}>{btnContent}</Link>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <ContactIcon className="w-5 h-5 text-amber-400" />
+                    <span className={`text-base font-semibold ${slideIndex === 0 ? 'text-slate-900' : 'text-white'}`}>{cta.contact.text}</span>
                   </div>
                 </div>
-                <ChevronRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" />
-              </button>
+              );
+            })()}
 
-              {/* Button 2: Consultar Historial */}
-              <Link 
-                to="/login"
-                className="flex items-center px-6 py-3 rounded-full bg-slate-900/60 border border-cyan-500/40 text-white hover:bg-slate-800 transition-all backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.5)] group"
-              >
-                <div className="flex items-center">
-                  <FileText className="w-6 h-6 mr-3 text-cyan-400 opacity-80" />
-                  <div className="text-left leading-tight mr-4">
-                    <span className="block font-bold text-[13px] tracking-wide text-slate-200">Consultar</span>
-                    <span className="block font-bold text-[13px] tracking-wide text-slate-200">Historial</span>
-                  </div>
-                </div>
-                <Lock className="w-4 h-4 text-slate-400" />
-              </Link>
-
-              {/* Button 3: Registrar Mascota */}
-              <button 
-                onClick={() => setShowRegister(true)}
-                className="flex items-center px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all backdrop-blur-sm"
-              >
-                <PawPrint className="w-6 h-6 mr-3 text-slate-400" />
-                <div className="text-left leading-tight">
-                  <span className="block font-bold text-[13px] tracking-wide text-slate-300">Registrar Nueva</span>
-                  <span className="block font-bold text-[13px] tracking-wide text-slate-300">Mascota</span>
-                </div>
-              </button>
-              
-            </div>
           </div>
 
-          {/* Right Column: 3D Scene Asset */}
-          <div className="lg:col-span-5 relative flex justify-center items-center h-[500px]">
-            {/* Core glowing orb behind the 3D model */}
-            <div className="absolute w-[300px] h-[300px] bg-cyan-500/20 rounded-full blur-[80px] animate-pulse-soft"></div>
-            
-            <ThreeHero />
-          </div>
-          
         </div>
       </div>
 
-      {/* Solid White Banner: Pacientes Destacados */}
-      <div className="bg-white w-full py-10 relative z-20 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+      {/* Centro de Peluquería: Calidad y experiencia */}
+      <div className="bg-white w-full py-16 lg:py-24 relative z-20 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-center text-xl font-extrabold text-slate-900 mb-8 tracking-tight">Pacientes Destacados</h3>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            {/* Dog/Pet Images Row */}
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:-translate-y-1 transition-transform cursor-pointer">
-              <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=200&h=200" alt="Dog 1" className="w-full h-full object-cover" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="flex justify-center hover:-translate-y-2 transition-transform duration-500">
+              <img
+                src="https://demo.7iquid.com/pethund/wp-content/uploads/2020/07/services_cat.png"
+                alt="Gato como paciente de la clínica veterinaria"
+                className="w-full max-w-[440px] object-contain drop-shadow-2xl"
+              />
             </div>
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:-translate-y-1 transition-transform cursor-pointer">
-              <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=200&h=200" alt="Dog 2" className="w-full h-full object-cover" />
+
+            <div>
+              <span className="inline-flex items-center text-sm font-bold text-[#53C49B] uppercase tracking-[0.2em] mb-4">
+                Calidad y experiencia veterinaria
+                <PawIcon className="w-5 h-5 ml-3" />
+              </span>
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter uppercase leading-tight">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600">Clínica veterinaria</span>{' '}
+                <span className="text-slate-900">para el cuidado de tu mascota</span>
+              </h2>
+              <p className="text-slate-600 text-base md:text-lg leading-relaxed mt-6">
+                En Sirbull Pet, la ambición es que siempre te sientas bienvenido. Contamos con médicos veterinarios
+                calificados, equipos de diagnóstico de última generación y un trato cálido, para ofrecerle a tu mascota
+                una atención integral en salud, prevención y bienestar durante toda su vida.
+              </p>
+
+              <ul className="mt-8 space-y-4">
+                {[
+                  'Consultas y chequeos médicos integrales',
+                  'Vacunación, desparasitación y análisis de laboratorio',
+                  'Cirugías y urgencias con monitoreo continuo'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-4">
+                    <span className="w-11 h-11 flex-shrink-0 rounded-xl bg-[#53C49B]/10 text-[#53C49B] flex items-center justify-center">
+                      <PawIcon className="w-6 h-6" />
+                    </span>
+                    <span className="text-slate-700 font-medium leading-relaxed pt-1.5">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-10">
+                <a href="#servicios" className="inline-flex items-center px-9 py-3.5 rounded-full bg-[#53C49B] text-white font-bold text-sm uppercase tracking-widest shadow-md hover:bg-[#3FAE85] hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                  Conoce nuestros servicios <ChevronRight className="w-4 h-4 ml-2" />
+                </a>
+              </div>
             </div>
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:-translate-y-1 transition-transform cursor-pointer hidden sm:block">
-              <img src="https://images.unsplash.com/photo-1537151608804-ea2d15a4d467?auto=format&fit=crop&q=80&w=200&h=200" alt="Dog 3" className="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      {/* Team Section */}
+      <div id="equipo" className="relative z-10 bg-gradient-to-b from-slate-50 to-white py-20 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="inline-block text-sm font-bold text-slate-900 uppercase tracking-[0.2em] mb-4">Personal de cuidado de mascotas</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter uppercase">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600">Equipo de</span>{' '}
+              <span className="text-slate-900">expertos</span>
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto mt-4 text-base md:text-lg">
+              Conozca a nuestros profesionales. Contamos con un equipo experimentado y cualificado para cuidar de tu mejor amigo.
+            </p>
+          </div>
+
+          <div className="max-w-5xl mx-auto">
+          <div className="relative">
+            <div
+              ref={teamTrackRef}
+              onScroll={updateTeamScroll}
+              className="flex overflow-x-auto gap-6 pb-4 scroll-smooth snap-x snap-mandatory team-scrollbar"
+            >
+              {teamData.map((member) => (
+                <div
+                  key={member.name}
+                  className="group bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] flex-shrink-0 snap-start"
+                >
+                  <div className="p-4">
+                    <div className="relative h-56 overflow-hidden rounded-xl">
+                      <img src={member.image} alt={member.name} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-3 bg-gradient-to-t from-slate-900/80 to-transparent pt-12 pb-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        {socialLinks.map((social) => (
+                          <a
+                            key={social.label}
+                            href="#"
+                            aria-label={social.label}
+                            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-[#0EA5E9] hover:border-[#0EA5E9] transition-colors"
+                          >
+                            <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                              <path d={social.path} />
+                            </svg>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5 text-center">
+                    <h3 className="text-base font-bold text-[#53C49B]">{member.name}</h3>
+                    <p className="text-sm font-medium text-slate-700 mt-1">{member.role}</p>
+                    <span className="inline-flex items-center text-xs font-bold text-slate-400 uppercase tracking-widest mt-3 group-hover:text-[#0EA5E9] transition-colors">
+                    Leer más <ChevronRight className="w-3 h-3 ml-1" />
+                  </span>
+                </div>
+                </div>
+              ))}
             </div>
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:-translate-y-1 transition-transform cursor-pointer hidden md:block">
-              <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&q=80&w=200&h=200" alt="Dog 4" className="w-full h-full object-cover" />
-            </div>
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:-translate-y-1 transition-transform cursor-pointer hidden lg:block">
-              <img src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&q=80&w=200&h=200" alt="Dog 5" className="w-full h-full object-cover" />
-            </div>
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:-translate-y-1 transition-transform cursor-pointer hidden lg:block">
-              <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&q=80&w=200&h=200" alt="Pug" className="w-full h-full object-cover" />
-            </div>
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:-translate-y-1 transition-transform cursor-pointer hidden xl:block">
-              <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=200&h=200" alt="Dog 6" className="w-full h-full object-cover" />
-            </div>
+
+            <button
+              onClick={() => scrollTeam(-1)}
+              disabled={!teamScroll.left}
+              aria-label="Anterior"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#53C49B] border-2 border-[#53C49B] shadow-lg text-white flex items-center justify-center hover:bg-[#3FAE85] hover:border-[#3FAE85] transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#53C49B] disabled:hover:border-[#53C49B]"
+            >
+              <ChevronRight className="w-5 h-5 rotate-180" />
+            </button>
+            <button
+              onClick={() => scrollTeam(1)}
+              disabled={!teamScroll.right}
+              aria-label="Siguiente"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-11 h-11 rounded-full bg-[#53C49B] border-2 border-[#53C49B] shadow-lg text-white flex items-center justify-center hover:bg-[#3FAE85] hover:border-[#3FAE85] transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#53C49B] disabled:hover:border-[#53C49B]"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+          </div>
+
+          <div className="text-center mt-14">
+            <button className="inline-flex items-center px-10 py-3.5 rounded-full border-2 border-[#0EA5E9] text-[#0EA5E9] font-bold text-sm uppercase tracking-widest hover:bg-[#0EA5E9] hover:text-white transition-colors">
+              Ver todo el equipo
+            </button>
           </div>
         </div>
       </div>
@@ -440,9 +589,6 @@ export default function Landing() {
         </footer>
       </div>
 
-      {/* Registration Modal */}
-      {showRegister && <RegisterModal onClose={() => setShowRegister(false)} />}
-      
       {/* Expandable Info Modal (Phase 15) */}
       {selectedItem && <ExpandableModal item={selectedItem} onClose={() => setSelectedItem(null)} />}
     </div>
@@ -541,111 +687,4 @@ function ExpandableModal({ item, onClose }) {
   );
 }
 
-// Modal component updated for dark mode
-function RegisterModal({ onClose }) {
-  const [formData, setFormData] = useState({ username: '', password: '', dni: '', nombre: '', telefono: '', email: '' });
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-    try {
-      await api.post('/api/registro-cliente', formData);
-      alert('Registro completado. Bienvenido a Sirbull.');
-      onClose();
-      navigate('/login');
-    } catch (err) {
-      setError(err.response?.data?.detail || 'Error en el sistema');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <Modal isOpen={true} onClose={onClose} title="Registro de Cliente" maxWidth="max-w-xl">
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid grid-cols-2 gap-4">
-          <div className="col-span-2">
-            <Input 
-              label="Nombre Completo"
-              required 
-              type="text" 
-              value={formData.nombre} 
-              onChange={e => setFormData({...formData, nombre: e.target.value})} 
-            />
-          </div>
-          <Input 
-            label="DNI / ID"
-            required 
-            type="text" 
-            value={formData.dni} 
-            onChange={e => setFormData({...formData, dni: e.target.value})} 
-          />
-          <Input 
-            label="Teléfono"
-            required 
-            type="text" 
-            value={formData.telefono} 
-            onChange={e => setFormData({...formData, telefono: e.target.value})} 
-          />
-          <div className="col-span-2">
-            <Input 
-              label="Email"
-              required 
-              type="email" 
-              value={formData.email} 
-              onChange={e => setFormData({...formData, email: e.target.value})} 
-            />
-          </div>
-        </div>
-        
-        <div className="border-t border-white/5 pt-5 mt-5">
-          <h3 className="text-xs font-bold text-cyan-500 uppercase tracking-widest mb-4">Inventa tus datos para iniciar sesión luego</h3>
-          
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20 flex items-start">
-            <div className="w-2 h-2 rounded-full bg-red-500 animate-ping mr-2 mt-1 flex-shrink-0"></div>
-            ATENCIÓN: Aquí debes inventar un usuario y contraseña NUEVOS para tu cuenta. No introduzcas contraseñas de otros sitios.
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <Input 
-              label="Crea un Usuario (ej. juan123)"
-              required 
-              type="text" 
-              value={formData.username} 
-              onChange={e => setFormData({...formData, username: e.target.value})} 
-            />
-            <Input 
-              label="Inventa una Contraseña"
-              required 
-              type="password" 
-              value={formData.password} 
-              onChange={e => setFormData({...formData, password: e.target.value})} 
-            />
-          </div>
-        </div>
-
-        {error && <div className="p-3 rounded-lg bg-red-500/10 text-red-400 text-sm font-medium border border-red-500/20">{error}</div>}
-
-        <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0 pt-6">
-          <button 
-            type="button" 
-            onClick={() => { onClose(); navigate('/login'); }} 
-            className="text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
-          >
-            ¿Ya tienes cuenta? Inicia Sesión
-          </button>
-          <div className="flex space-x-3">
-            <Button type="button" variant="ghost" onClick={onClose}>Cancelar</Button>
-            <Button type="submit" variant="primary" isLoading={loading}>
-              Registrar
-            </Button>
-          </div>
-        </div>
-      </form>
-    </Modal>
-  );
-}

@@ -102,7 +102,7 @@ export default function StoreList() {
         }))
       };
       
-      await api.post('/api/tienda/comprar', payload);
+      await api.post('/api/ventas', payload);
       setCheckoutStatus('success');
       setCart([]);
       
@@ -205,7 +205,7 @@ export default function StoreList() {
                   >
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a1c] to-transparent z-10"></div>
                     <img 
-                      src={getProductImage(prod.nombre)} 
+                      src={prod.imagen || getProductImage(prod.nombre)} 
                       alt={prod.nombre} 
                       className="max-h-full max-w-full object-contain relative z-20 group-hover:scale-110 transition-transform duration-500"
                     />
@@ -265,7 +265,7 @@ export default function StoreList() {
                 cart.map(item => (
                   <div key={item.id} className="bg-slate-900/50 border border-white/5 p-4 rounded-2xl flex items-center gap-4 group">
                     <div className="w-16 h-16 bg-white/5 rounded-xl p-2 flex-shrink-0">
-                      <img src={getProductImage(item.nombre)} alt={item.nombre} className="w-full h-full object-contain" />
+                      <img src={item.imagen || getProductImage(item.nombre)} alt={item.nombre} className="w-full h-full object-contain" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="text-sm font-bold text-white truncate pr-4">{item.nombre}</h4>
