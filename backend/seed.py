@@ -2,12 +2,7 @@ import datetime
 from sqlalchemy.orm import Session
 from database import SessionLocal, engine
 from models import Base, Usuario, RolEnum, Cliente, Mascota, Producto, Proveedor
-from passlib.context import CryptContext
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
-def get_password_hash(password):
-    return pwd_context.hash(password)
+from auth import get_password_hash
 
 def seed_db():
     Base.metadata.create_all(bind=engine)

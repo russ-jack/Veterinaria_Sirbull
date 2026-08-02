@@ -1,4 +1,12 @@
 import pytest
+from auth import verify_password
+from seed import get_password_hash
+
+
+def test_seed_password_hash_is_bcrypt_compatible():
+    hashed_password = get_password_hash("admin123")
+    assert verify_password("admin123", hashed_password)
+
 
 def test_login_success(client, create_test_users):
     response = client.post(

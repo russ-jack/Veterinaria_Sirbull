@@ -1,5 +1,7 @@
 import pytest
 import models
+from auth import create_access_token
+from datetime import timedelta
 
 @pytest.fixture
 def setup_ventas_data(db):
@@ -58,3 +60,30 @@ def test_create_venta_insufficient_stock(client, auth_headers, setup_ventas_data
     response = client.post("/api/ventas", headers=headers, json=payload)
     assert response.status_code == 400
     assert "Stock insuficiente" in response.json()["detail"]
+
+def test_tienda_checkout_cliente_sin_cliente_id(client, db, setup_ventas_data):
+    user = models.Usuario(username="cliente_tienda", hashed_password="x", rol=models.RolEnum.CLIENTE)
+    db.add(user)
+    db.commit()
+    cliente = models.Cliente(dni="999000111", nombre="Cliente Tienda", telefono="555000999", usuario_id=user.id)
+    db.add(cliente)
+    db.commit()
+
+    token = create_access_token(data={"sub": "cliente_tienda", "rol": "Cliente"}, expires_delta=timedelta(minutes=30))
+    headers = {"Authorization": f"Bearer {token}"}
+    payload = {
+        "metodo_pago": "Tarjeta",
+        "detalles": [
+            {
+                "producto_id": setup_ventas_data["prod_ok_id"],
+                "cantidad": 2,
+                "precio_unitario": 10.0
+            }
+        ]
+    }
+    
+    response = client.post("/api/ventas", headers=headers, json=payload)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total"] == 20.0
+    assert data["cliente_id"] == cliente.id

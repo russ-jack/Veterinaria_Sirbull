@@ -1,0 +1,6 @@
+{
+    "nimcode.defaultAgentModel": "nvidia/nemotron-3-ultra-550b-a55b",
+    "nimcode.defaultChatModel": "nvidia/nemotron-3-ultra-550b-a55b",
+    "nimcode.defaultModel": "nvidia/nemotron-3-ultra-550b-a55b",
+    "nimcode.agentIncludeActiveFile": true
+}

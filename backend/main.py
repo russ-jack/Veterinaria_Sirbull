@@ -1,14 +1,21 @@
 from fastapi import FastAPI, Depends, HTTPException, status, Request
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.responses import JSONResponse
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import func
-from datetime import timedelta, date
-from database import SessionLocal, engine
+from datetime import timedelta, date, datetime
+try:
+    from .database import SessionLocal, engine
+except ImportError:
+    from database import SessionLocal, engine
 import models, schemas, auth
 from typing import List
 import os
+import json
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -19,13 +26,45 @@ load_dotenv() # Load variables from .env if present
 # Ensure DB tables are created (fallback if Alembic wasn't used)
 models.Base.metadata.create_all(bind=engine)
 
+def _migrate_schema():
+    from sqlalchemy import inspect, text
+    inspector = inspect(engine)
+    if "vacunas" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("vacunas")}
+        with engine.begin() as conn:
+            if "producto_id" not in cols:
+                conn.execute(text("ALTER TABLE vacunas ADD COLUMN producto_id INTEGER"))
+            if "intervalo_dias" not in cols:
+                conn.execute(text("ALTER TABLE vacunas ADD COLUMN intervalo_dias INTEGER"))
+    if "consultas" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("consultas")}
+        with engine.begin() as conn:
+            if "cita_id" not in cols:
+                conn.execute(text("ALTER TABLE consultas ADD COLUMN cita_id INTEGER"))
+    if "proveedores" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("proveedores")}
+        with engine.begin() as conn:
+            if "direccion" not in cols:
+                conn.execute(text("ALTER TABLE proveedores ADD COLUMN direccion VARCHAR"))
+            if "email" not in cols:
+                conn.execute(text("ALTER TABLE proveedores ADD COLUMN email VARCHAR"))
+    if "productos" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("productos")}
+        with engine.begin() as conn:
+            if "codigo_barra" not in cols:
+                conn.execute(text("ALTER TABLE productos ADD COLUMN codigo_barra VARCHAR"))
+            if "imagen" not in cols:
+                conn.execute(text("ALTER TABLE productos ADD COLUMN imagen TEXT"))
+
+_migrate_schema()
+
 limiter = Limiter(key_func=get_remote_address)
 app = FastAPI(title="Sirbull Pet API")
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # Configure CORS
-origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173").split(",")
 
 app.add_middleware(
     CORSMiddleware,
@@ -38,11 +77,20 @@ app.add_middleware(
 # Configure Security Headers Middleware
 @app.middleware("http")
 async def security_headers_middleware(request: Request, call_next):
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except Exception as exc:
+        # Return a plain error response; CORS middleware will still add headers
+        return JSONResponse(status_code=500, content={"detail": "Internal Server Error"})
     response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains; preload"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    # Add CORS headers
+    origin = request.headers.get("origin")
+    if origin in origins:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Credentials"] = "true"
     return response
 
 # Configure Audit Middleware
@@ -60,21 +108,53 @@ async def audit_log_middleware(request: Request, call_next):
                     username = payload.get("sub")
                     if username:
                         db = SessionLocal()
-                        user = db.query(models.Usuario).filter(models.Usuario.username == username).first()
-                        if user:
-                            audit = models.Auditoria(
-                                usuario_id=user.id,
-                                accion=request.method,
-                                endpoint=request.url.path,
-                                detalle="Ejecución desde middleware"
-                            )
-                            db.add(audit)
-                            db.commit()
-                        db.close()
+                        try:
+                            user = db.query(models.Usuario).filter(models.Usuario.username == username).first()
+                            if user:
+                                audit = models.Auditoria(
+                                    usuario_id=user.id,
+                                    accion=request.method,
+                                    endpoint=request.url.path,
+                                    detalle="Ejecución desde middleware"
+                                )
+                                db.add(audit)
+                                db.commit()
+                        except Exception as e:
+                            db.rollback()
+                            print(f"[Audit Error] {e}")
+                        finally:
+                            db.close()
                 except Exception as e:
                     print(f"[Audit Error] {e}")
         return response
     return await call_next(request)
+
+# Exception handlers to ensure JSON responses with CORS
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    origin = request.headers.get("origin")
+    headers = {}
+    if origin in origins:
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"detail": exc.detail},
+        headers=headers,
+    )
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    origin = request.headers.get("origin")
+    headers = {}
+    if origin in origins:
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
+    return JSONResponse(
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        content={"detail": exc.errors()},
+        headers=headers,
+    )
 
 # Dependency to get DB session
 def get_db():
@@ -161,9 +241,95 @@ def create_cita(cita: schemas.CitaCreate, db: Session = Depends(get_db), current
         mascota = db.query(models.Mascota).filter(models.Mascota.id == cita.mascota_id, models.Mascota.cliente_id == cliente.id).first()
         if not mascota:
             raise HTTPException(status_code=403, detail="No tienes permiso para agendar citas para mascotas que no te pertenecen")
-            
+
+    cfg = get_horarios(db)
+    duracion = cfg["duracion_min"]
+    conflict = db.query(models.Cita).filter(
+        models.Cita.fecha_hora >= cita.fecha_hora - timedelta(minutes=duracion - 1),
+        models.Cita.fecha_hora < cita.fecha_hora + timedelta(minutes=duracion),
+        models.Cita.estado != models.EstadoCita.CANCELADA
+    ).first()
+    if conflict:
+        raise HTTPException(status_code=409, detail="Ese horario ya está ocupado por otra cita. Elige otra hora.")
+
     db_cita = models.Cita(**cita.model_dump(), estado=models.EstadoCita.PROGRAMADA)
     db.add(db_cita)
+    db.commit()
+    db.refresh(db_cita)
+    return db_cita
+
+@app.put("/api/citas/{cita_id}/reprogramar", response_model=schemas.Cita)
+def reprogramar_cita(cita_id: int, payload: schemas.ReprogramarCitaRequest, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista", "Cliente"]))):
+    db_cita = db.query(models.Cita).filter(models.Cita.id == cita_id).first()
+    if not db_cita:
+        raise HTTPException(status_code=404, detail="Cita no encontrada")
+
+    if current_user.rol == models.RolEnum.CLIENTE:
+        cliente = db.query(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).first()
+        if not cliente:
+            raise HTTPException(status_code=403, detail="No existe un perfil de cliente asociado a este usuario")
+        mascota = db.query(models.Mascota).filter(models.Mascota.id == db_cita.mascota_id, models.Mascota.cliente_id == cliente.id).first()
+        if not mascota:
+            raise HTTPException(status_code=403, detail="No tienes permiso para reprogramar esta cita")
+
+    if db_cita.estado == models.EstadoCita.CANCELADA:
+        raise HTTPException(status_code=400, detail="No puedes reprogramar una cita cancelada")
+
+    cfg = get_horarios(db)
+    duracion = cfg["duracion_min"]
+    conflict = db.query(models.Cita).filter(
+        models.Cita.id != cita_id,
+        models.Cita.fecha_hora >= payload.fecha_hora - timedelta(minutes=duracion - 1),
+        models.Cita.fecha_hora < payload.fecha_hora + timedelta(minutes=duracion),
+        models.Cita.estado != models.EstadoCita.CANCELADA
+    ).first()
+    if conflict:
+        raise HTTPException(status_code=409, detail="Ese horario ya está ocupado por otra cita. Elige otra hora.")
+
+    db_cita.fecha_hora = payload.fecha_hora
+    if payload.motivo:
+        db_cita.motivo = payload.motivo
+    db.commit()
+    db.refresh(db_cita)
+    return db_cita
+
+@app.get("/api/citas/mias", response_model=List[schemas.CitaConMascota])
+def read_citas_propias(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Cliente"]))):
+    cliente = db.query(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).first()
+    if not cliente:
+        raise HTTPException(status_code=404, detail="No existe un perfil de cliente asociado a este usuario")
+
+    citas = db.query(models.Cita).join(models.Mascota).filter(
+        models.Mascota.cliente_id == cliente.id
+    ).order_by(models.Cita.fecha_hora.desc()).offset(skip).limit(limit).all()
+
+    resultados = []
+    for c in citas:
+        resultados.append({
+            "id": c.id,
+            "fecha_hora": c.fecha_hora,
+            "motivo": c.motivo,
+            "estado": c.estado.value if hasattr(c.estado, "value") else c.estado,
+            "motivo_cancelacion": c.motivo_cancelacion,
+            "mascota_id": c.mascota_id,
+            "mascota_nombre": c.mascota.nombre,
+        })
+    return resultados
+
+@app.put("/api/citas/{cita_id}/cancelar", response_model=schemas.Cita)
+def cancelar_cita_cliente(cita_id: int, req: schemas.CancelarCitaRequest, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Cliente"]))):
+    cliente = db.query(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).first()
+    if not cliente:
+        raise HTTPException(status_code=404, detail="No existe un perfil de cliente asociado a este usuario")
+
+    db_cita = db.query(models.Cita).filter(models.Cita.id == cita_id).first()
+    if not db_cita:
+        raise HTTPException(status_code=404, detail="Cita no encontrada")
+    if db_cita.mascota.cliente_id != cliente.id:
+        raise HTTPException(status_code=403, detail="No tienes permiso para cancelar esta cita")
+
+    db_cita.estado = models.EstadoCita.CANCELADA
+    db_cita.motivo_cancelacion = req.motivo_cancelacion
     db.commit()
     db.refresh(db_cita)
     return db_cita
@@ -187,7 +353,84 @@ def delete_cita(cita_id: int, db: Session = Depends(get_db), current_user: model
     db.commit()
     return {"detail": "Cita eliminada"}
 
+# --- Horarios de Atención y Disponibilidad ---
+
+DEFAULT_HORARIOS = {"dias": [1, 2, 3, 4, 5, 6], "hora_inicio": "09:00", "hora_fin": "18:00", "duracion_min": 30}
+CLAVE_HORARIOS = "horarios"
+
+def get_horarios(db: Session) -> dict:
+    row = db.query(models.Configuracion).filter(models.Configuracion.clave == CLAVE_HORARIOS).first()
+    if not row or not row.valor:
+        return dict(DEFAULT_HORARIOS)
+    try:
+        data = json.loads(row.valor)
+        merged = dict(DEFAULT_HORARIOS)
+        merged.update(data)
+        return merged
+    except Exception:
+        return dict(DEFAULT_HORARIOS)
+
+def save_horarios(db: Session, config: dict):
+    row = db.query(models.Configuracion).filter(models.Configuracion.clave == CLAVE_HORARIOS).first()
+    if row:
+        row.valor = json.dumps(config)
+    else:
+        db.add(models.Configuracion(clave=CLAVE_HORARIOS, valor=json.dumps(config)))
+    db.commit()
+
+@app.get("/api/configuracion/horarios")
+def read_horarios_atencion(db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista", "Cliente"]))):
+    return get_horarios(db)
+
+@app.put("/api/configuracion/horarios")
+def update_horarios_atencion(config: schemas.HorarioConfig, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
+    for d in config.dias:
+        if d not in range(1, 8):
+            raise HTTPException(status_code=400, detail="Día inválido (usa 1=Lunes ... 7=Domingo)")
+    if not config.hora_inicio or not config.hora_fin or config.hora_inicio >= config.hora_fin:
+        raise HTTPException(status_code=400, detail="La hora de inicio debe ser anterior a la hora de fin")
+    if config.duracion_min not in [15, 30, 60]:
+        raise HTTPException(status_code=400, detail="La duración del turno debe ser 15, 30 o 60 minutos")
+    save_horarios(db, config.model_dump())
+    return get_horarios(db)
+
+@app.get("/api/citas/disponibilidad", response_model=schemas.DisponibilidadDia)
+def get_disponibilidad_dia(fecha: date, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista", "Cliente"]))):
+    cfg = get_horarios(db)
+    iso_dia = fecha.isoweekday()
+
+    if iso_dia not in cfg["dias"]:
+        return {"fecha": fecha, "dia": iso_dia, "disponible": False, "horarios": []}
+
+    citas_dia = db.query(models.Cita).filter(
+        func.date(models.Cita.fecha_hora) == fecha,
+        models.Cita.estado != models.EstadoCita.CANCELADA
+    ).all()
+
+    inicio = datetime.strptime(cfg["hora_inicio"], "%H:%M").time()
+    fin = datetime.strptime(cfg["hora_fin"], "%H:%M").time()
+    duracion = cfg["duracion_min"]
+    ahora = datetime.now()
+
+    horarios = []
+    t = inicio
+    while t < fin:
+        slot_inicio = datetime.combine(fecha, t)
+        slot_fin = slot_inicio + timedelta(minutes=duracion)
+        ocupado = slot_inicio < ahora or any(slot_inicio <= c.fecha_hora < slot_fin for c in citas_dia)
+        horarios.append({"hora": t.strftime("%H:%M"), "disponible": not ocupado})
+        t = (datetime.combine(date.today(), t) + timedelta(minutes=duracion)).time()
+
+    return {"fecha": fecha, "dia": iso_dia, "disponible": True, "horarios": horarios}
+
 # --- Clientes y Mascotas CRUD ---
+
+@app.get("/api/clientes/me", response_model=schemas.Cliente)
+def read_cliente_actual(db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Cliente"]))):
+    cliente = db.query(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).first()
+    if not cliente:
+        raise HTTPException(status_code=404, detail="No existe un perfil de cliente asociado a este usuario")
+    return cliente
 
 @app.get("/api/clientes", response_model=List[schemas.Cliente])
 def read_clientes(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
@@ -197,7 +440,20 @@ def read_clientes(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)
 @app.post("/api/clientes", response_model=schemas.Cliente)
 def create_cliente(cliente: schemas.ClienteCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
     try:
-        db_cliente = models.Cliente(**cliente.model_dump())
+        if bool(cliente.username) != bool(cliente.password):
+            raise HTTPException(status_code=400, detail="Debe indicar usuario y contraseña para crear la cuenta de acceso")
+        db_cliente = models.Cliente(**cliente.model_dump(exclude={'username', 'password'}))
+        if cliente.username and cliente.password:
+            if db.query(models.Usuario).filter(models.Usuario.username == cliente.username).first():
+                raise HTTPException(status_code=400, detail="El usuario ya existe")
+            nuevo_usuario = models.Usuario(
+                username=cliente.username,
+                hashed_password=auth.get_password_hash(cliente.password),
+                rol=models.RolEnum.CLIENTE
+            )
+            db.add(nuevo_usuario)
+            db.flush()
+            db_cliente.usuario_id = nuevo_usuario.id
         db.add(db_cliente)
         db.commit()
         db.refresh(db_cliente)
@@ -250,6 +506,66 @@ def update_mascota_foto(mascota_id: int, req: schemas.FotoRequest, db: Session =
     db.refresh(db_mascota)
     return db_mascota
 
+@app.get("/api/mascotas/{mascota_id}/historial", response_model=schemas.HistorialMascota)
+def read_historial_mascota(mascota_id: int, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista", "Cliente"]))):
+    db_mascota = db.query(models.Mascota).filter(models.Mascota.id == mascota_id).first()
+    if not db_mascota:
+        raise HTTPException(status_code=404, detail="Mascota no encontrada")
+
+    if current_user.rol == models.RolEnum.CLIENTE:
+        cliente = db.query(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).first()
+        if not cliente or db_mascota.cliente_id != cliente.id:
+            raise HTTPException(status_code=403, detail="No tienes permiso para ver esta mascota")
+
+    vacunas = db.query(models.Vacuna).filter(models.Vacuna.mascota_id == mascota_id).order_by(models.Vacuna.fecha_aplicacion.desc()).all()
+    consultas = db.query(models.Consulta).filter(models.Consulta.mascota_id == mascota_id).order_by(models.Consulta.fecha.desc()).all()
+    return {"vacunas": vacunas, "consultas": consultas}
+
+@app.post("/api/mascotas/{mascota_id}/consultas", response_model=schemas.Consulta)
+def create_consulta(mascota_id: int, consulta: schemas.ConsultaCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario"]))):
+    mascota = db.query(models.Mascota).filter(models.Mascota.id == mascota_id).first()
+    if not mascota:
+        raise HTTPException(status_code=404, detail="Mascota no encontrada")
+
+    db_consulta = models.Consulta(
+        diagnostico=consulta.diagnostico,
+        tratamiento=consulta.tratamiento,
+        peso=consulta.peso,
+        cita_id=consulta.cita_id,
+        mascota_id=mascota_id,
+        veterinario_id=current_user.id,
+    )
+    db.add(db_consulta)
+    db.commit()
+    db.refresh(db_consulta)
+    return db_consulta
+
+@app.post("/api/citas/{cita_id}/atender", response_model=schemas.Consulta)
+def atender_cita(cita_id: int, consulta: schemas.ConsultaCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario"]))):
+    db_cita = db.query(models.Cita).filter(models.Cita.id == cita_id).first()
+    if not db_cita:
+        raise HTTPException(status_code=404, detail="Cita no encontrada")
+    if db_cita.estado == models.EstadoCita.CANCELADA:
+        raise HTTPException(status_code=400, detail="No puedes atender una cita cancelada")
+    if db_cita.estado == models.EstadoCita.COMPLETADA:
+        ya_atendida = db.query(models.Consulta).filter(models.Consulta.cita_id == cita_id).first()
+        if ya_atendida:
+            raise HTTPException(status_code=400, detail="Esta cita ya fue atendida")
+
+    db_cita.estado = models.EstadoCita.COMPLETADA
+    db_consulta = models.Consulta(
+        diagnostico=consulta.diagnostico,
+        tratamiento=consulta.tratamiento,
+        peso=consulta.peso,
+        cita_id=cita_id,
+        mascota_id=db_cita.mascota_id,
+        veterinario_id=current_user.id,
+    )
+    db.add(db_consulta)
+    db.commit()
+    db.refresh(db_consulta)
+    return db_consulta
+
 # --- Inventario (Productos) CRUD ---
 
 @app.get("/api/productos", response_model=List[schemas.Producto])
@@ -260,6 +576,17 @@ def read_productos(skip: int = 0, limit: int = 100, db: Session = Depends(get_db
 def create_producto(producto: schemas.ProductoCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
     db_producto = models.Producto(**producto.model_dump())
     db.add(db_producto)
+    db.commit()
+    db.refresh(db_producto)
+    return db_producto
+
+@app.put("/api/productos/{producto_id}", response_model=schemas.Producto)
+def update_producto(producto_id: int, producto: schemas.ProductoCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    db_producto = db.query(models.Producto).filter(models.Producto.id == producto_id).first()
+    if not db_producto:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+    for key, value in producto.model_dump().items():
+        setattr(db_producto, key, value)
     db.commit()
     db.refresh(db_producto)
     return db_producto
@@ -289,6 +616,99 @@ def delete_producto(producto_id: int, db: Session = Depends(get_db), current_use
     db.delete(db_producto)
     db.commit()
     return {"detail": "Producto eliminado"}
+
+# --- Proveedores CRUD ---
+@app.get("/api/proveedores", response_model=List[schemas.Proveedor])
+def read_proveedores(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
+    return db.query(models.Proveedor).offset(skip).limit(limit).all()
+
+@app.post("/api/proveedores", response_model=schemas.Proveedor)
+def create_proveedor(proveedor: schemas.ProveedorCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    db_proveedor = models.Proveedor(**proveedor.model_dump())
+    db.add(db_proveedor)
+    db.commit()
+    db.refresh(db_proveedor)
+    return db_proveedor
+
+@app.put("/api/proveedores/{proveedor_id}", response_model=schemas.Proveedor)
+def update_proveedor(proveedor_id: int, proveedor: schemas.ProveedorCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    db_proveedor = db.query(models.Proveedor).filter(models.Proveedor.id == proveedor_id).first()
+    if not db_proveedor:
+        raise HTTPException(status_code=404, detail="Proveedor no encontrado")
+    for key, value in proveedor.model_dump().items():
+        setattr(db_proveedor, key, value)
+    db.commit()
+    db.refresh(db_proveedor)
+    return db_proveedor
+
+@app.delete("/api/proveedores/{proveedor_id}")
+def delete_proveedor(proveedor_id: int, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    db_proveedor = db.query(models.Proveedor).filter(models.Proveedor.id == proveedor_id).first()
+    if not db_proveedor:
+        raise HTTPException(status_code=404, detail="Proveedor no encontrado")
+    db.delete(db_proveedor)
+    db.commit()
+    return {"detail": "Proveedor eliminado"}
+
+# --- Ingresos de Mercadería (Compras) ---
+@app.get("/api/ingresos", response_model=List[schemas.Ingreso])
+def read_ingresos(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
+    return db.query(models.Ingreso).order_by(models.Ingreso.fecha.desc()).offset(skip).limit(limit).all()
+
+@app.post("/api/ingresos", response_model=schemas.Ingreso)
+def create_ingreso(ingreso: schemas.IngresoCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    proveedor = db.query(models.Proveedor).filter(models.Proveedor.id == ingreso.proveedor_id).first()
+    if not proveedor:
+        raise HTTPException(status_code=404, detail="Proveedor no encontrado")
+
+    total = 0.0
+    for det in ingreso.detalles:
+        prod = db.query(models.Producto).filter(models.Producto.id == det.producto_id).first()
+        if not prod:
+            raise HTTPException(status_code=400, detail=f"Producto ID {det.producto_id} no encontrado")
+        if det.cantidad <= 0:
+            raise HTTPException(status_code=400, detail="La cantidad debe ser mayor a 0")
+        prod.stock += det.cantidad
+        total += det.cantidad * det.precio_unitario
+
+    db_ingreso = models.Ingreso(
+        proveedor_id=ingreso.proveedor_id,
+        tipo_pago=ingreso.tipo_pago,
+        numero_factura=ingreso.numero_factura,
+        total=total,
+        usuario_id=current_user.id,
+    )
+    db.add(db_ingreso)
+    db.flush()
+
+    for det in ingreso.detalles:
+        subtotal = det.cantidad * det.precio_unitario
+        db.add(models.IngresoDetalle(
+            ingreso_id=db_ingreso.id,
+            producto_id=det.producto_id,
+            cantidad=det.cantidad,
+            precio_unitario=det.precio_unitario,
+            subtotal=subtotal,
+        ))
+
+    db.commit()
+    db.refresh(db_ingreso)
+    return db_ingreso
+
+@app.delete("/api/ingresos/{ingreso_id}")
+def delete_ingreso(ingreso_id: int, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    db_ingreso = db.query(models.Ingreso).filter(models.Ingreso.id == ingreso_id).first()
+    if not db_ingreso:
+        raise HTTPException(status_code=404, detail="Ingreso no encontrado")
+
+    for det in db_ingreso.detalles:
+        prod = db.query(models.Producto).filter(models.Producto.id == det.producto_id).first()
+        if prod:
+            prod.stock = max(0, prod.stock - det.cantidad)
+
+    db.delete(db_ingreso)
+    db.commit()
+    return {"detail": "Ingreso eliminado y stock revertido"}
 
 # --- Ventas CRUD ---
 @app.post("/api/ventas", response_model=schemas.Venta)
@@ -336,7 +756,40 @@ def read_ventas(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), 
 # --- Vacunas y Recordatorios ---
 @app.post("/api/mascotas/{mascota_id}/vacunas", response_model=schemas.Vacuna)
 def create_vacuna(mascota_id: int, vacuna: schemas.VacunaCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario"]))):
-    db_vacuna = models.Vacuna(**vacuna.model_dump(), mascota_id=mascota_id, veterinario_id=current_user.id)
+    mascota = db.query(models.Mascota).filter(models.Mascota.id == mascota_id).first()
+    if not mascota:
+        raise HTTPException(status_code=404, detail="Mascota no encontrada")
+
+    tipo = (vacuna.tipo or "").strip()
+    producto = None
+    if vacuna.producto_id:
+        producto = db.query(models.Producto).filter(models.Producto.id == vacuna.producto_id).first()
+        if not producto:
+            raise HTTPException(status_code=404, detail="Producto no encontrado")
+        if producto.stock <= 0:
+            raise HTTPException(status_code=400, detail=f"Stock insuficiente para '{producto.nombre}'")
+        if not tipo:
+            tipo = producto.nombre
+
+    if not tipo:
+        raise HTTPException(status_code=400, detail="Debes indicar el tipo de vacuna o elegir un producto del inventario")
+
+    proxima_dosis = vacuna.proxima_dosis
+    if vacuna.intervalo_dias and vacuna.intervalo_dias > 0:
+        proxima_dosis = vacuna.fecha_aplicacion + timedelta(days=vacuna.intervalo_dias)
+
+    db_vacuna = models.Vacuna(
+        tipo=tipo,
+        fecha_aplicacion=vacuna.fecha_aplicacion,
+        proxima_dosis=proxima_dosis,
+        producto_id=vacuna.producto_id,
+        intervalo_dias=vacuna.intervalo_dias,
+        mascota_id=mascota_id,
+        veterinario_id=current_user.id,
+    )
+    if producto:
+        producto.stock -= 1
+
     db.add(db_vacuna)
     db.commit()
     db.refresh(db_vacuna)

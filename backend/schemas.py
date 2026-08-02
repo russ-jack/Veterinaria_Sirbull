@@ -38,9 +38,46 @@ class FotoRequest(BaseModel):
 class MascotaCreate(MascotaBase):
     pass
 
+# --- Vacuna Schemas (definidos antes de Mascota para poder anidar la lista) ---
+class VacunaBase(BaseModel):
+    tipo: str = ""
+    fecha_aplicacion: date
+    proxima_dosis: Optional[date] = None
+    producto_id: Optional[int] = None
+    intervalo_dias: Optional[int] = None
+
+class VacunaCreate(VacunaBase):
+    pass
+
+class Vacuna(VacunaBase):
+    id: int
+    mascota_id: int
+    veterinario_id: int
+    producto_nombre: Optional[str] = None
+    model_config = ConfigDict(from_attributes=True)
+
+class ConsultaBase(BaseModel):
+    diagnostico: str
+    tratamiento: str
+    peso: Optional[float] = None
+    cita_id: Optional[int] = None
+
+class ConsultaCreate(ConsultaBase):
+    pass
+
+class Consulta(ConsultaBase):
+    id: int
+    fecha: datetime
+    veterinario_id: int
+    mascota_id: int
+    cita_motivo: Optional[str] = None
+    model_config = ConfigDict(from_attributes=True)
+
 class Mascota(MascotaBase):
     id: int
     cliente_id: int
+    vacunas: List[Vacuna] = []
+    consultas: List[Consulta] = []
     class Config:
         from_attributes = True
 
@@ -52,7 +89,8 @@ class ClienteBase(BaseModel):
     email: Optional[EmailStr] = None
 
 class ClienteCreate(ClienteBase):
-    pass
+    username: Optional[str] = None
+    password: Optional[str] = None
 
 class Cliente(ClienteBase):
     id: int
@@ -88,38 +126,94 @@ class Cita(CitaBase):
     class Config:
         from_attributes = True
 
+class CitaConMascota(CitaBase):
+    id: int
+    estado: str
+    motivo_cancelacion: Optional[str] = None
+    mascota_nombre: str
+    model_config = ConfigDict(from_attributes=True)
+
+class CancelarCitaRequest(BaseModel):
+    motivo_cancelacion: str
+
+class ReprogramarCitaRequest(BaseModel):
+    fecha_hora: datetime
+    motivo: Optional[str] = None
+
 # --- Producto Schemas ---
 class ProductoBase(BaseModel):
     codigo: str
+    codigo_barra: Optional[str] = None
     nombre: str
     descripcion: Optional[str] = None
     precio: float
     stock: int
     stock_minimo: int
     proveedor_id: Optional[int] = None
+    imagen: Optional[str] = None
 
 class ProductoCreate(ProductoBase):
     pass
 
 class Producto(ProductoBase):
     id: int
+    proveedor_nombre: Optional[str] = None
     class Config:
         from_attributes = True
 
-# --- Vacuna Schemas ---
-class VacunaBase(BaseModel):
-    tipo: str
-    fecha_aplicacion: date
-    proxima_dosis: Optional[date] = None
+# --- Proveedor Schemas ---
+class ProveedorBase(BaseModel):
+    ruc: str
+    nombre: str
+    telefono: Optional[str] = None
+    direccion: Optional[str] = None
+    email: Optional[str] = None
 
-class VacunaCreate(VacunaBase):
+class ProveedorCreate(ProveedorBase):
     pass
 
-class Vacuna(VacunaBase):
+class Proveedor(ProveedorBase):
     id: int
-    mascota_id: int
-    veterinario_id: int
     model_config = ConfigDict(from_attributes=True)
+
+# --- Ingresos de Mercadería ---
+class IngresoDetalleCreate(BaseModel):
+    producto_id: int
+    cantidad: int
+    precio_unitario: float
+
+class IngresoDetalle(BaseModel):
+    id: int
+    producto_id: int
+    cantidad: int
+    precio_unitario: float
+    subtotal: float
+    producto_nombre: Optional[str] = None
+    model_config = ConfigDict(from_attributes=True)
+
+class IngresoCreate(BaseModel):
+    proveedor_id: int
+    tipo_pago: str = "Contado"
+    numero_factura: Optional[str] = None
+    detalles: List[IngresoDetalleCreate]
+
+class Ingreso(BaseModel):
+    id: int
+    fecha: datetime
+    proveedor_id: int
+    tipo_pago: str
+    numero_factura: Optional[str] = None
+    total: float
+    proveedor_nombre: Optional[str] = None
+    detalles: List[IngresoDetalle] = []
+    model_config = ConfigDict(from_attributes=True)
+
+# --- Vacuna Schemas (definidos arriba, antes de Mascota) ---
+
+# --- Historial Clínico (lectura para el Cliente) ---
+class HistorialMascota(BaseModel):
+    vacunas: List[Vacuna]
+    consultas: List[Consulta]
 
 # --- Ventas Schemas ---
 class DetalleVentaBase(BaseModel):
@@ -136,7 +230,7 @@ class DetalleVenta(DetalleVentaBase):
     model_config = ConfigDict(from_attributes=True)
 
 class VentaBase(BaseModel):
-    cliente_id: int
+    cliente_id: Optional[int] = None
     metodo_pago: str
 
 class VentaCreate(VentaBase):
@@ -161,3 +255,20 @@ class Auditoria(AuditoriaBase):
     id: int
     timestamp: datetime
     model_config = ConfigDict(from_attributes=True)
+
+# --- Horarios de Atención y Disponibilidad ---
+class HorarioConfig(BaseModel):
+    dias: List[int] = [1, 2, 3, 4, 5, 6]
+    hora_inicio: str = "09:00"
+    hora_fin: str = "18:00"
+    duracion_min: int = 30
+
+class HorarioSlot(BaseModel):
+    hora: str
+    disponible: bool
+
+class DisponibilidadDia(BaseModel):
+    fecha: date
+    dia: int
+    disponible: bool
+    horarios: List[HorarioSlot]

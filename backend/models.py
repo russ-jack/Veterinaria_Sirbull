@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, DateTime, Date, Float, Enum
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, DateTime, Date, Float, Enum, Text
 from sqlalchemy.orm import relationship
 import enum
 import datetime
@@ -70,8 +70,14 @@ class Consulta(Base):
     peso = Column(Float, nullable=True)
     veterinario_id = Column(Integer, ForeignKey("usuarios.id"))
     mascota_id = Column(Integer, ForeignKey("mascotas.id"))
+    cita_id = Column(Integer, ForeignKey("citas.id"), nullable=True)
     
     mascota = relationship("Mascota", back_populates="consultas")
+    cita = relationship("Cita")
+
+    @property
+    def cita_motivo(self):
+        return self.cita.motivo if self.cita else None
 
 class Vacuna(Base):
     __tablename__ = "vacunas"
@@ -79,10 +85,17 @@ class Vacuna(Base):
     tipo = Column(String)
     fecha_aplicacion = Column(Date)
     proxima_dosis = Column(Date, nullable=True)
+    producto_id = Column(Integer, ForeignKey("productos.id"), nullable=True)
+    intervalo_dias = Column(Integer, nullable=True)
     mascota_id = Column(Integer, ForeignKey("mascotas.id"))
     veterinario_id = Column(Integer, ForeignKey("usuarios.id"))
     
     mascota = relationship("Mascota", back_populates="vacunas")
+    producto = relationship("Producto")
+
+    @property
+    def producto_nombre(self):
+        return self.producto.nombre if self.producto else None
 
 class Proveedor(Base):
     __tablename__ = "proveedores"
@@ -90,13 +103,18 @@ class Proveedor(Base):
     ruc = Column(String, unique=True, index=True)
     nombre = Column(String)
     telefono = Column(String, nullable=True)
+    direccion = Column(String, nullable=True)
+    email = Column(String, nullable=True)
     
     productos = relationship("Producto", back_populates="proveedor")
+    ingresos = relationship("Ingreso", back_populates="proveedor")
 
 class Producto(Base):
     __tablename__ = "productos"
     id = Column(Integer, primary_key=True, index=True)
     codigo = Column(String, unique=True, index=True)
+    codigo_barra = Column(String, nullable=True)
+    imagen = Column(Text, nullable=True)
     nombre = Column(String)
     descripcion = Column(String, nullable=True)
     precio = Column(Float)
@@ -105,6 +123,43 @@ class Producto(Base):
     proveedor_id = Column(Integer, ForeignKey("proveedores.id"), nullable=True)
 
     proveedor = relationship("Proveedor", back_populates="productos")
+
+    @property
+    def proveedor_nombre(self):
+        return self.proveedor.nombre if self.proveedor else None
+
+class Ingreso(Base):
+    __tablename__ = "ingresos"
+    id = Column(Integer, primary_key=True, index=True)
+    fecha = Column(DateTime, default=datetime.datetime.utcnow)
+    proveedor_id = Column(Integer, ForeignKey("proveedores.id"))
+    tipo_pago = Column(String)
+    numero_factura = Column(String, nullable=True)
+    total = Column(Float, default=0.0)
+    usuario_id = Column(Integer, ForeignKey("usuarios.id"))
+    
+    proveedor = relationship("Proveedor", back_populates="ingresos")
+    detalles = relationship("IngresoDetalle", back_populates="ingreso", cascade="all, delete-orphan")
+
+    @property
+    def proveedor_nombre(self):
+        return self.proveedor.nombre if self.proveedor else None
+
+class IngresoDetalle(Base):
+    __tablename__ = "ingresos_detalle"
+    id = Column(Integer, primary_key=True, index=True)
+    ingreso_id = Column(Integer, ForeignKey("ingresos.id"))
+    producto_id = Column(Integer, ForeignKey("productos.id"))
+    cantidad = Column(Integer)
+    precio_unitario = Column(Float)
+    subtotal = Column(Float)
+    
+    ingreso = relationship("Ingreso", back_populates="detalles")
+    producto = relationship("Producto")
+
+    @property
+    def producto_nombre(self):
+        return self.producto.nombre if self.producto else None
 
 class Venta(Base):
     __tablename__ = "ventas"
@@ -140,3 +195,8 @@ class Auditoria(Base):
     detalle = Column(String, nullable=True)
     
     usuario = relationship("Usuario")
+
+class Configuracion(Base):
+    __tablename__ = "configuracion"
+    clave = Column(String, primary_key=True, index=True)
+    valor = Column(String, nullable=True)
