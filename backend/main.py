@@ -13,7 +13,7 @@ try:
 except ImportError:
     from database import SessionLocal, engine
 import models, schemas, auth
-from typing import List
+from typing import List, Optional
 import os
 import json
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -55,6 +55,31 @@ def _migrate_schema():
                 conn.execute(text("ALTER TABLE productos ADD COLUMN codigo_barra VARCHAR"))
             if "imagen" not in cols:
                 conn.execute(text("ALTER TABLE productos ADD COLUMN imagen TEXT"))
+    if "mascotas" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("mascotas")}
+        with engine.begin() as conn:
+            if "activo" not in cols:
+                conn.execute(text("ALTER TABLE mascotas ADD COLUMN activo BOOLEAN DEFAULT 1"))
+                conn.execute(text("UPDATE mascotas SET activo = 1 WHERE activo IS NULL"))
+    if "ventas" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("ventas")}
+        with engine.begin() as conn:
+            if "tipo_comprobante" not in cols:
+                conn.execute(text("ALTER TABLE ventas ADD COLUMN tipo_comprobante VARCHAR"))
+            if "codigo_recojo" not in cols:
+                conn.execute(text("ALTER TABLE ventas ADD COLUMN codigo_recojo VARCHAR"))
+            if "estado" not in cols:
+                conn.execute(text("ALTER TABLE ventas ADD COLUMN estado VARCHAR"))
+            if "documento_fiscal" not in cols:
+                conn.execute(text("ALTER TABLE ventas ADD COLUMN documento_fiscal VARCHAR"))
+            conn.execute(text("UPDATE ventas SET tipo_comprobante = 'Boleta' WHERE tipo_comprobante IS NULL"))
+            conn.execute(text("UPDATE ventas SET estado = 'PENDIENTE' WHERE estado IS NULL"))
+            conn.execute(text("UPDATE ventas SET codigo_recojo = 'SRB-' || UPPER(HEX(RANDOMBLOB(3))) WHERE codigo_recojo IS NULL"))
+    if "clientes" in inspector.get_table_names():
+        cols = {c["name"] for c in inspector.get_columns("clientes")}
+        with engine.begin() as conn:
+            if "foto_url" not in cols:
+                conn.execute(text("ALTER TABLE clientes ADD COLUMN foto_url TEXT"))
 
 _migrate_schema()
 
@@ -172,7 +197,7 @@ def read_root():
 @limiter.limit("5/minute")
 def login_for_access_token(request: Request, form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     user = db.query(models.Usuario).filter(models.Usuario.username == form_data.username).first()
-    if not user or not auth.verify_password(form_data.password, user.hashed_password):
+    if not user or not user.is_active or not auth.verify_password(form_data.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username or password",
@@ -335,11 +360,16 @@ def cancelar_cita_cliente(cita_id: int, req: schemas.CancelarCitaRequest, db: Se
     return db_cita
 
 @app.put("/api/citas/{cita_id}/estado", response_model=schemas.Cita)
-def update_cita_estado(cita_id: int, estado: str, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
+def update_cita_estado(cita_id: int, estado: str, motivo_cancelacion: Optional[str] = None, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
     db_cita = db.query(models.Cita).filter(models.Cita.id == cita_id).first()
     if not db_cita:
         raise HTTPException(status_code=404, detail="Cita no encontrada")
-    db_cita.estado = getattr(models.EstadoCita, estado.upper())
+    nuevo_estado = getattr(models.EstadoCita, estado.upper())
+    if nuevo_estado == models.EstadoCita.CANCELADA and not (motivo_cancelacion or "").strip():
+        raise HTTPException(status_code=400, detail="Debe indicar el motivo de cancelación")
+    db_cita.estado = nuevo_estado
+    if nuevo_estado == models.EstadoCita.CANCELADA:
+        db_cita.motivo_cancelacion = motivo_cancelacion.strip()
     db.commit()
     db.refresh(db_cita)
     return db_cita
@@ -489,6 +519,16 @@ def read_mascotas(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)
         return db.query(models.Mascota).join(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).offset(skip).limit(limit).all()
     mascotas = db.query(models.Mascota).offset(skip).limit(limit).all()
     return mascotas
+
+@app.put("/api/clientes/me/foto", response_model=schemas.Cliente)
+def update_cliente_foto(req: schemas.FotoRequest, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Cliente"]))):
+    cliente = db.query(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).first()
+    if not cliente:
+        raise HTTPException(status_code=404, detail="No existe un perfil de cliente asociado a este usuario")
+    cliente.foto_url = req.foto_base64
+    db.commit()
+    db.refresh(cliente)
+    return cliente
 
 @app.put("/api/mascotas/{mascota_id}/foto", response_model=schemas.Mascota)
 def update_mascota_foto(mascota_id: int, req: schemas.FotoRequest, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista", "Cliente"]))):
@@ -720,6 +760,23 @@ def create_venta(venta: schemas.VentaCreate, db: Session = Depends(get_db), curr
             raise HTTPException(status_code=400, detail="Cliente no encontrado")
         venta.cliente_id = cliente.id
 
+    # Validate comprobante
+    if venta.tipo_comprobante not in ["Boleta", "Factura"]:
+        raise HTTPException(status_code=400, detail="Tipo de comprobante inválido (Boleta o Factura)")
+
+    # Validate documento fiscal
+    doc = (venta.documento_fiscal or "").strip()
+    if venta.tipo_comprobante == "Factura":
+        if not doc:
+            raise HTTPException(status_code=400, detail="Debe indicar el RUC para emitir Factura")
+        if not (doc.isdigit() and len(doc) == 11):
+            raise HTTPException(status_code=400, detail="El RUC debe tener 11 dígitos")
+    else:
+        if not doc:
+            raise HTTPException(status_code=400, detail="Debe indicar el DNI para emitir Boleta")
+        if not (doc.isdigit() and len(doc) == 8):
+            raise HTTPException(status_code=400, detail="El DNI debe tener 8 dígitos")
+
     # Calculate total and check stock
     total = 0.0
     for det in venta.detalles:
@@ -730,7 +787,18 @@ def create_venta(venta: schemas.VentaCreate, db: Session = Depends(get_db), curr
         prod.stock -= det.cantidad
         total += det.cantidad * det.precio_unitario
 
-    db_venta = models.Venta(cliente_id=venta.cliente_id, metodo_pago=venta.metodo_pago, total=total)
+    # Generar código de recojo único
+    codigo_recojo = _generar_codigo_recojo(db)
+
+    db_venta = models.Venta(
+        cliente_id=venta.cliente_id,
+        metodo_pago=venta.metodo_pago,
+        tipo_comprobante=venta.tipo_comprobante,
+        documento_fiscal=doc,
+        total=total,
+        codigo_recojo=codigo_recojo,
+        estado=models.VentaEstado.PENDIENTE,
+    )
     db.add(db_venta)
     db.flush()
 
@@ -749,9 +817,38 @@ def create_venta(venta: schemas.VentaCreate, db: Session = Depends(get_db), curr
     db.refresh(db_venta)
     return db_venta
 
+def _generar_codigo_recojo(db):
+    import secrets, string
+    for _ in range(50):
+        codigo = "SRB-" + "".join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(6))
+        if not db.query(models.Venta).filter(models.Venta.codigo_recojo == codigo).first():
+            return codigo
+    return f"SRB-{db.query(models.Venta).count() + 1:06d}"
+
 @app.get("/api/ventas", response_model=List[schemas.Venta])
 def read_ventas(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Veterinario", "Recepcionista"]))):
     return db.query(models.Venta).order_by(models.Venta.fecha.desc()).offset(skip).limit(limit).all()
+
+@app.get("/api/ventas/mias", response_model=List[schemas.Venta])
+def read_mis_ventas(db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Cliente"]))):
+    cliente = db.query(models.Cliente).filter(models.Cliente.usuario_id == current_user.id).first()
+    if not cliente:
+        raise HTTPException(status_code=404, detail="No existe un perfil de cliente asociado a este usuario")
+    return db.query(models.Venta).filter(models.Venta.cliente_id == cliente.id).order_by(models.Venta.fecha.desc()).all()
+
+@app.put("/api/ventas/{venta_id}/estado", response_model=schemas.Venta)
+def update_venta_estado(venta_id: int, estado: str, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador", "Recepcionista"]))):
+    db_venta = db.query(models.Venta).filter(models.Venta.id == venta_id).first()
+    if not db_venta:
+        raise HTTPException(status_code=404, detail="Venta no encontrada")
+    try:
+        nuevo_estado = getattr(models.VentaEstado, estado.upper())
+    except AttributeError:
+        raise HTTPException(status_code=400, detail="Estado inválido")
+    db_venta.estado = nuevo_estado
+    db.commit()
+    db.refresh(db_venta)
+    return db_venta
 
 # --- Vacunas y Recordatorios ---
 @app.post("/api/mascotas/{mascota_id}/vacunas", response_model=schemas.Vacuna)
@@ -814,6 +911,7 @@ def get_recordatorios(db: Session = Depends(get_db), current_user: models.Usuari
     for v in vacunas_proximas:
         resultados.append({
             "vacuna_id": v.id,
+            "mascota_id": v.mascota_id,
             "tipo": v.tipo,
             "proxima_dosis": v.proxima_dosis,
             "mascota_nombre": v.mascota.nombre,
@@ -824,7 +922,6 @@ def get_recordatorios(db: Session = Depends(get_db), current_user: models.Usuari
     return resultados
 
 # --- Reportes y Gráficos (Phase 6) ---
-from typing import Optional
 from sqlalchemy import desc
 
 @app.get("/api/reportes/ventas")
@@ -937,3 +1034,62 @@ def recuperar_password(request: schemas.RecuperarPasswordRequest, db: Session = 
     # (Como es mock para la universidad, no enviamos correo real).
     
     return {"detail": "Si el correo está registrado, recibirás un enlace de recuperación."}
+
+# --- Gestión de Usuarios (RF-014) ---
+@app.get("/api/usuarios", response_model=List[schemas.Usuario])
+def read_usuarios(db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    return db.query(models.Usuario).order_by(models.Usuario.id).all()
+
+@app.post("/api/usuarios", response_model=schemas.Usuario)
+def create_usuario(usuario: schemas.UsuarioCreate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    try:
+        rol_valido = models.RolEnum(usuario.rol)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Rol inválido")
+    if db.query(models.Usuario).filter(models.Usuario.username == usuario.username).first():
+        raise HTTPException(status_code=400, detail="El nombre de usuario ya existe")
+    db_usuario = models.Usuario(
+        username=usuario.username,
+        hashed_password=auth.get_password_hash(usuario.password),
+        rol=rol_valido,
+        is_active=True,
+    )
+    db.add(db_usuario)
+    db.commit()
+    db.refresh(db_usuario)
+    return db_usuario
+
+@app.put("/api/usuarios/{usuario_id}", response_model=schemas.Usuario)
+def update_usuario(usuario_id: int, usuario: schemas.UsuarioUpdate, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    db_usuario = db.query(models.Usuario).filter(models.Usuario.id == usuario_id).first()
+    if not db_usuario:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    if usuario.username and usuario.username != db_usuario.username:
+        if db.query(models.Usuario).filter(models.Usuario.username == usuario.username).first():
+            raise HTTPException(status_code=400, detail="El nombre de usuario ya existe")
+        db_usuario.username = usuario.username
+    if usuario.rol is not None:
+        try:
+            db_usuario.rol = models.RolEnum(usuario.rol)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Rol inválido")
+    if usuario.password:
+        db_usuario.hashed_password = auth.get_password_hash(usuario.password)
+    if usuario.is_active is not None:
+        if usuario_id == current_user.id and not usuario.is_active:
+            raise HTTPException(status_code=400, detail="No puedes desactivar tu propia cuenta")
+        db_usuario.is_active = usuario.is_active
+    db.commit()
+    db.refresh(db_usuario)
+    return db_usuario
+
+@app.delete("/api/usuarios/{usuario_id}")
+def delete_usuario(usuario_id: int, db: Session = Depends(get_db), current_user: models.Usuario = Depends(auth.require_roles(["Administrador"]))):
+    if usuario_id == current_user.id:
+        raise HTTPException(status_code=400, detail="No puedes eliminar tu propia cuenta")
+    db_usuario = db.query(models.Usuario).filter(models.Usuario.id == usuario_id).first()
+    if not db_usuario:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    db.delete(db_usuario)
+    db.commit()
+    return {"detail": "Usuario eliminado"}

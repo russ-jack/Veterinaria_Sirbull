@@ -1,0 +1,2062 @@
+INFO:     127.0.0.1:53468 - "OPTIONS /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53469 - "OPTIONS /api/citas/proximas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53470 - "OPTIONS /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53470 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53469 - "GET /api/citas/proximas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "OPTIONS /api/clientes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "GET /api/clientes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53474 - "GET /api/citas/proximas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/clientes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53485 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "POST /token HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/ventas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53486 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53495 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53486 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53494 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53495 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53496 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53494 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53496 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53494 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53496 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53493 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53492 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53494 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53495 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53494 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53492 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53493 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53493 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53486 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "OPTIONS /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53493 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53492 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53495 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53494 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53495 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53486 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53493 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53496 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53496 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53523 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53614 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53620 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53624 - "POST /token HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53624 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53616 - "OPTIONS /api/ventas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53616 - "POST /api/ventas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53636 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53634 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53633 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53633 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53637 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53627 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53627 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53635 - "GET /api/productos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/disponibilidad?fecha=2026-08-07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/disponibilidad?fecha=2026-08-04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/disponibilidad?fecha=2026-08-05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/disponibilidad?fecha=2026-08-03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/disponibilidad?fecha=2026-08-06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/disponibilidad?fecha=2026-08-09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/disponibilidad?fecha=2026-08-08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "OPTIONS /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "OPTIONS /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "OPTIONS /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "OPTIONS /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "OPTIONS /api/ventas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53655 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53657 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53654 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53658 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53659 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53659 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "GET /api/clientes/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/mascotas HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/citas/mias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/recordatorios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "GET /api/ventas/mias HTTP/1.1" 500 Internal Server Error

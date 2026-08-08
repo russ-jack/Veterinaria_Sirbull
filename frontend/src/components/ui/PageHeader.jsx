@@ -5,7 +5,7 @@ export default function PageHeader({ title, description, icon, actions }) {
     <div className="mb-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
         <div className="flex items-center space-x-4">
-          {icon && <div className="w-10 h-10 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center justify-center text-indigo-600">{icon}</div>}
+          {icon && <div className="w-10 h-10 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center justify-center text-emerald-700">{icon}</div>}
           <div>
             <h1 className="mb-1 text-3xl font-bold text-slate-900 tracking-tight">
               {title}

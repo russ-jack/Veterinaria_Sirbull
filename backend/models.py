@@ -26,6 +26,7 @@ class Cliente(Base):
     telefono = Column(String, unique=True)
     email = Column(String, nullable=True)
     usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
+    foto_url = Column(String, nullable=True)
     
     usuario = relationship("Usuario")
     mascotas = relationship("Mascota", back_populates="propietario", cascade="all, delete-orphan")
@@ -38,6 +39,7 @@ class Mascota(Base):
     raza = Column(String, nullable=True)
     fecha_nacimiento = Column(Date, nullable=True)
     foto_url = Column(String, nullable=True)
+    activo = Column(Boolean, default=True)
     cliente_id = Column(Integer, ForeignKey("clientes.id"))
     
     propietario = relationship("Cliente", back_populates="mascotas")
@@ -161,6 +163,12 @@ class IngresoDetalle(Base):
     def producto_nombre(self):
         return self.producto.nombre if self.producto else None
 
+class VentaEstado(enum.Enum):
+    PENDIENTE = "Pendiente"
+    CONFIRMADA = "Confirmada"
+    ENTREGADA = "Entregada"
+    CANCELADA = "Cancelada"
+
 class Venta(Base):
     __tablename__ = "ventas"
     id = Column(Integer, primary_key=True, index=True)
@@ -168,9 +176,21 @@ class Venta(Base):
     cliente_id = Column(Integer, ForeignKey("clientes.id"))
     total = Column(Float, default=0.0)
     metodo_pago = Column(String)
+    tipo_comprobante = Column(String, default="Boleta")
+    documento_fiscal = Column(String, nullable=True)
+    codigo_recojo = Column(String, nullable=True, index=True)
+    estado = Column(Enum(VentaEstado), default=VentaEstado.PENDIENTE)
     
     cliente = relationship("Cliente")
     detalles = relationship("DetalleVenta", back_populates="venta", cascade="all, delete-orphan")
+
+    @property
+    def cliente_nombre(self):
+        return self.cliente.nombre if self.cliente else None
+
+    @property
+    def estado_nombre(self):
+        return self.estado.value if self.estado else None
 
 class DetalleVenta(Base):
     __tablename__ = "detalles_venta"
@@ -183,6 +203,10 @@ class DetalleVenta(Base):
     
     venta = relationship("Venta", back_populates="detalles")
     producto = relationship("Producto")
+
+    @property
+    def producto_nombre(self):
+        return self.producto.nombre if self.producto else None
 
 class Auditoria(Base):
     __tablename__ = "auditorias"

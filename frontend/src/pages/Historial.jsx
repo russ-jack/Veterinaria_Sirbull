@@ -52,13 +52,16 @@ export default function Historial() {
     c.mascotas.map(m => ({ ...m, propietario_nombre: c.nombre, dni: c.dni, telefono: c.telefono }))
   )
 
-  const filteredMascotas = allMascotas.filter(m => 
+  const activeMascotas = allMascotas.filter(m => m.activo !== false)
+
+  const filteredMascotas = activeMascotas.filter(m => 
     m.nombre.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    (m.especie || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
     m.propietario_nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
     m.dni.includes(searchTerm)
   )
 
-  const selectedMascota = allMascotas.find(m => m.id === selectedMascotaId)
+  const selectedMascota = activeMascotas.find(m => m.id === selectedMascotaId)
   
   const historialCitas = citas
     .filter(c => c.mascota_id === selectedMascotaId)
@@ -202,7 +205,7 @@ export default function Historial() {
             <Search className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
             <input 
               type="text"
-              placeholder="Buscar paciente o dueño..."
+              placeholder="Buscar por nombre, especie o dueño..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:ring-1 focus:ring-indigo-500 outline-none"

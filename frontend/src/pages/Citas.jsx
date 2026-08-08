@@ -43,6 +43,10 @@ export default function Citas() {
   const [reprogramarCita, setReprogramarCita] = useState(null)
   const [reprogramarFecha, setReprogramarFecha] = useState('')
 
+  const [showCancelarForm, setShowCancelarForm] = useState(false)
+  const [cancelarCita, setCancelarCita] = useState(null)
+  const [motivoCancelacion, setMotivoCancelacion] = useState('')
+
   const toLocalInput = (iso) => {
     const d = new Date(iso)
     const pad = (n) => String(n).padStart(2, '0')
@@ -168,6 +172,32 @@ export default function Citas() {
     }
   }
 
+  const openCancelar = (cita) => {
+    setCancelarCita(cita)
+    setMotivoCancelacion('')
+    setShowCancelarForm(true)
+  }
+
+  const handleCancelar = async (e) => {
+    e.preventDefault()
+    if (!motivoCancelacion.trim()) {
+      toast.error("Debes indicar el motivo de cancelación.")
+      setTimeout(() => toast.error(null), 3000)
+      return
+    }
+    try {
+      await api.put(`/api/citas/${cancelarCita.id}/estado`, null, { params: { estado: 'Cancelada', motivo_cancelacion: motivoCancelacion.trim() } })
+      toast.success("Cita cancelada correctamente.")
+      setShowCancelarForm(false)
+      setCancelarCita(null)
+      fetchCitas()
+      setTimeout(() => toast.success(null), 3000)
+    } catch (err) {
+      toast.error(err.response?.data?.detail || "Error al cancelar la cita.")
+      setTimeout(() => toast.error(null), 3000)
+    }
+  }
+
   const openAtender = (cita) => {
     setAtenderCita(cita)
     setAtenderData({ diagnostico: '', tratamiento: '', peso: '' })
@@ -277,7 +307,7 @@ export default function Citas() {
                 <button onClick={() => openReprogramar(item)} className="text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-xl transition-colors" title="Reprogramar Cita">
                   <CalendarClock className="w-4 h-4" />
                 </button>
-                <button onClick={() => updateEstado(item.id, 'Cancelada')} className="text-orange-500 hover:text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 p-2 rounded-xl transition-colors" title="Cancelar Cita">
+                <button onClick={() => openCancelar(item)} className="text-orange-500 hover:text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 p-2 rounded-xl transition-colors" title="Cancelar Cita">
                   <XCircle className="w-4 h-4" />
                 </button>
               </>
@@ -407,6 +437,36 @@ export default function Citas() {
           <div className="flex justify-end space-x-3 pt-4">
             <Button type="button" variant="ghost" onClick={() => setShowReprogramarForm(false)}>Cancelar</Button>
             <Button type="submit" variant="primary">Confirmar Reprogramación</Button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal isOpen={showCancelarForm} onClose={() => setShowCancelarForm(false)} title="Cancelar Cita">
+        {cancelarCita && (
+          <div className="mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="flex items-center mb-2">
+              <PawPrint className="w-4 h-4 mr-2 text-orange-500" />
+              <span className="font-bold text-slate-900">{getMascotaInfo(cancelarCita.mascota_id).nombre}</span>
+              <span className="text-xs text-slate-500 ml-2">({getMascotaInfo(cancelarCita.mascota_id).especie})</span>
+            </div>
+            <p className="text-xs text-slate-400 flex items-center">
+              <User className="w-3 h-3 mr-1" /> Dueño: {getMascotaInfo(cancelarCita.mascota_id).propietario_nombre}
+            </p>
+            <p className="text-xs text-slate-400 mt-1">Motivo: {cancelarCita.motivo}</p>
+            <p className="text-xs text-slate-400 mt-0.5">Fecha: {new Date(cancelarCita.fecha_hora).toLocaleString()}</p>
+          </div>
+        )}
+        <form onSubmit={handleCancelar} className="space-y-4">
+          <Input
+            label="Motivo de cancelación *"
+            required
+            value={motivoCancelacion}
+            onChange={(e) => setMotivoCancelacion(e.target.value)}
+            placeholder="Ej: El dueño no podrá asistir, emergencia, etc."
+          />
+          <div className="flex justify-end space-x-3 pt-4">
+            <Button type="button" variant="ghost" onClick={() => setShowCancelarForm(false)}>Volver</Button>
+            <Button type="submit" variant="danger">Confirmar Cancelación</Button>
           </div>
         </form>
       </Modal>

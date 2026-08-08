@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import api from '../api/axiosConfig'
-import { Shield, Hexagon, ArrowLeft, Mail, Lock, User } from 'lucide-react'
-import Card from '../components/ui/Card'
-import Button from '../components/ui/Button'
+import { ArrowLeft, Mail, Lock, User, LogIn } from 'lucide-react'
 import Input from '../components/ui/Input'
 import Modal from '../components/ui/Modal'
 
@@ -70,55 +68,36 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-[#06030F] flex flex-col items-center justify-center p-4 selection:bg-cyan-500 selection:text-white font-sans relative overflow-hidden">
+    <div className="login-page min-h-screen relative overflow-hidden bg-white font-sans selection:bg-[#047857] selection:text-white">
       
-      {/* Background Video */}
-      <video 
-        autoPlay 
-        loop 
-        muted 
-        playsInline 
-        className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none z-0 mix-blend-screen"
-      >
-        <source src="/fondo_veterinario.mp4" type="video/mp4" />
-      </video>
+      {/* Background Image */}
+      <img
+        src="/bannerlogin.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-left"
+      />
 
-      {/* Deep Background Effects */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-grid-white opacity-[0.02]"></div>
-        <div className="absolute top-[20%] left-[20%] w-[400px] h-[400px] rounded-full bg-cyan-600/20 blur-[150px] mix-blend-screen"></div>
-        <div className="absolute bottom-[20%] right-[20%] w-[400px] h-[400px] rounded-full bg-purple-600/20 blur-[150px] mix-blend-screen"></div>
-      </div>
+      {/* Content */}
+      <div className="relative z-10 min-h-screen flex flex-col">
+        
+        {/* Header */}
+        <header className="flex items-center justify-between px-6 sm:px-10 py-5 max-w-[560px]">
+          <img src="/logo-dark.png" alt="SIRBULL PET" className="h-16 sm:h-20 w-auto object-contain" />
+          <Link to="/" className="flex items-center text-slate-400 hover:text-slate-900 transition-colors text-sm font-bold">
+            <ArrowLeft className="w-4 h-4 mr-2" /> Volver
+          </Link>
+        </header>
 
-      {/* Top Nav Back Link */}
-      <div className="absolute top-0 w-full p-6 z-20 flex justify-between items-center max-w-7xl mx-auto">
-        <Link to="/" className="flex items-center text-slate-400 hover:text-white transition-colors text-sm font-bold tracking-widest uppercase">
-          <ArrowLeft className="w-4 h-4 mr-2" /> Volver al Inicio
-        </Link>
-      </div>
+        {/* Form Area (left side of banner) */}
+        <div className="flex-1 flex items-center justify-center lg:justify-start px-6 sm:px-10 pb-12">
+          <div className="w-full max-w-md animate-fade-in-up">
+            
+            <div className="mb-8">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-center">Iniciar Sesión</h1>
+            </div>
 
-      <div className="w-full max-w-md z-10 animate-fade-in-up">
-        {/* Logo Area */}
-        <div className="flex flex-col items-center justify-center mb-8">
-          <div className="relative mb-4">
-            <div className="absolute inset-0 bg-cyan-500 blur-md opacity-40"></div>
-            <Hexagon className="relative w-12 h-12 text-cyan-400 fill-cyan-400/20" />
-          </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-widest uppercase">SIRBULL PET</h1>
-          <p className="text-slate-500 mt-1 text-xs font-mono uppercase tracking-widest">Protocolo de Autenticación</p>
-        </div>
-
-        {/* Login Card matching RegisterModal styling */}
-        <Card variant="spotlight">
-          <div className="px-6 py-5 border-b border-white/5 flex justify-between items-center bg-white/5">
-            <h2 className="text-xl font-bold text-white flex items-center tracking-tight">
-              <Shield className="w-5 h-5 text-cyan-400 mr-2"/> Iniciar Sesión
-            </h2>
-          </div>
-          
-          <div className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              
+            <form onSubmit={handleSubmit} className="space-y-5">
               <Input
                 label="Usuario / ID"
                 type="text"
@@ -126,20 +105,24 @@ export default function Login() {
                 onChange={(e) => setUsername(e.target.value)}
                 required
                 icon={User}
+                labelClassName="text-sm font-medium text-slate-600 normal-case tracking-normal"
+                placeholder="Ingresa tu usuario"
               />
               
               <Input
-                label="Contraseña / Passphrase"
+                label="Contraseña"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 icon={Lock}
+                labelClassName="text-sm font-medium text-slate-600 normal-case tracking-normal"
+                placeholder="Ingresa tu contraseña"
               />
 
               {error && (
-                <div className="p-3 rounded-lg bg-red-500/10 text-red-400 text-sm font-medium border border-red-500/20 flex items-center">
-                  <div className="w-2 h-2 rounded-full bg-red-500 animate-ping mr-3"></div>
+                <div className="p-3 rounded-lg bg-red-50 text-red-600 text-sm font-medium border border-red-200 flex items-center">
+                  <div className="w-2 h-2 rounded-full bg-red-500 mr-3"></div>
                   {error}
                 </div>
               )}
@@ -148,29 +131,35 @@ export default function Login() {
                 <button 
                   type="button"
                   onClick={() => setShowForgotModal(true)}
-                  className="text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors outline-none"
+                  className="text-xs font-bold text-[#047857] hover:text-[#065F46] transition-colors outline-none"
                 >
                   ¿Olvidaste tu contraseña?
                 </button>
               </div>
 
-              <div className="pt-2">
-                <Button 
-                  type="submit" 
-                  variant="primary" 
-                  className="w-full py-3" 
-                  isLoading={loading}
-                >
-                  ACCEDER
-                </Button>
-              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3.5 rounded-xl bg-[#047857] text-white font-bold uppercase tracking-wide text-sm hover:bg-[#065F46] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {loading ? (
+                  <>
+                    <span className="animate-spin rounded-full h-5 w-5 border-2 border-white border-b-transparent"></span>
+                    Ingresando...
+                  </>
+                ) : (
+                  <>
+                    <LogIn className="w-5 h-5" /> Iniciar Sesión
+                  </>
+                )}
+              </button>
             </form>
+
+            {/* Footer info */}
+            <div className="text-center mt-6 flex items-center justify-center gap-1.5 text-xs text-slate-400">
+              <Lock className="w-3.5 h-3.5" /> Conexión segura de extremo a extremo
+            </div>
           </div>
-        </Card>
-        
-        {/* Footer info */}
-        <div className="text-center mt-6">
-          <p className="text-xs text-slate-600 font-mono">Terminal encriptada de extremo a extremo.</p>
         </div>
       </div>
 
@@ -184,19 +173,35 @@ export default function Login() {
             value={forgotEmail}
             onChange={e => setForgotEmail(e.target.value)}
             icon={Mail}
+            placeholder="tucorreo@ejemplo.com"
           />
           {forgotMsg && (
-            <div className="p-3 rounded-lg bg-cyan-500/10 text-cyan-400 text-sm font-medium border border-cyan-500/20">
+            <div className="p-3 rounded-lg bg-emerald-50 text-emerald-700 text-sm font-medium border border-emerald-200">
               {forgotMsg}
             </div>
           )}
           <div className="flex justify-end space-x-3 pt-4">
-            <Button type="button" variant="ghost" onClick={() => setShowForgotModal(false)}>
+            <button
+              type="button"
+              onClick={() => setShowForgotModal(false)}
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 hover:border-slate-300 text-sm font-bold transition-all"
+            >
               Cancelar
-            </Button>
-            <Button type="submit" variant="primary" isLoading={forgotLoading}>
-              Recuperar
-            </Button>
+            </button>
+            <button
+              type="submit"
+              disabled={forgotLoading}
+              className="px-4 py-2.5 rounded-xl bg-[#047857] text-white text-sm font-bold hover:bg-[#065F46] transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {forgotLoading ? (
+                <>
+                  <span className="animate-spin rounded-full h-4 w-4 border-2 border-white border-b-transparent"></span>
+                  Enviando...
+                </>
+              ) : (
+                'Recuperar'
+              )}
+            </button>
           </div>
         </form>
       </Modal>

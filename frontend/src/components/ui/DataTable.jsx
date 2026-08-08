@@ -40,7 +40,7 @@ export default function DataTable({
                   onClick={() => onRowClick && onRowClick(item)}
                   className={`
                     border-b border-slate-100 last:border-0 
-                    ${onRowClick ? 'cursor-pointer hover:bg-slate-50 hover:bg-indigo-50/40 transition-colors' : ''}
+                    ${onRowClick ? 'cursor-pointer hover:bg-emerald-50/40 transition-colors' : ''}
                   `}
                 >
                   {columns.map((col, colIndex) => (

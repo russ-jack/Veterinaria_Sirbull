@@ -9,6 +9,8 @@ export default defineConfig({
     react(),
   ],
   server: {
+    host: true, // Esto abre el servidor a la red local
+    port: 5173, // Opcional, puedes mantener tu puerto
     proxy: {
       '/api': {
         target: 'http://localhost:8000',

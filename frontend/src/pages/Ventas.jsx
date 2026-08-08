@@ -9,7 +9,6 @@ import DataTable from '../components/ui/DataTable'
 import Button from '../components/ui/Button'
 import Modal from '../components/ui/Modal'
 import Input from '../components/ui/Input'
-import StatusBadge from '../components/ui/StatusBadge'
 import jsPDF from 'jspdf'
 import 'jspdf-autotable'
 
@@ -22,6 +21,8 @@ export default function Ventas() {
   const [showPOS, setShowPOS] = useState(false)
   const [selectedCliente, setSelectedCliente] = useState('')
   const [metodoPago, setMetodoPago] = useState('Efectivo')
+  const [tipoComprobante, setTipoComprobante] = useState('Boleta')
+  const [documentoFiscal, setDocumentoFiscal] = useState('')
   const [carrito, setCarrito] = useState([])
   const [searchProd, setSearchProd] = useState('')
   
@@ -95,6 +96,7 @@ export default function Ventas() {
     doc.text(`Fecha: ${new Date().toLocaleString()}`, 14, 40)
     doc.text(`Cliente: ${clienteNombre}`, 14, 45)
     doc.text(`Método de Pago: ${ventaData.metodo_pago}`, 14, 50)
+    doc.text(`Comprobante: ${ventaData.tipo_comprobante}${ventaData.documento_fiscal ? ` (${ventaData.tipo_comprobante === 'Factura' ? 'RUC' : 'DNI'}: ${ventaData.documento_fiscal})` : ''}`, 14, 55)
     
     const tableColumn = ["Producto", "Cant.", "Precio Unit.", "Subtotal"]
     const tableRows = []
@@ -112,12 +114,12 @@ export default function Ventas() {
     doc.autoTable({
       head: [tableColumn],
       body: tableRows,
-      startY: 55,
+      startY: 60,
       theme: 'grid',
       headStyles: { fillColor: [34, 211, 238] }
     })
 
-    const finalY = doc.lastAutoTable.finalY || 55
+    const finalY = doc.lastAutoTable.finalY || 60
     doc.setFontSize(12)
     doc.setFont(undefined, 'bold')
     doc.text(`TOTAL: $${ventaData.total.toFixed(2)}`, 14, finalY + 10)
@@ -135,10 +137,22 @@ export default function Ventas() {
       return
     }
 
+    const doc = documentoFiscal.trim()
+    if (tipoComprobante === 'Factura' && !/^\d{11}$/.test(doc)) {
+      toast.error("Ingresa un RUC válido de 11 dígitos para emitir Factura.")
+      return
+    }
+    if (tipoComprobante === 'Boleta' && !/^\d{8}$/.test(doc)) {
+      toast.error("Ingresa un DNI válido de 8 dígitos para emitir Boleta.")
+      return
+    }
+
     try {
       const payload = {
         cliente_id: parseInt(selectedCliente),
         metodo_pago: metodoPago,
+        tipo_comprobante: tipoComprobante,
+        documento_fiscal: doc,
         detalles: carrito.map(c => ({
           producto_id: c.producto_id,
           cantidad: c.cantidad,
@@ -163,6 +177,28 @@ export default function Ventas() {
       toast.error(err.response?.data?.detail || "Error al procesar la venta.")
       setTimeout(() => toast.error(null), 5000)
     }
+  }
+
+  const handleChangeEstado = async (ventaId, estado) => {
+    try {
+      await api.put(`/api/ventas/${ventaId}/estado`, null, { params: { estado } })
+      toast.success(`Venta ${estado.toLowerCase()} correctamente.`)
+      fetchData()
+      setTimeout(() => toast.success(null), 4000)
+    } catch (err) {
+      toast.error(err.response?.data?.detail || "Error al actualizar el estado de la venta.")
+      setTimeout(() => toast.error(null), 4000)
+    }
+  }
+
+  const ventaBadgeClass = (estado) => {
+    const styles = {
+      'Pendiente': 'bg-amber-50 text-amber-700 border-amber-200',
+      'Confirmada': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'Entregada': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'Cancelada': 'bg-slate-100 text-slate-600 border-slate-200',
+    }
+    return `px-2 py-0.5 rounded-full text-xs font-bold border ${styles[estado] || styles['Pendiente']}`
   }
 
   const columns = [
@@ -191,6 +227,25 @@ export default function Ventas() {
       }
     },
     {
+      header: 'Comprobante',
+      accessor: 'tipo_comprobante',
+      render: (item) => (
+        <div>
+          <p className="text-slate-600">{item.tipo_comprobante}</p>
+          {item.documento_fiscal && (
+            <p className="text-xs text-slate-400">{item.tipo_comprobante === 'Factura' ? 'RUC' : 'DNI'}: {item.documento_fiscal}</p>
+          )}
+        </div>
+      )
+    },
+    {
+      header: 'Código de Recojo',
+      accessor: 'codigo_recojo',
+      render: (item) => (
+        <span className="font-mono font-bold text-indigo-600 text-sm">{item.codigo_recojo || '—'}</span>
+      )
+    },
+    {
       header: 'Total',
       accessor: 'total',
       render: (item) => <span className="font-bold text-indigo-600">${item.total.toFixed(2)}</span>
@@ -198,7 +253,38 @@ export default function Ventas() {
     {
       header: 'Pago',
       accessor: 'metodo_pago',
-      render: (item) => <StatusBadge status={item.metodo_pago} />
+      render: (item) => <span className="text-slate-600 text-sm">{item.metodo_pago}</span>
+    },
+    {
+      header: 'Estado',
+      accessor: 'estado',
+      render: (item) => <span className={`inline-block ${ventaBadgeClass(item.estado)}`}>{item.estado}</span>
+    },
+    {
+      header: 'Acciones',
+      accessor: 'acciones',
+      render: (item) => (
+        <div className="flex items-center space-x-2">
+          {item.estado === 'Pendiente' && (
+            <Button variant="primary" size="sm" onClick={() => handleChangeEstado(item.id, 'Confirmada')}>
+              Confirmar
+            </Button>
+          )}
+          {item.estado === 'Confirmada' && (
+            <Button variant="secondary" size="sm" onClick={() => handleChangeEstado(item.id, 'Entregada')}>
+              Entregar
+            </Button>
+          )}
+          {(item.estado === 'Pendiente' || item.estado === 'Confirmada') && (
+            <Button variant="danger" size="sm" onClick={() => handleChangeEstado(item.id, 'Cancelada')}>
+              Cancelar
+            </Button>
+          )}
+          {item.estado === 'Entregada' || item.estado === 'Cancelada' ? (
+            <span className="text-slate-400 text-xs">—</span>
+          ) : null}
+        </div>
+      )
     }
   ]
 
@@ -286,6 +372,33 @@ export default function Ventas() {
                 </select>
               </div>
               
+              <div>
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">Tipo de Comprobante</label>
+                <select 
+                  value={tipoComprobante} 
+                  onChange={e => setTipoComprobante(e.target.value)}
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-slate-900 focus:ring-1 focus:ring-indigo-500 outline-none"
+                >
+                  <option value="Boleta" className="bg-white">Boleta</option>
+                  <option value="Factura" className="bg-white">Factura</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">
+                  {tipoComprobante === 'Factura' ? 'RUC para Factura' : 'DNI para Boleta'}
+                </label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={tipoComprobante === 'Factura' ? 11 : 8}
+                  value={documentoFiscal}
+                  onChange={e => setDocumentoFiscal(e.target.value.replace(/\D/g, ''))}
+                  placeholder={tipoComprobante === 'Factura' ? 'RUC (11 dígitos)' : 'DNI (8 dígitos)'}
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-slate-900 focus:ring-1 focus:ring-indigo-500 outline-none"
+                />
+              </div>
+
               <div>
                 <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">Método de Pago</label>
                 <select 

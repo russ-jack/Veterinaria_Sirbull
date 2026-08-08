@@ -10,7 +10,6 @@ import {
   Calendar,
   Camera,
   Bell,
-  LogOut,
   Phone,
   Clock,
   Stethoscope,
@@ -24,8 +23,7 @@ import {
 } from 'lucide-react';
 import Card from '../components/ui/Card';
 import StatusBadge from '../components/ui/StatusBadge';
-import StatCard from '../components/ui/StatCard';
-import PageHeader from '../components/ui/PageHeader';
+import SiteHeader from '../components/SiteHeader';
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import Input from '../components/ui/Input';
@@ -54,6 +52,22 @@ const citaBadgeStatus = (estado) => {
   }
 };
 
+const ventaEstadoInfo = {
+  'Pendiente': { label: 'Pendiente de confirmación', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+  'Confirmada': { label: 'Listo para recoger', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  'Entregada': { label: 'Recogida', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+  'Cancelada': { label: 'Cancelada', cls: 'bg-rose-50 text-rose-600 border-rose-200' },
+};
+
+const VentaBadge = ({ estado }) => {
+  const info = ventaEstadoInfo[estado] || ventaEstadoInfo['Pendiente'];
+  return (
+    <span className={`inline-block px-2 py-0.5 rounded-full text-[0.75rem] font-bold border ${info.cls}`}>
+      {info.label}
+    </span>
+  );
+};
+
 const calcEdad = (fechaNacimiento) => {
   if (!fechaNacimiento) return null;
   const nac = new Date(fechaNacimiento);
@@ -69,29 +83,47 @@ const calcEdad = (fechaNacimiento) => {
   return `${años} año${años !== 1 ? 's' : ''}`;
 };
 
-const PetCard = ({ mascota, onSchedule, onViewHistorial, onUploadPhoto }) => {
+const diasRestantes = (fecha) => {
+  if (!fecha) return null;
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const target = new Date(fecha);
+  target.setHours(0, 0, 0, 0);
+  return Math.round((target - hoy) / 86400000);
+};
+
+const PetCard = ({ mascota, proximaDosis, onSchedule, onViewHistorial, onUploadPhoto }) => {
   const edad = calcEdad(mascota.fecha_nacimiento);
+  const days = diasRestantes(proximaDosis);
+  const doseTone = days == null ? 'emerald' : days < 0 ? 'rose' : days <= 3 ? 'orange' : days <= 7 ? 'amber' : 'emerald';
+  const doseTones = {
+    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+    amber: 'bg-amber-50 text-amber-700 border-amber-100',
+    orange: 'bg-orange-50 text-orange-700 border-orange-100',
+    rose: 'bg-rose-50 text-rose-700 border-rose-100',
+  };
   return (
     <Card
       variant="default"
-      className="flex flex-col p-5 bg-slate-50 backdrop-blur-lg border border-slate-200 hover:bg-slate-100 transition-all duration-300 hover:-translate-y-1"
+      className="flex flex-col p-5 bg-white border-slate-100 hover:border-emerald-200 hover:shadow-[0_16px_40px_-16px_rgba(4,120,87,0.25)] transition-all duration-300 hover:-translate-y-1"
     >
-      <div className="flex items-start justify-between mb-4">
+      <div className="flex items-start justify-between">
         <div className="flex items-center">
           <div className="relative">
             {mascota.foto_url ? (
               <img
                 src={mascota.foto_url}
                 alt={mascota.nombre}
-                className="w-16 h-16 rounded-2xl object-cover border border-indigo-200"
+                className="w-20 h-20 rounded-2xl object-cover border border-emerald-200 shadow-sm"
               />
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center">
-                <PawPrint className="w-8 h-8 text-indigo-600" />
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 flex items-center justify-center">
+                <PawPrint className="w-9 h-9 text-emerald-600" />
               </div>
             )}
             <label
-              className="absolute -bottom-2 -right-2 bg-slate-800 border border-slate-600 rounded-full p-1.5 cursor-pointer hover:bg-indigo-600 hover:border-indigo-500 transition-colors shadow-lg"
+              className="absolute -bottom-2 -right-2 bg-emerald-700 border-2 border-white rounded-full p-1.5 cursor-pointer hover:bg-emerald-600 transition-colors shadow-lg"
+              title="Cambiar foto"
               onClick={(e) => {
                 e.stopPropagation();
                 const input = document.createElement('input');
@@ -101,65 +133,102 @@ const PetCard = ({ mascota, onSchedule, onViewHistorial, onUploadPhoto }) => {
                 input.click();
               }}
             >
-              <Camera className="w-3 h-3 text-slate-900" />
+              <Camera className="w-3 h-3 text-white" />
             </label>
           </div>
           <div className="ml-4">
-            <h4 className="text-lg font-black text-slate-900">{mascota.nombre}</h4>
-            <div className="flex items-center space-x-2 mt-1 flex-wrap">
-              <span className="text-xs text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full capitalize">{mascota.especie}</span>
-              {mascota.raza && <span className="text-xs text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full capitalize">{mascota.raza}</span>}
+            <h4 className="text-lg font-black text-slate-900 leading-tight">{mascota.nombre}</h4>
+            <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
+              <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full capitalize">{mascota.especie}</span>
+              {mascota.raza && <span className="text-[11px] font-bold text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full capitalize">{mascota.raza}</span>}
             </div>
             {edad && (
-              <p className="text-xs text-slate-400 mt-1 flex items-center">
-                <Clock className="w-3 h-3 mr-1" /> {edad}
+              <p className="text-xs text-slate-400 mt-1.5 flex items-center font-medium">
+                <Clock className="w-3.5 h-3.5 mr-1" /> {edad}
               </p>
             )}
           </div>
         </div>
       </div>
 
-      <div className="mt-4 pt-4 border-t border-slate-200 flex gap-2">
+      {days != null ? (
+        <div className={`mt-4 flex items-center justify-between rounded-xl border px-3 py-2 ${doseTones[doseTone]}`}>
+          <span className="text-xs font-bold flex items-center">
+            <Syringe className="w-3.5 h-3.5 mr-1.5" /> Próxima dosis
+          </span>
+          <span className="text-xs font-black tabular-nums">
+            {formatDate(proximaDosis)} · {days < 0 ? `vencida hace ${-days}d` : days === 0 ? 'hoy' : `en ${days}d`}
+          </span>
+        </div>
+      ) : (
+        <div className="mt-4 flex items-center justify-between rounded-xl border px-3 py-2 bg-slate-50 text-slate-400 border-slate-200">
+          <span className="text-xs font-bold flex items-center">
+            <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" /> Vacunación al día
+          </span>
+          <span className="text-xs font-medium">Sin dosis próxima</span>
+        </div>
+      )}
+
+      <div className="mt-auto pt-4 border-t border-slate-100 flex items-center gap-2.5">
         <Button
           variant="secondary"
           size="sm"
           onClick={() => onViewHistorial(mascota)}
-          className="flex-1 text-xs"
+          className="flex-1 text-xs font-bold"
         >
-          <FileText className="w-4 h-4 mr-1" /> Historial
+          <FileText className="w-4 h-4 mr-1.5" /> Historial Clínico
         </Button>
-        <Button
-          variant="primary"
-          size="sm"
+        <button
+          type="button"
+          title={`Agendar cita para ${mascota.nombre}`}
+          aria-label={`Agendar cita para ${mascota.nombre}`}
           onClick={() => onSchedule(mascota.id)}
-          className="flex-1 text-xs"
+          className="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_3px_10px_-2px_rgba(4,120,87,0.5)] hover:from-emerald-500 hover:to-emerald-600 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_24px_-8px_rgba(4,120,87,0.6)] active:translate-y-0 transition-all duration-200"
         >
-          <Calendar className="w-4 h-4 mr-1" /> Agendar
-        </Button>
+          <CalendarPlus className="w-5 h-5" />
+        </button>
       </div>
     </Card>
   );
 };
 
 const ReminderItem = ({ recordatorio }) => {
-  const isOverdue = new Date(recordatorio.proxima_dosis) < new Date();
+  const days = diasRestantes(recordatorio.proxima_dosis);
+  const isOverdue = days != null && days < 0;
+  const tone = isOverdue ? 'rose' : days <= 3 ? 'orange' : days <= 7 ? 'amber' : 'emerald';
+  const styles = {
+    rose: { box: 'bg-rose-50 border-rose-100', icon: 'text-rose-500', bar: 'bg-rose-500', pill: 'bg-rose-50 text-rose-700 border-rose-100' },
+    orange: { box: 'bg-orange-50 border-orange-100', icon: 'text-orange-500', bar: 'bg-orange-500', pill: 'bg-orange-50 text-orange-700 border-orange-100' },
+    amber: { box: 'bg-amber-50 border-amber-100', icon: 'text-amber-600', bar: 'bg-amber-500', pill: 'bg-amber-50 text-amber-700 border-amber-100' },
+    emerald: { box: 'bg-emerald-50 border-emerald-100', icon: 'text-emerald-600', bar: 'bg-emerald-500', pill: 'bg-emerald-50 text-emerald-700 border-emerald-100' },
+  };
+  const s = styles[tone];
+  const label = isOverdue
+    ? `Vencida hace ${-days} ${days === -1 ? 'día' : 'días'}`
+    : days === 0 ? 'Hoy' : `En ${days} ${days === 1 ? 'día' : 'días'}`;
+
   return (
     <Card
       variant="secondary"
-      className="flex items-start space-x-3 p-4 bg-slate-50 backdrop-blur-lg border border-slate-200 transition-all duration-200 hover:bg-slate-100"
+      className="p-4 bg-white border-slate-100 hover:border-slate-200 hover:shadow-md transition-all duration-200"
     >
-      <div className="inline-flex p-2 rounded-xl bg-orange-500/10 border border-orange-500/20">
-        <Syringe className="w-4 h-4 text-orange-400" />
-      </div>
-      <div className="flex-1">
-        <div className="flex items-center justify-between">
-          <h4 className="font-semibold text-slate-900">{recordatorio.tipo}</h4>
-          <StatusBadge status={isOverdue ? 'vencido' : 'pendiente'} size="sm" />
+      <div className="flex items-start space-x-3">
+        <div className={`inline-flex p-2.5 rounded-xl border ${s.box}`}>
+          <Syringe className={`w-4 h-4 ${s.icon}`} />
         </div>
-        <p className="text-xs text-indigo-600 font-medium mt-0.5">{recordatorio.mascota_nombre}</p>
-        <p className="text-xs text-slate-400">
-          {isOverdue ? 'Vencida' : 'Próxima dosis'}: {formatDate(recordatorio.proxima_dosis)}
-        </p>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <h4 className="font-bold text-sm text-slate-900 truncate">{recordatorio.tipo}</h4>
+            <span className={`shrink-0 text-[11px] font-black px-2 py-0.5 rounded-full border ${s.pill}`}>{label}</span>
+          </div>
+          <p className="text-xs text-emerald-700 font-semibold mt-0.5">{recordatorio.mascota_nombre}</p>
+          <div className="mt-2 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+            <div className={`h-full rounded-full ${s.bar}`} style={{ width: isOverdue ? '100%' : `${Math.max(12, 100 - days * 8)}%` }} />
+          </div>
+          <p className="text-[11px] text-slate-400 mt-1.5 font-medium">
+            {isOverdue ? 'Próxima dosis' : 'Aplicar el'}: {formatDate(recordatorio.proxima_dosis)}
+          </p>
+        </div>
       </div>
     </Card>
   );
@@ -293,7 +362,7 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
     <Modal isOpen={isOpen} onClose={onClose} title={citaReprogramar ? 'Reprogramar Cita' : 'Agendar Nueva Cita'} maxWidth="max-w-2xl lg:max-w-3xl">
       <form onSubmit={handleSubmit} className="space-y-5">
         {citaReprogramar && (
-          <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-sm">
+          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm">
             <p className="text-slate-500">
               Reprogramando: <span className="font-bold text-slate-900">{citaReprogramar.mascota_nombre}</span>
             </p>
@@ -309,7 +378,7 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
             <select
               value={mascotaId}
               onChange={(e) => setMascotaId(Number(e.target.value))}
-              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
             >
               <option value="">Selecciona una mascota...</option>
               {mascotas.map((m) => (
@@ -327,12 +396,12 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
             <button
               type="button"
               onClick={() => setWeekStart(startOfWeek(new Date()))}
-              className="text-[11px] font-bold text-indigo-600 hover:text-indigo-500 transition-colors"
+              className="text-[11px] font-bold text-emerald-700 hover:text-emerald-600 transition-colors"
             >
               Hoy
             </button>
           </div>
-          <div className="bg-black/30 border border-slate-200 rounded-2xl p-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3">
             <div className="flex items-center justify-between mb-3">
               <button
                 type="button"
@@ -365,7 +434,8 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
                   past: 'bg-slate-50 text-slate-500',
                   loading: 'bg-slate-50 text-slate-500',
                 }[status.type];
-                return (
+
+  return (
                   <button
                     type="button"
                     key={key}
@@ -374,13 +444,13 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
                     className={`flex flex-col items-center rounded-xl border py-2 px-1 min-w-0 transition-all
                       ${status.type === 'past' || status.type === 'loading'
                         ? 'opacity-50 cursor-not-allowed'
-                        : 'cursor-pointer hover:border-indigo-300'}
+                        : 'cursor-pointer hover:border-emerald-300'}
                       ${isSelected
-                        ? 'border-indigo-500 bg-indigo-100 shadow-md'
+                        ? 'border-emerald-500 bg-emerald-100 shadow-md'
                         : 'border-slate-200 bg-white'}`}
                   >
                     <span className="text-[10px] uppercase text-slate-500">{WEEKDAYS[(d.getDay() + 6) % 7]}</span>
-                    <span className={`text-base font-black ${isSelected ? 'text-indigo-500' : 'text-slate-900'}`}>{d.getDate()}</span>
+                    <span className={`text-base font-black ${isSelected ? 'text-emerald-600' : 'text-slate-900'}`}>{d.getDate()}</span>
                     <span className={`text-[9px] font-bold mt-1 px-1.5 py-0.5 rounded-full whitespace-nowrap ${statusColor}`}>
                       {status.type === 'loading' ? '…' : status.label}
                     </span>
@@ -424,7 +494,7 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
                     onClick={() => setSelectedTime(s.hora)}
                     className={`px-2 py-2 rounded-xl text-xs font-bold border transition-colors
                       ${selectedTime === s.hora
-                        ? 'bg-indigo-600 border-indigo-500 text-white'
+                        ? 'bg-emerald-700 border-emerald-600 text-white'
                         : s.disponible || (citaReprogramar && s.hora === originalHora)
                           ? 'bg-slate-50 border-slate-200 text-slate-900 hover:bg-slate-100'
                           : 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed line-through'}`}
@@ -439,12 +509,12 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
         </div>
 
         {selectedDate && (
-          <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+          <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
             <span className="text-sm text-slate-600 capitalize flex items-center">
-              <Calendar className="w-4 h-4 mr-2 text-indigo-600 shrink-0" />
+              <Calendar className="w-4 h-4 mr-2 text-emerald-700 shrink-0" />
               {selectedDate.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </span>
-            <span className="text-sm font-black text-indigo-500">{selectedTime || '—'}</span>
+            <span className="text-sm font-black text-emerald-700">{selectedTime || '—'}</span>
           </div>
         )}
 
@@ -459,7 +529,7 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
               value={motivo}
               onChange={(e) => setMotivo(e.target.value)}
               placeholder="Ej: Vacunación anual, control de peso, revisión de oídos..."
-              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
             />
           </div>
         )}
@@ -526,7 +596,7 @@ const HistorialModal = ({ isOpen, onClose, mascota, historial, loading }) => {
         <div className="space-y-6">
           <div>
             <h3 className="text-sm font-bold text-slate-900 flex items-center mb-3">
-              <Syringe className="w-4 h-4 mr-2 text-indigo-600" /> Vacunas
+              <Syringe className="w-4 h-4 mr-2 text-emerald-600" /> Vacunas
             </h3>
             {vacunas.length === 0 ? (
               <p className="text-sm text-slate-400">Aún no tiene vacunas registradas.</p>
@@ -541,7 +611,7 @@ const HistorialModal = ({ isOpen, onClose, mascota, historial, loading }) => {
                     {v.proxima_dosis && (
                       <div className="text-right">
                         <p className="text-xs text-slate-400">Próxima dosis</p>
-                        <p className="text-xs text-indigo-600 font-bold">{formatDate(v.proxima_dosis)}</p>
+                        <p className="text-xs text-emerald-700 font-bold">{formatDate(v.proxima_dosis)}</p>
                       </div>
                     )}
                   </div>
@@ -552,7 +622,7 @@ const HistorialModal = ({ isOpen, onClose, mascota, historial, loading }) => {
 
           <div>
             <h3 className="text-sm font-bold text-slate-900 flex items-center mb-3">
-              <Stethoscope className="w-4 h-4 mr-2 text-indigo-600" /> Consultas
+              <Stethoscope className="w-4 h-4 mr-2 text-emerald-600" /> Consultas
             </h3>
             {consultas.length === 0 ? (
               <p className="text-sm text-slate-400">Aún no tiene consultas registradas.</p>
@@ -577,16 +647,57 @@ const HistorialModal = ({ isOpen, onClose, mascota, historial, loading }) => {
   );
 };
 
+  const comprasColumns = [
+    {
+      header: 'Fecha',
+      accessor: 'fecha',
+      render: (item) => <span className="text-slate-900 font-semibold whitespace-nowrap">{formatDateTime(item.fecha)}</span>,
+    },
+    {
+      header: 'Código de Recojo',
+      accessor: 'codigo_recojo',
+      render: (item) => <span className="font-mono font-bold text-emerald-700 text-sm">{item.codigo_recojo || '—'}</span>,
+    },
+    {
+      header: 'Comprobante',
+      accessor: 'tipo_comprobante',
+      render: (item) => (
+        <div>
+          <p className="text-slate-600">{item.tipo_comprobante}</p>
+          {item.documento_fiscal && (
+            <p className="text-xs text-slate-400">{item.tipo_comprobante === 'Factura' ? 'RUC' : 'DNI'}: {item.documento_fiscal}</p>
+          )}
+        </div>
+      ),
+    },
+    {
+      header: 'Método',
+      accessor: 'metodo_pago',
+      render: (item) => <span className="text-slate-600">{item.metodo_pago}</span>,
+    },
+    {
+      header: 'Total',
+      accessor: 'total',
+      render: (item) => <span className="text-slate-900 font-bold">${item.total.toFixed(2)}</span>,
+    },
+    {
+      header: 'Estado',
+      accessor: 'estado',
+      render: (item) => <VentaBadge estado={item.estado} />,
+    },
+  ];
 export default function PortalCliente() {
   const toast = useToast();
-  const { username, logout } = useAuthStore();
+  const { username } = useAuthStore();
   const [cliente, setCliente] = useState(null);
   const [mascotas, setMascotas] = useState([]);
   const [recordatorios, setRecordatorios] = useState([]);
   const [citas, setCitas] = useState([]);
+  const [compras, setCompras] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const [showCitaModal, setShowCitaModal] = useState(false);
+  const [citasFilter, setCitasFilter] = useState('todas');
   const [citaAReprogramar, setCitaAReprogramar] = useState(null);
   const [citaACancelar, setCitaACancelar] = useState(null);
   const [mascotaHistorial, setMascotaHistorial] = useState(null);
@@ -595,16 +706,18 @@ export default function PortalCliente() {
 
   const fetchAll = useCallback(async () => {
     try {
-      const [meRes, mascotasRes, citasRes, recRes] = await Promise.all([
+      const [meRes, mascotasRes, citasRes, recRes, comprasRes] = await Promise.all([
         api.get('/api/clientes/me'),
         api.get('/api/mascotas'),
         api.get('/api/citas/mias'),
         api.get('/api/recordatorios'),
+        api.get('/api/ventas/mias'),
       ]);
       setCliente(meRes.data);
       setMascotas(mascotasRes.data);
       setCitas(citasRes.data);
       setRecordatorios(recRes.data);
+      setCompras(comprasRes.data);
     } catch (err) {
       console.error('Error fetching data', err);
       toast.error('Error al cargar los datos. Por favor intenta de nuevo.');
@@ -617,11 +730,6 @@ export default function PortalCliente() {
     fetchAll();
   }, [fetchAll]);
 
-  const handleLogout = () => {
-    logout();
-    window.location.href = '/';
-  };
-
   const handlePhotoUpload = async (mascotaId, file) => {
     if (!file) return;
     const reader = new FileReader();
@@ -633,6 +741,22 @@ export default function PortalCliente() {
       } catch (err) {
         console.error('Error al subir foto', err);
         toast.error('Error al subir la foto');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleProfilePhotoUpload = async (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = async () => {
+      try {
+        await api.put('/api/clientes/me/foto', { foto_base64: reader.result });
+        setCliente((prev) => (prev ? { ...prev, foto_url: reader.result } : prev));
+        toast.success('Foto de perfil actualizada correctamente');
+      } catch (err) {
+        console.error('Error al subir foto de perfil', err);
+        toast.error('No se pudo actualizar la foto de perfil.');
       }
     };
     reader.readAsDataURL(file);
@@ -691,6 +815,29 @@ export default function PortalCliente() {
 
   const citasPendientes = citas.filter((c) => c.estado === 'Programada');
 
+  const citasCount = {
+    todas: citas.length,
+    Programada: citasPendientes.length,
+    Completada: citas.filter((c) => c.estado === 'Completada').length,
+    Cancelada: citas.filter((c) => c.estado === 'Cancelada').length,
+  };
+  const citasFiltradas = citasFilter === 'todas' ? citas : citas.filter((c) => c.estado === citasFilter);
+
+  const dosisPorMascota = recordatorios.reduce((acc, r) => {
+    if (!acc[r.mascota_id] || new Date(r.proxima_dosis) < new Date(acc[r.mascota_id])) {
+      acc[r.mascota_id] = r.proxima_dosis;
+    }
+    return acc;
+  }, {});
+
+  const citaFilterOptions = [
+    { key: 'todas', label: 'Todas', count: citasCount.todas, empty: 'Aún no tienes citas. Agenda tu primera atención.' },
+    { key: 'Programada', label: 'Próximas', count: citasCount.Programada, empty: 'No tienes citas próximas programadas.' },
+    { key: 'Completada', label: 'Completadas', count: citasCount.Completada, empty: 'Aún no hay citas completadas.' },
+    { key: 'Cancelada', label: 'Canceladas', count: citasCount.Cancelada, empty: 'No tienes citas canceladas.' },
+  ];
+  const activeFilter = citaFilterOptions.find((f) => f.key === citasFilter) || citaFilterOptions[0];
+
   const citasColumns = [
     {
       header: 'Fecha y Hora',
@@ -700,7 +847,7 @@ export default function PortalCliente() {
     {
       header: 'Mascota',
       accessor: 'mascota_nombre',
-      render: (item) => <span className="text-indigo-600 font-bold">{item.mascota_nombre}</span>,
+      render: (item) => <span className="text-emerald-700 font-bold">{item.mascota_nombre}</span>,
     },
     { header: 'Motivo', accessor: 'motivo', render: (item) => <span className="text-slate-600">{item.motivo}</span> },
     {
@@ -728,68 +875,194 @@ export default function PortalCliente() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-600 selection:bg-indigo-600 selection:text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-fade-in-up">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <PageHeader
-          title={`Hola, ${cliente?.nombre?.split(' ')[0] || username || ''} 👋`}
-          description="Bienvenido al portal del paciente. Gestiona las citas y la salud de tus mascotas."
-          icon={<PawPrint className="w-6 h-6 text-indigo-600" />}
-        />
-        <div className="flex items-center gap-2 self-start">
-          <Link to="/tienda" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-indigo-200 bg-white text-indigo-600 hover:bg-indigo-50 font-semibold text-sm transition-colors">
-            <ShoppingBag className="w-4 h-4" /> Tienda
-          </Link>
-          <Button variant="ghost" onClick={handleLogout}>
-            <LogOut className="w-4 h-4 mr-2" /> Cerrar sesión
-          </Button>
-        </div>
-      </div>
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-600 selection:bg-[#047857] selection:text-white">
+      
+      {/* Header unificado (fijo claro) */}
+      <SiteHeader variant="solid" showContactBar />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 lg:pt-44 pb-8 space-y-8 animate-fade-in-up">
+        {/* Hero: saludo profesional con foto de perfil */}
+        <section className="relative overflow-hidden rounded-3xl bg-white border border-slate-200/70 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.25)] p-6 sm:p-8 lg:p-10">
+          <div className="absolute -top-28 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-emerald-100/70 to-teal-100/50 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-32 -left-24 w-80 h-80 rounded-full bg-gradient-to-br from-teal-100/60 to-emerald-100/40 blur-3xl pointer-events-none" />
+          <PawPrint className="absolute -right-10 top-1/2 -translate-y-1/2 w-44 h-44 text-emerald-600/[0.04] rotate-12 pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-6">
+            <div className="relative shrink-0">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full ring-4 ring-emerald-100 overflow-hidden bg-gradient-to-br from-emerald-50 to-teal-50 flex items-center justify-center shadow-[0_14px_34px_-12px_rgba(4,120,87,0.5)]">
+                {cliente?.foto_url ? (
+                  <img src={cliente.foto_url} alt="Foto de perfil" className="w-full h-full object-cover" />
+                ) : (
+                  <PawPrint className="w-10 h-10 text-emerald-600" />
+                )}
+              </div>
+              <label
+                className="absolute bottom-0 right-0 bg-emerald-700 text-white rounded-full p-2 cursor-pointer shadow-lg hover:bg-emerald-600 transition-colors"
+                title="Cambiar foto de perfil"
+                onClick={() => {
+                  const input = document.createElement('input');
+                  input.type = 'file';
+                  input.accept = 'image/*';
+                  input.onchange = (ev) => handleProfilePhotoUpload(ev.target.files[0]);
+                  input.click();
+                }}
+              >
+                <Camera className="w-4 h-4" />
+              </label>
+            </div>
+
+            <div className="flex-1">
+              <p className="text-emerald-600 text-xs font-bold uppercase tracking-[0.2em] mb-1">Panel del paciente</p>
+              <h1 className="[font-family:Changa] text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+                Hola, {cliente?.nombre?.split(' ')[0] || username || 'visitante'}
+              </h1>
+              <p className="text-slate-500 mt-2 max-w-2xl text-sm sm:text-base">
+                Bienvenido a tu espacio personal. Agenda, reprograma o cancela tus citas y consulta el historial clínico y la vacunación de tus mascotas.
+              </p>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-100">
+            <div className="flex items-center gap-4 rounded-2xl bg-white border border-emerald-100 shadow-[0_12px_28px_-16px_rgba(4,120,87,0.45)] p-4">
+              <span className="p-3 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_16px_-6px_rgba(4,120,87,0.6)] shrink-0">
+                <PawPrint className="w-5 h-5" />
+              </span>
+              <div>
+                <p className="text-[1.75rem] leading-none font-black text-slate-900 tabular-nums">{mascotas.length}</p>
+                <p className="text-emerald-700 text-[11px] font-bold uppercase tracking-[0.14em] mt-1.5">Mascotas Registradas</p>
+                <p className="text-slate-400 text-xs mt-0.5">con historial y citas al día</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 rounded-2xl bg-white border border-emerald-100 shadow-[0_12px_28px_-16px_rgba(4,120,87,0.45)] p-4">
+              <span className="p-3 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_16px_-6px_rgba(4,120,87,0.6)] shrink-0">
+                <Calendar className="w-5 h-5" />
+              </span>
+              <div>
+                <p className="text-[1.75rem] leading-none font-black text-slate-900 tabular-nums">{citasPendientes.length}</p>
+                <p className="text-emerald-700 text-[11px] font-bold uppercase tracking-[0.14em] mt-1.5">Citas Pendientes</p>
+                <p className="text-slate-400 text-xs mt-0.5">esperando confirmación</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 rounded-2xl bg-white border border-emerald-100 shadow-[0_12px_28px_-16px_rgba(4,120,87,0.45)] p-4">
+              <span className="p-3 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_16px_-6px_rgba(4,120,87,0.6)] shrink-0">
+                <Syringe className="w-5 h-5" />
+              </span>
+              <div>
+                <p className="text-[1.75rem] leading-none font-black text-slate-900 tabular-nums">{recordatorios.length}</p>
+                <p className="text-emerald-700 text-[11px] font-bold uppercase tracking-[0.14em] mt-1.5">Vacunas por Vencer</p>
+                <p className="text-slate-400 text-xs mt-0.5">en los próximos 15 días</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
       {loading ? (
         <TableSkeleton rows={5} columns={4} />
       ) : (
         <>
-          {/* KPIs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <StatCard title="Mascotas Registradas" value={mascotas.length} icon={PawPrint} />
-            <StatCard title="Citas Pendientes" value={citasPendientes.length} icon={Calendar} />
-            <StatCard title="Vacunas por Vencer" value={recordatorios.length} icon={Syringe} />
-            <StatCard title="Contacto" value={cliente?.telefono || '—'} icon={Phone} />
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Main content */}
             <div className="lg:col-span-2 space-y-8">
               {/* Mis Citas */}
-              <section>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-bold text-slate-900 flex items-center">
-                    <Calendar className="w-5 h-5 mr-2 text-indigo-600" />
+              <section id="mis-citas" className="scroll-mt-32 space-y-4">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3">
+                    <span className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700">
+                      <Calendar className="w-5 h-5" />
+                    </span>
                     Mis Citas
                   </h3>
-                  <Button variant="secondary" size="sm" onClick={() => setShowCitaModal(true)}>
-                    <CalendarPlus className="w-4 h-4 mr-1" /> Agendar Cita
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    onClick={() => setShowCitaModal(true)}
+                    className="px-8"
+                  >
+                    <CalendarPlus className="w-5 h-5 mr-2" /> Agendar Cita
                   </Button>
                 </div>
+
+                <div className="flex items-center gap-2 flex-wrap">
+                  {citaFilterOptions.map((f) => (
+                    <button
+                      key={f.key}
+                      type="button"
+                      onClick={() => setCitasFilter(f.key)}
+                      className={`inline-flex items-center gap-1.5 text-xs font-bold rounded-full px-3.5 py-1.5 border transition-all duration-200 ${
+                        citasFilter === f.key
+                          ? 'bg-gradient-to-b from-emerald-600 to-emerald-700 text-white border-emerald-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_6px_-1px_rgba(4,120,87,0.4)]'
+                          : 'bg-white text-slate-500 border-slate-200 hover:border-emerald-300 hover:text-emerald-800'
+                      }`}
+                    >
+                      {f.label}
+                      <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${citasFilter === f.key ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                        {f.count}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+
                 <DataTable
                   columns={citasColumns}
-                  data={citas}
-                  emptyMessage="No tienes citas. Agenda la primera con el botón superior."
+                  data={citasFiltradas}
+                  emptyMessage={activeFilter.empty}
                 />
+              </section>
+
+              {/* Mis Compras */}
+              <section id="mis-compras" className="scroll-mt-32 space-y-4">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <div>
+                    <h3 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3">
+                      <span className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700">
+                        <ShoppingBag className="w-5 h-5" />
+                      </span>
+                      Mis Compras
+                    </h3>
+                    <p className="text-sm text-slate-400 mt-1 ml-12 font-medium">
+                      Tus pedidos de la tienda y su código de recojo.
+                    </p>
+                  </div>
+                </div>
+
+                {compras.length === 0 ? (
+                  <Card className="text-center py-10 bg-white border-slate-100">
+                    <div className="mx-auto mb-3 w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-100 flex items-center justify-center">
+                      <ShoppingBag className="w-7 h-7 text-emerald-600" />
+                    </div>
+                    <p className="text-slate-500">
+                      Aún no has realizado compras. Visita nuestra{' '}
+                      <Link to="/tienda" className="text-emerald-700 font-bold hover:underline">tienda online</Link>.
+                    </p>
+                  </Card>
+                ) : (
+                  <DataTable columns={comprasColumns} data={compras} emptyMessage="Aún no tienes compras." />
+                )}
               </section>
 
               {/* Mis Mascotas */}
               <section>
-                <h3 className="text-lg font-bold text-slate-900 flex items-center mb-4">
-                  <PawPrint className="w-5 h-5 mr-2 text-indigo-600" />
-                  Mis Mascotas
-                </h3>
+                <div className="flex items-end justify-between gap-3 flex-wrap mb-4">
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2.5">
+                      <span className="p-2 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700">
+                        <PawPrint className="w-4 h-4" />
+                      </span>
+                      Mis Mascotas
+                    </h3>
+                    <p className="text-sm text-slate-400 mt-1 ml-12 font-medium">
+                      Historial clínico, vacunas y citas de cada compañero.
+                    </p>
+                  </div>
+                </div>
                 {mascotas.length === 0 ? (
-                  <Card className="text-center py-10 bg-slate-50 backdrop-blur-lg border border-slate-200">
-                    <PawPrint className="w-10 h-10 mx-auto mb-3 text-slate-500" />
-                    <p className="text-slate-400">
-                      No tienes mascotas registradas aún. Por favor comunícate con recepción.
+                  <Card className="text-center py-10 bg-white border-slate-100">
+                    <div className="mx-auto mb-3 w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-100 flex items-center justify-center">
+                      <PawPrint className="w-7 h-7 text-emerald-600" />
+                    </div>
+                    <p className="text-slate-500">
+                      Aún no tienes mascotas registradas. Acércate a recepción para registrar a tu compañero.
                     </p>
                   </Card>
                 ) : (
@@ -798,6 +1071,7 @@ export default function PortalCliente() {
                       <PetCard
                         key={mascota.id}
                         mascota={mascota}
+                        proximaDosis={dosisPorMascota[mascota.id]}
                         onSchedule={() => setShowCitaModal(true)}
                         onViewHistorial={handleViewHistorial}
                         onUploadPhoto={handlePhotoUpload}
@@ -810,14 +1084,23 @@ export default function PortalCliente() {
 
             {/* Sidebar: Alertas de vacunación */}
             <aside className="space-y-6">
-              <h3 className="text-lg font-bold text-slate-900 flex items-center mb-4">
-                <Bell className="w-5 h-5 mr-2 text-orange-400" />
-                Alertas de Vacunación
-              </h3>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2.5 mb-4">
+                  <span className="p-2 rounded-xl bg-orange-50 border border-orange-100 text-orange-600">
+                    <Bell className="w-4 h-4" />
+                  </span>
+                  Alertas de Vacunación
+                </h3>
+                <p className="text-sm text-slate-400 font-medium -mt-2 mb-4 ml-12">
+                  Próximas dosis a vencer en los próximos 15 días.
+                </p>
+              </div>
               {recordatorios.length === 0 ? (
-                <Card className="text-center py-8 bg-slate-50 backdrop-blur-lg border border-slate-200">
-                  <CheckCircle2 className="w-10 h-10 mx-auto mb-3 text-emerald-600" />
-                  <p className="text-slate-400">No tienes vacunas próximas a vencer.</p>
+                <Card className="text-center py-8 bg-white border-slate-100">
+                  <div className="mx-auto mb-3 w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center">
+                    <CheckCircle2 className="w-6 h-6 text-emerald-600" />
+                  </div>
+                  <p className="text-slate-500">No tienes vacunas próximas a vencer.</p>
                 </Card>
               ) : (
                 <div className="space-y-4">
@@ -827,13 +1110,15 @@ export default function PortalCliente() {
                 </div>
               )}
 
-              <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+              <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-100">
                 <div className="flex items-start space-x-3">
-                  <Phone className="w-5 h-5 text-indigo-600 mt-0.5" />
+                  <span className="p-2 rounded-xl bg-white border border-emerald-200 shrink-0">
+                    <Phone className="w-4 h-4 text-emerald-700" />
+                  </span>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">¿Necesitas ayuda?</p>
-                    <p className="text-xs text-slate-400">
-                      Si tu mascota requiere atención, llámanos o acércate a recepción para agendar una cita.
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Nuestro equipo está disponible para asistirte con el cuidado de tu mascota. Llámanos o acércate a recepción para agendar una cita.
                     </p>
                   </div>
                 </div>

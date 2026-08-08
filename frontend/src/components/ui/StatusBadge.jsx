@@ -6,7 +6,7 @@ export default function StatusBadge({ status, size = 'default' }) {
     pendiente: 'bg-amber-50 text-amber-700 border border-amber-200',
     vencido: 'bg-rose-50 text-rose-700 border border-rose-200',
     cancelado: 'bg-slate-100 text-slate-600 border border-slate-200',
-    completado: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+    completado: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   }
 
   const sizeClasses = {

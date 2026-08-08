@@ -11,6 +11,7 @@ import Historial from './pages/Historial'
 import Ventas from './pages/Ventas'
 import Reportes from './pages/Reportes'
 import Auditoria from './pages/Auditoria'
+import Usuarios from './pages/Usuarios'
 import Landing from './pages/Landing'
 import PortalCliente from './pages/PortalCliente'
 import BlogList from './pages/BlogList'
@@ -38,7 +39,7 @@ function Layout({ children }) {
       
       {/* Mobile Top Bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 flex items-center justify-between px-4 z-40">
-        <h1 className="text-xl font-bold text-indigo-600 tracking-wider">SIRBULL PET</h1>
+        <img src="/logo-dark.png" alt="Sirbull Pet" className="h-10 w-auto object-contain" />
         <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="text-slate-600 p-2">
           {isSidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -55,7 +56,7 @@ function Layout({ children }) {
       {/* Sidebar */}
       <aside className={`fixed lg:static top-0 left-0 bottom-0 w-64 bg-white lg:bg-white/80 backdrop-blur-2xl border-r border-slate-200 shadow-sm text-slate-700 p-6 flex flex-col z-50 transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div className="flex justify-between items-center mb-8 hidden lg:flex">
-          <h1 className="text-2xl font-bold text-indigo-600 tracking-wider uppercase">Sirbull Pet</h1>
+          <img src="/logo-dark.png" alt="Sirbull Pet" className="h-12 w-auto object-contain" />
         </div>
         <nav className="flex-1 space-y-2 overflow-y-auto pr-2">
           <Link to="/dashboard" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/dashboard')}`}>
@@ -84,6 +85,11 @@ function Layout({ children }) {
           <RoleGate allowedRoles={['Administrador']}>
             <Link to="/auditoria" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/auditoria')}`}>
               <ClipboardList className="w-5 h-5 mr-3" /> Auditoría
+            </Link>
+          </RoleGate>
+          <RoleGate allowedRoles={['Administrador']}>
+            <Link to="/usuarios" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/usuarios')}`}>
+              <Users className="w-5 h-5 mr-3" /> Usuarios
             </Link>
           </RoleGate>
         </nav>
@@ -117,12 +123,24 @@ function ProtectedRoute({ children }) {
   return isAuthenticated ? children : <Navigate to="/login" />;
 }
 
+// Scroll to top on every route change (except scroll-to-section state)
+function ScrollToTop() {
+  const location = useLocation();
+  useEffect(() => {
+    if (location.state?.scrollTo === 'nosotros') return;
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+  return null;
+}
+
 // Router Component
 function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <Routes location={location}>
+    <>
+      <ScrollToTop />
+      <Routes location={location}>
       <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
       <Route path="/" element={<PageTransition><Landing /></PageTransition>} />
       <Route path="/blog" element={<PageTransition><BlogList /></PageTransition>} />
@@ -179,7 +197,15 @@ function AnimatedRoutes() {
           <Layout><PageTransition><Auditoria /></PageTransition></Layout>
         </ProtectedRoute>
       } />
+      <Route path="/usuarios" element={
+        <ProtectedRoute>
+          <RoleGate allowedRoles={['Administrador']}>
+            <Layout><PageTransition><Usuarios /></PageTransition></Layout>
+          </RoleGate>
+        </ProtectedRoute>
+      } />
     </Routes>
+    </>
   );
 }
 

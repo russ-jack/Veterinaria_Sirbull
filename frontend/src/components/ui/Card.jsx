@@ -23,7 +23,7 @@ export default function Card({
   
   const variants = {
     default: "bg-white border-slate-100 shadow-sm",
-    bento: "bg-white border-slate-100 hover:border-indigo-200 transition-colors duration-500 shadow-sm",
+    bento: "bg-white border-slate-100 hover:border-emerald-200 transition-colors duration-500 shadow-sm",
     spotlight: "bg-white border-slate-100 shadow-sm",
   }
 
@@ -41,7 +41,7 @@ export default function Card({
           className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition duration-300"
           style={{
             opacity: isHovering ? 1 : 0,
-            background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(99,102,241,0.06), transparent 40%)`,
+            background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(4,120,87,0.06), transparent 40%)`,
           }}
         />
       )}

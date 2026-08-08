@@ -18,6 +18,12 @@ class UsuarioBase(BaseModel):
 class UsuarioCreate(UsuarioBase):
     password: str
 
+class UsuarioUpdate(BaseModel):
+    username: Optional[str] = None
+    rol: Optional[str] = None
+    password: Optional[str] = None
+    is_active: Optional[bool] = None
+
 class Usuario(UsuarioBase):
     id: int
     is_active: bool
@@ -36,7 +42,7 @@ class FotoRequest(BaseModel):
     foto_base64: str
 
 class MascotaCreate(MascotaBase):
-    pass
+    activo: Optional[bool] = True
 
 # --- Vacuna Schemas (definidos antes de Mascota para poder anidar la lista) ---
 class VacunaBase(BaseModel):
@@ -76,6 +82,7 @@ class Consulta(ConsultaBase):
 class Mascota(MascotaBase):
     id: int
     cliente_id: int
+    activo: bool = True
     vacunas: List[Vacuna] = []
     consultas: List[Consulta] = []
     class Config:
@@ -87,6 +94,7 @@ class ClienteBase(BaseModel):
     nombre: str
     telefono: str
     email: Optional[EmailStr] = None
+    foto_url: Optional[str] = None
 
 class ClienteCreate(ClienteBase):
     username: Optional[str] = None
@@ -227,11 +235,14 @@ class DetalleVentaCreate(DetalleVentaBase):
 class DetalleVenta(DetalleVentaBase):
     id: int
     subtotal: float
+    producto_nombre: Optional[str] = None
     model_config = ConfigDict(from_attributes=True)
 
 class VentaBase(BaseModel):
     cliente_id: Optional[int] = None
     metodo_pago: str
+    tipo_comprobante: str = "Boleta"
+    documento_fiscal: Optional[str] = None
 
 class VentaCreate(VentaBase):
     detalles: List[DetalleVentaCreate]
@@ -240,6 +251,9 @@ class Venta(VentaBase):
     id: int
     fecha: datetime
     total: float
+    estado: str = "Pendiente"
+    codigo_recojo: Optional[str] = None
+    cliente_nombre: Optional[str] = None
     detalles: List[DetalleVenta]
     model_config = ConfigDict(from_attributes=True)
 

@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Hexagon, Calendar, ChevronRight, Shield, Stethoscope, Syringe, Microscope, SprayCan, BookOpen, Clock, ArrowRight, Menu, X, Phone, MapPin, MessageCircle, Mail, Smartphone } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Calendar, ChevronRight, Shield, Stethoscope, Syringe, Microscope, SprayCan, BookOpen, Clock, ArrowRight, Phone, MapPin, MessageCircle, Mail } from 'lucide-react';
 import { blogData } from '../data/blogData';
 import { useAuthStore } from '../store/authStore';
+import api from '../api/axiosConfig';
+import { getProductImage } from '../data/storeImages';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import SiteHeader from '../components/SiteHeader';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,7 +84,7 @@ const servicesData = [
 const heroSlides = [
   {
     image: '/slide2.jpg',
-    tagline: 'Tu mascota merece el mejor cuidado. Agenda su cita hoy.',
+    tagline: 'Tu mascota merece el mejor cuidado.',
     titleLine1: 'Bienestar real para',
     titleLine2: 'tu mejor amigo,',
     titleLine3: 'en cada etapa de su vida.',
@@ -89,7 +92,7 @@ const heroSlides = [
   },
   {
     image: '/slide3.jpg',
-    tagline: 'Amor y salud para tu familia. Contáctanos ahora.',
+    tagline: 'Amor y salud para toda tu familia.',
     titleLine1: 'Amor y salud',
     titleLine2: 'en un solo lugar,',
     titleLine3: 'para toda tu familia.',
@@ -124,12 +127,42 @@ const PawIcon = ({ className }) => (
 );
 
 export default function Landing() {
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null); // Stores the full object of the selected Service or Blog
   const [slideIndex, setSlideIndex] = useState(0);
-  const { isAuthenticated, role } = useAuthStore();
-  
-  const dashboardLink = role === 'Cliente' ? '/portal' : '/dashboard';
+  const [productos, setProductos] = useState([]);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+  const role = useAuthStore(state => state.role);
+
+  const handleAgendarCita = () => {
+    if (isAuthenticated && role === 'Cliente') {
+      navigate('/portal');
+    } else if (isAuthenticated) {
+      navigate('/dashboard');
+    } else {
+      navigate('/login');
+    }
+  };
+
+  useEffect(() => {
+    if (location.state?.scrollTo === 'nosotros') {
+      document.getElementById('nosotros')?.scrollIntoView({ behavior: 'smooth' });
+      navigate('/', { replace: true, state: null });
+    }
+  }, [location.state, navigate]);
+
+  useEffect(() => {
+    const fetchProductos = async () => {
+      try {
+        const res = await api.get('/api/productos');
+        setProductos(res.data.filter(p => p.stock > 0));
+      } catch (err) {
+        // La sección de tienda muestra su estado vacío si no hay productos
+      }
+    };
+    fetchProductos();
+  }, []);
 
   const containerRef = React.useRef(null);
   const teamTrackRef = React.useRef(null);
@@ -189,127 +222,25 @@ export default function Landing() {
             key={i}
             src={slide.image}
             alt="Veterinaria Sirbull Pet"
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms] ${i === slideIndex ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-[1500ms] ${i === slideIndex ? 'opacity-100' : 'opacity-0'}`}
           />
         ))}
         <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-black/70 via-black/30 to-transparent"></div>
       </div>
 
-      {/* Barra superior de contacto (solo pantallas anchas) */}
-      <div className="hidden lg:block relative z-50 bg-[#0b0a12]/95 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-10 sm:px-16 lg:px-24 flex items-center justify-between py-2.5 text-sm">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2 text-slate-300">
-              <MapPin className="w-4 h-4 text-[#53C49B]" /> Pet Street 123 - Nueva York
-            </span>
-            <a href="mailto:contacto@sirbullpet.com" className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
-              <Mail className="w-4 h-4 text-[#53C49B]" /> correo electrónico@tudominio.com
-            </a>
-            <a href="tel:123456789" className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
-              <Smartphone className="w-4 h-4 text-[#53C49B]" /> (123) 456-789
-            </a>
-          </div>
-          <div className="flex items-center gap-4">
-            <a href="#" aria-label="Facebook" className="text-slate-300 hover:text-white transition-colors">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-            </a>
-            <a href="#" aria-label="Twitter" className="text-slate-300 hover:text-white transition-colors">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-            </a>
-            <a href="#" aria-label="Instagram" className="text-slate-300 hover:text-white transition-colors">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Navbar */}
-      <nav className="relative z-50 pt-6 pb-4">
-        <div className="max-w-7xl mx-auto px-10 sm:px-16 lg:px-24">
-          <div className="flex justify-between items-center h-16">
-            
-            {/* Logo */}
-            <div className="flex items-center animate-slide-in-left cursor-pointer">
-              <img src="/logo.png" alt="Sirbull Pet" className="h-24 w-auto object-contain" />
-            </div>
-            
-            {/* Links & CTA */}
-            <div className="hidden md:flex items-center space-x-8 animate-fade-in-up">
-              <a href="#servicios" className="text-base font-medium text-white hover:text-white transition-colors">Servicios</a>
-              <Link to="/blog" className="text-base font-medium text-white hover:text-white transition-colors">Blog</Link>
-              <Link to="/tienda" className="text-base font-medium text-white hover:text-white transition-colors">Tienda</Link>
-              <a href="#nosotros" className="text-base font-medium text-white hover:text-white transition-colors">Sobre Nosotros</a>
-              {isAuthenticated ? (
-                <Link to={dashboardLink} className="text-base font-medium text-cyan-400 hover:text-cyan-300 transition-colors">
-                  Ir al Panel
-                </Link>
-              ) : (
-                <Link to="/login" className="px-5 py-2 bg-[#53C49B] text-white font-bold text-base rounded-md hover:brightness-110 transition-all">
-                  Iniciar Sesión
-                </Link>
-              )}
-            </div>
-            
-            {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center">
-              <button 
-                onClick={() => setShowMobileMenu(true)}
-                className="p-2 rounded-lg bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
-              >
-                <Menu className="w-6 h-6" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Overlay */}
-      {showMobileMenu && (
-        <div className="fixed inset-0 z-[200] bg-[#06030F]/95 backdrop-blur-xl flex flex-col animate-fade-in">
-          <div className="flex justify-between items-center p-6 border-b border-white/10">
-            <div className="flex items-center">
-              <Hexagon className="w-8 h-8 text-cyan-400 mr-2" />
-              <span className="text-xl font-bold tracking-widest text-white uppercase mt-1">MENÚ</span>
-            </div>
-            <button 
-              onClick={() => setShowMobileMenu(false)}
-              className="p-2 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-colors"
-            >
-              <X className="w-6 h-6" />
-            </button>
-          </div>
-          
-          <div className="flex flex-col p-8 space-y-6 flex-grow overflow-y-auto">
-            <a href="#servicios" onClick={() => setShowMobileMenu(false)} className="text-xl font-bold text-slate-300 hover:text-white border-b border-white/5 pb-4">Servicios</a>
-            <Link to="/blog" className="text-xl font-bold text-slate-300 hover:text-white border-b border-white/5 pb-4">Blog</Link>
-            <Link to="/tienda" className="text-xl font-bold text-cyan-400 hover:text-cyan-300 border-b border-cyan-500/20 pb-4">Tienda</Link>
-            <a href="#nosotros" onClick={() => setShowMobileMenu(false)} className="text-xl font-bold text-slate-300 hover:text-white border-b border-white/5 pb-4">Sobre Nosotros</a>
-            
-            <div className="pt-8 space-y-4">
-              {isAuthenticated ? (
-                <Link to={dashboardLink} className="w-full flex justify-center py-4 rounded-xl bg-slate-900 border border-cyan-500/30 text-cyan-400 font-bold">
-                  Ir al Panel
-                </Link>
-              ) : (
-                <Link to="/login" className="w-full flex justify-center py-4 rounded-xl bg-slate-900 border border-white/10 text-white font-bold">
-                  Iniciar Sesión
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Header unificado (overlay sobre el hero oscuro) */}
+      <SiteHeader variant="overlay" showContactBar />
 
       {/* Hero Section */}
-      <div className="relative z-10 max-w-7xl mx-auto px-10 sm:px-16 lg:px-24 mt-12 lg:mt-24 mb-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-16 lg:px-24 pt-40 sm:pt-48 lg:pt-64 mb-16 lg:mb-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: Copy & Buttons */}
-          <div key={slideIndex} className="lg:col-span-12 animate-fade-in-up">
-            <p className={`text-base font-semibold tracking-wide mb-4 ${slideIndex === 0 ? 'text-slate-900' : 'text-white'}`}>
+          <div key={slideIndex} className="lg:col-span-12 animate-fade-in pr-10 sm:pr-0">
+            <p className="text-sm sm:text-base font-semibold tracking-wide text-white mb-4">
               {heroSlides[slideIndex].tagline}
             </p>
-            <h1 className={`z-10 [font-family:Changa] text-left leading-[62px] font-bold text-[60px] w-[580px] mb-8 ${slideIndex === 0 ? 'text-slate-900' : 'text-white'}`}>
+            <h1 className="z-10 [font-family:Changa] text-left leading-tight lg:leading-[62px] font-bold text-4xl sm:text-5xl lg:text-[60px] w-full lg:w-[580px] mb-6 lg:mb-8 text-white min-h-[185px] sm:min-h-[240px] lg:min-h-[250px]">
               {heroSlides[slideIndex].titleLine1} {heroSlides[slideIndex].titleLine2} {heroSlides[slideIndex].titleLine3}
             </h1>
             
@@ -319,13 +250,14 @@ export default function Landing() {
               const CtaIcon = cta.icon;
               const ContactIcon = cta.contact.icon;
               const isExternal = cta.to.startsWith('mailto:') || cta.to.startsWith('http');
-              const btnClass = cta.label === 'Agendar Cita'
-                ? "inline-flex items-center px-7 py-3.5 rounded-full bg-[#53C49B] text-white hover:bg-[#3FAE85] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all group"
-                : "inline-flex items-center px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600 text-white hover:brightness-110 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all group";
+              const isPrimary = cta.label === 'Agendar Cita';
+              const btnClass = isPrimary
+                ? "inline-flex items-center px-7 py-3.5 rounded-full bg-amber-500 text-slate-900 hover:bg-amber-400 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all group"
+                : "inline-flex items-center px-7 py-3.5 rounded-full bg-[#047857] text-white hover:bg-[#065F46] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all group";
               const btnContent = (
                 <>
                   <div className="flex items-center">
-                    <CtaIcon className="w-6 h-6 mr-3 text-amber-100" />
+                    <CtaIcon className={`w-6 h-6 mr-3 ${isPrimary ? 'text-slate-900' : 'text-emerald-100'}`} />
                     <div className="text-left leading-tight mr-4">
                       <span className="block font-bold text-[14px] tracking-wide">{cta.label}</span>
                     </div>
@@ -334,15 +266,17 @@ export default function Landing() {
                 </>
               );
               return (
-                <div className="flex flex-wrap items-center gap-5">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
                   {isExternal ? (
                     <a href={cta.to} className={btnClass}>{btnContent}</a>
+                  ) : isPrimary ? (
+                    <button type="button" onClick={handleAgendarCita} className={btnClass}>{btnContent}</button>
                   ) : (
                     <Link to={cta.to} className={btnClass}>{btnContent}</Link>
                   )}
                   <div className="flex items-center gap-2">
-                    <ContactIcon className="w-5 h-5 text-amber-400" />
-                    <span className={`text-base font-semibold ${slideIndex === 0 ? 'text-slate-900' : 'text-white'}`}>{cta.contact.text}</span>
+                    <ContactIcon className={`w-5 h-5 ${isPrimary ? 'text-amber-400' : 'text-emerald-300'} flex-shrink-0`} />
+                    <span className="text-sm sm:text-base font-semibold text-white">{cta.contact.text}</span>
                   </div>
                 </div>
               );
@@ -366,12 +300,12 @@ export default function Landing() {
             </div>
 
             <div>
-              <span className="inline-flex items-center text-sm font-bold text-[#53C49B] uppercase tracking-[0.2em] mb-4">
+              <span className="inline-flex items-center text-sm font-bold text-[#047857] uppercase tracking-[0.2em] mb-4">
                 Calidad y experiencia veterinaria
                 <PawIcon className="w-5 h-5 ml-3" />
               </span>
               <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter uppercase leading-tight">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600">Clínica veterinaria</span>{' '}
+                <span className="text-[#047857]">Clínica veterinaria</span>{' '}
                 <span className="text-slate-900">para el cuidado de tu mascota</span>
               </h2>
               <p className="text-slate-600 text-base md:text-lg leading-relaxed mt-6">
@@ -387,7 +321,7 @@ export default function Landing() {
                   'Cirugías y urgencias con monitoreo continuo'
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-4">
-                    <span className="w-11 h-11 flex-shrink-0 rounded-xl bg-[#53C49B]/10 text-[#53C49B] flex items-center justify-center">
+                    <span className="w-11 h-11 flex-shrink-0 rounded-xl bg-[#047857]/10 text-[#047857] flex items-center justify-center">
                       <PawIcon className="w-6 h-6" />
                     </span>
                     <span className="text-slate-700 font-medium leading-relaxed pt-1.5">{item}</span>
@@ -396,7 +330,7 @@ export default function Landing() {
               </ul>
 
               <div className="mt-10">
-                <a href="#servicios" className="inline-flex items-center px-9 py-3.5 rounded-full bg-[#53C49B] text-white font-bold text-sm uppercase tracking-widest shadow-md hover:bg-[#3FAE85] hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                <a href="#servicios" className="inline-flex items-center px-9 py-3.5 rounded-full bg-[#047857] text-white font-bold text-sm uppercase tracking-widest shadow-md hover:bg-[#065F46] hover:shadow-lg hover:-translate-y-0.5 transition-all">
                   Conoce nuestros servicios <ChevronRight className="w-4 h-4 ml-2" />
                 </a>
               </div>
@@ -411,8 +345,8 @@ export default function Landing() {
           <div className="text-center mb-14">
             <span className="inline-block text-sm font-bold text-slate-900 uppercase tracking-[0.2em] mb-4">Personal de cuidado de mascotas</span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter uppercase">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600">Equipo de</span>{' '}
-              <span className="text-slate-900">expertos</span>
+              <span className="text-[#047857]">Equipo de</span>{' '}
+              <span className="text-slate-900">Especialistas Veterinarios</span>
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto mt-4 text-base md:text-lg">
               Conozca a nuestros profesionales. Contamos con un equipo experimentado y cualificado para cuidar de tu mejor amigo.
@@ -451,7 +385,7 @@ export default function Landing() {
                     </div>
                   </div>
                   <div className="px-5 pb-5 text-center">
-                    <h3 className="text-base font-bold text-[#53C49B]">{member.name}</h3>
+                    <h3 className="text-base font-bold text-[#047857]">{member.name}</h3>
                     <p className="text-sm font-medium text-slate-700 mt-1">{member.role}</p>
                     <span className="inline-flex items-center text-xs font-bold text-slate-400 uppercase tracking-widest mt-3 group-hover:text-[#0EA5E9] transition-colors">
                     Leer más <ChevronRight className="w-3 h-3 ml-1" />
@@ -465,7 +399,7 @@ export default function Landing() {
               onClick={() => scrollTeam(-1)}
               disabled={!teamScroll.left}
               aria-label="Anterior"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#53C49B] border-2 border-[#53C49B] shadow-lg text-white flex items-center justify-center hover:bg-[#3FAE85] hover:border-[#3FAE85] transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#53C49B] disabled:hover:border-[#53C49B]"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#047857] border-2 border-[#047857] shadow-lg text-white flex items-center justify-center hover:bg-[#065F46] hover:border-[#065F46] transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#047857] disabled:hover:border-[#047857]"
             >
               <ChevronRight className="w-5 h-5 rotate-180" />
             </button>
@@ -473,7 +407,7 @@ export default function Landing() {
               onClick={() => scrollTeam(1)}
               disabled={!teamScroll.right}
               aria-label="Siguiente"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-11 h-11 rounded-full bg-[#53C49B] border-2 border-[#53C49B] shadow-lg text-white flex items-center justify-center hover:bg-[#3FAE85] hover:border-[#3FAE85] transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#53C49B] disabled:hover:border-[#53C49B]"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-11 h-11 rounded-full bg-[#047857] border-2 border-[#047857] shadow-lg text-white flex items-center justify-center hover:bg-[#065F46] hover:border-[#065F46] transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#047857] disabled:hover:border-[#047857]"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -489,11 +423,20 @@ export default function Landing() {
       </div>
 
       {/* Services Section */}
-      <div id="servicios" className="relative z-10 bg-[#06030F] pt-24 pb-12 border-t border-white/5">
+      <section id="servicios" className="relative z-10 bg-white py-20 lg:py-24 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-3xl md:text-5xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 uppercase mb-16 drop-shadow-[0_0_15px_rgba(34,211,238,0.2)]">
-            Nuestros Servicios de Vanguardia
-          </h2>
+          <div className="mb-12 lg:mb-16">
+            <span className="inline-flex items-center text-sm font-bold text-[#047857] uppercase tracking-[0.2em] mb-4">
+              Servicios de Vanguardia <PawIcon className="w-5 h-5 ml-3" />
+            </span>
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter uppercase">
+              <span className="text-[#047857]">Nuestros Servicios</span>{' '}
+              <span className="text-slate-900">de Vanguardia</span>
+            </h2>
+            <p className="text-slate-600 text-base md:text-lg mt-4 max-w-xl">
+              Atención médica especializada, tecnología de diagnóstico y bienestar integral para tu mascota.
+            </p>
+          </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {servicesData.map((service) => {
@@ -502,17 +445,17 @@ export default function Landing() {
                 <div 
                   key={service.id} 
                   onClick={() => setSelectedItem(service)}
-                  className="service-card bg-[#0f0a1c]/80 backdrop-blur-xl border-t border-l border-white/10 border-r border-b border-black rounded-2xl shadow-[0_10px_40px_rgba(34,211,238,0.02)] p-8 flex items-start group hover:border-cyan-500/50 hover:bg-[#0f0a1c] transition-all duration-300 cursor-pointer"
+                  className="service-card bg-white border border-slate-100 rounded-2xl shadow-md hover:shadow-xl hover:shadow-slate-200/60 hover:border-[#047857]/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer p-8 flex items-start group"
                 >
                   <div className="flex-shrink-0 mr-6">
                     <Icon className={`w-12 h-12 ${service.color} group-hover:scale-110 transition-transform ${service.shadow}`} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">{service.title}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed mb-4">
+                    <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#065F46] transition-colors">{service.title}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed mb-4">
                       {service.shortDesc}
                     </p>
-                    <span className="text-xs font-bold text-cyan-500 uppercase tracking-widest flex items-center group-hover:translate-x-2 transition-transform">
+                    <span className="text-xs font-bold text-[#047857] uppercase tracking-widest flex items-center group-hover:translate-x-2 transition-transform">
                       Ver Detalles <ArrowRight className="w-3 h-3 ml-1" />
                     </span>
                   </div>
@@ -521,16 +464,78 @@ export default function Landing() {
             })}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Tienda Section */}
+      <section id="tienda" className="relative z-10 bg-white py-20 lg:py-24 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+            <div>
+              <span className="inline-flex items-center text-sm font-bold text-[#047857] uppercase tracking-[0.2em] mb-4">
+                Tienda Oficial <PawIcon className="w-5 h-5 ml-3" />
+              </span>
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter uppercase">
+                <span className="text-[#047857]">Productos</span>{' '}
+                <span className="text-slate-900">destacados</span>
+              </h2>
+              <p className="text-slate-600 text-base md:text-lg mt-4 max-w-xl">
+                Alimentos, cuidados y accesorios seleccionados por nuestros veterinarios para la salud integral de tu mascota.
+              </p>
+            </div>
+            <Link to="/tienda" className="inline-flex items-center px-8 py-3.5 rounded-full bg-[#047857] text-white font-bold text-sm uppercase tracking-widest shadow-md hover:bg-[#065F46] hover:shadow-lg hover:-translate-y-0.5 transition-all self-start md:self-auto">
+              Ver tienda <ChevronRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
+          {productos.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {productos.slice(0, 4).map((p) => (
+                <Link to="/tienda" key={p.id} className="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:shadow-slate-200/60 hover:-translate-y-1 transition-all duration-300">
+                  <div className="aspect-square bg-slate-50 overflow-hidden flex items-center justify-center p-6">
+                    <img src={p.imagen || getProductImage(p.nombre)} alt={p.nombre} className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-500" />
+                  </div>
+                  <div className="p-4">
+                    <h4 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2 min-h-[2.5rem] group-hover:text-[#065F46] transition-colors">{p.nombre}</h4>
+                    <div className="mt-2 flex items-center justify-between">
+                      <span className="text-lg font-extrabold text-slate-900">
+                        <span className="text-xs align-top text-slate-400 mr-0.5">$</span>{p.precio.toFixed(2)}
+                      </span>
+                      <span className="inline-flex items-center text-xs font-bold text-[#047857] uppercase tracking-widest">
+                        Ver <ChevronRight className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-10 text-center">
+              <p className="text-slate-500">Los productos se cargarán aquí. Visita la tienda para ver el catálogo completo.</p>
+              <Link to="/tienda" className="mt-4 inline-flex items-center text-[#047857] font-bold">
+                Ir a la tienda <ChevronRight className="w-4 h-4 ml-2" />
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Blog Section */}
-      <div id="blog" className="relative z-10 bg-[#06030F] pt-12 pb-32">
+      <section id="blog" className="relative z-10 bg-white py-20 lg:py-24 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-end mb-16">
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter text-white uppercase">
-              Últimos Artículos
-            </h2>
-            <Link to="/blog" className="hidden md:flex items-center text-cyan-400 hover:text-cyan-300 font-bold transition-colors">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+            <div>
+              <span className="inline-flex items-center text-sm font-bold text-[#047857] uppercase tracking-[0.2em] mb-4">
+                Nuestro Blog <PawIcon className="w-5 h-5 ml-3" />
+              </span>
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter uppercase">
+                <span className="text-[#047857]">Últimos</span>{' '}
+                <span className="text-slate-900">Artículos</span>
+              </h2>
+              <p className="text-slate-600 text-base md:text-lg mt-4 max-w-xl">
+                Consejos, cuidados y novedades para mantener a tu mascota sana y feliz.
+              </p>
+            </div>
+            <Link to="/blog" className="hidden md:flex items-center text-[#047857] hover:text-[#065F46] font-bold transition-colors">
               Ver todo el blog <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
           </div>
@@ -540,31 +545,31 @@ export default function Landing() {
               <Link 
                 to={`/blog/${post.slug}`}
                 key={post.id}
-                className="bg-[#0f0a1c] border border-white/5 rounded-2xl overflow-hidden shadow-xl group hover:border-cyan-500/30 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col"
+                className="group bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:shadow-slate-200/60 hover:border-[#047857]/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col"
               >
                 <div className="h-48 overflow-hidden relative">
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a1c] to-transparent z-10"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent z-10"></div>
                   <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
-                  <div className="flex items-center text-xs font-bold text-cyan-500 uppercase tracking-widest mb-3">
-                    <BookOpen className="w-3 h-3 mr-1" /> Blog <span className="mx-2 text-slate-700">|</span> <Clock className="w-3 h-3 mr-1" /> {post.readTime}
+                  <div className="flex items-center text-xs font-bold text-[#047857] uppercase tracking-widest mb-3">
+                    <BookOpen className="w-3 h-3 mr-1" /> Blog <span className="mx-2 text-slate-300">|</span> <Clock className="w-3 h-3 mr-1" /> {post.readTime}
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2 leading-tight">{post.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed flex-grow">
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 leading-tight group-hover:text-[#065F46] transition-colors">{post.title}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed flex-grow">
                     {post.shortDesc}
                   </p>
                 </div>
               </Link>
             ))}
           </div>
-          <div className="mt-8 text-center md:hidden">
-            <Link to="/blog" className="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-bold transition-colors">
+          <div className="mt-10 text-center md:hidden">
+            <Link to="/blog" className="inline-flex items-center text-[#047857] hover:text-[#065F46] font-bold transition-colors">
               Ver todo el blog <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Testimonials & Footer */}
       <div id="nosotros" className="relative z-20 bg-white">
@@ -582,10 +587,92 @@ export default function Landing() {
         </div>
         
         {/* Footer */}
-        <footer className="bg-[#030108] py-8 text-center border-t border-cyan-900/30">
-          <p className="text-slate-500 text-sm">
-            © 2024 SIRBULL PET - Todos los derechos reservados. - <a href="#" className="text-cyan-600 hover:text-cyan-400 transition-colors">Política de Privacidad</a>
-          </p>
+        <footer className="bg-gradient-to-b from-white to-slate-50 border-t border-slate-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+
+              {/* Marca */}
+              <div>
+                <Link to="/" className="inline-block">
+                  <img src="/logo-dark.png" alt="Sirbull Pet" className="h-12 w-auto object-contain" />
+                </Link>
+                <p className="text-slate-500 text-sm leading-relaxed mt-5 max-w-xs">
+                  Cuidamos de la salud y el bienestar de tu mascota con profesionales certificados y tecnología de vanguardia.
+                </p>
+                <div className="flex items-center gap-3 mt-6">
+                  {socialLinks.map((social) => (
+                    <a key={social.label} href="#" aria-label={social.label} className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-[#047857] hover:border-[#047857] hover:text-white shadow-sm transition-colors">
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                        <path d={social.path} />
+                      </svg>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Enlaces */}
+              <div>
+                <h4 className="text-sm font-bold text-slate-900 uppercase tracking-widest mb-5">Enlaces</h4>
+                <ul className="space-y-3">
+                  <li><Link to="/" className="text-slate-500 hover:text-[#065F46] transition-colors text-sm">Inicio</Link></li>
+                  <li><Link to="/tienda" className="text-slate-500 hover:text-[#065F46] transition-colors text-sm">Tienda</Link></li>
+                  <li><a href="#servicios" className="text-slate-500 hover:text-[#065F46] transition-colors text-sm">Servicios</a></li>
+                  <li><a href="#blog" className="text-slate-500 hover:text-[#065F46] transition-colors text-sm">Blog</a></li>
+                  <li><a href="#nosotros" className="text-slate-500 hover:text-[#065F46] transition-colors text-sm">Sobre Nosotros</a></li>
+                </ul>
+              </div>
+
+              {/* Contacto */}
+              <div>
+                <h4 className="text-sm font-bold text-slate-900 uppercase tracking-widest mb-5">Contacto</h4>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3 text-slate-500 text-sm">
+                    <MapPin className="w-5 h-5 text-[#047857] flex-shrink-0 mt-0.5" />
+                    Pet Street 123 - Nueva York
+                  </li>
+                  <li className="flex items-center gap-3 text-slate-500 text-sm">
+                    <Phone className="w-5 h-5 text-[#047857] flex-shrink-0" />
+                    (123) 456-789
+                  </li>
+                  <li className="flex items-center gap-3 text-slate-500 text-sm">
+                    <Mail className="w-5 h-5 text-[#047857] flex-shrink-0" />
+                    contacto@sirbullpet.com
+                  </li>
+                </ul>
+              </div>
+
+              {/* Horario */}
+              <div>
+                <h4 className="text-sm font-bold text-slate-900 uppercase tracking-widest mb-5">Horario</h4>
+                <ul className="space-y-3 text-sm">
+                  <li className="flex items-center justify-between text-slate-500">
+                    <span>Lunes - Viernes</span>
+                    <span className="font-semibold text-slate-700">9:00 - 18:00</span>
+                  </li>
+                  <li className="flex items-center justify-between text-slate-500">
+                    <span>Sábado</span>
+                    <span className="font-semibold text-slate-700">9:00 - 13:00</span>
+                  </li>
+                  <li className="flex items-center justify-between text-slate-500">
+                    <span>Domingo</span>
+                    <span className="font-semibold text-slate-700">Cerrado</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+          {/* Barra inferior */}
+          <div className="border-t border-slate-200 bg-white py-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-slate-500 text-sm">© 2026 SIRBULL PET - Todos los derechos reservados.</p>
+              <div className="flex items-center gap-6 text-sm">
+                <a href="#" className="text-slate-500 hover:text-[#065F46] transition-colors">Política de Privacidad</a>
+                <a href="#" className="text-slate-500 hover:text-[#065F46] transition-colors">Términos y Condiciones</a>
+              </div>
+            </div>
+          </div>
         </footer>
       </div>
 
@@ -599,7 +686,7 @@ export default function Landing() {
 function ExpandableModal({ item, onClose }) {
   const navigate = useNavigate();
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
-  const user = useAuthStore(state => state.user);
+  const role = useAuthStore(state => state.role);
 
   if (!item) return null;
   const isService = item.type === 'service';
@@ -607,7 +694,7 @@ function ExpandableModal({ item, onClose }) {
 
   const handleProgramarCita = () => {
     onClose();
-    if (isAuthenticated && user?.rol === 'Cliente') {
+    if (isAuthenticated && role === 'Cliente') {
       navigate('/portal');
     } else if (isAuthenticated) {
       navigate('/dashboard');
@@ -626,12 +713,12 @@ function ExpandableModal({ item, onClose }) {
       ></div>
 
       {/* Card Content */}
-      <div className="relative w-full max-w-2xl bg-[#0f0a1c] border border-cyan-500/30 rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden animate-modal-bounce z-10 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.25)] overflow-hidden animate-modal-bounce z-10 flex flex-col max-h-[90vh]">
         
         {/* Close button */}
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 w-10 h-10 bg-black/50 hover:bg-white/10 rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-colors z-20 backdrop-blur-sm"
+          className="absolute top-4 right-4 w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 transition-colors z-20 backdrop-blur-sm"
         >
           &times;
         </button>
@@ -640,27 +727,27 @@ function ExpandableModal({ item, onClose }) {
           /* Service Modal Content */
           <div className="p-8 sm:p-12 overflow-y-auto">
             <div className="flex items-center mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mr-6 shadow-inner">
+              <div className="w-16 h-16 rounded-2xl bg-[#047857]/10 border border-[#047857]/30 flex items-center justify-center mr-6 shadow-inner">
                 <Icon className={`w-8 h-8 ${item.color}`} strokeWidth={2} />
               </div>
-              <h2 className="text-3xl font-extrabold text-white tracking-tight">{item.title}</h2>
+              <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">{item.title}</h2>
             </div>
             
-            <p className="text-lg text-slate-300 leading-relaxed mb-8">
+            <p className="text-lg text-slate-600 leading-relaxed mb-8">
               {item.fullDesc}
             </p>
 
-            <h4 className="text-xs font-bold text-cyan-500 uppercase tracking-widest mb-4">Beneficios Incluidos</h4>
+            <h4 className="text-xs font-bold text-[#047857] uppercase tracking-widest mb-4">Beneficios Incluidos</h4>
             <ul className="space-y-3 mb-10">
               {item.benefits.map((benefit, i) => (
-                <li key={i} className="flex items-center text-slate-400">
-                  <Shield className="w-4 h-4 text-cyan-400 mr-3 flex-shrink-0" />
+                <li key={i} className="flex items-center text-slate-600">
+                  <Shield className="w-4 h-4 text-[#047857] mr-3 flex-shrink-0" />
                   {benefit}
                 </li>
               ))}
             </ul>
 
-            <button onClick={handleProgramarCita} className="w-full py-4 rounded-xl bg-cyan-500 text-slate-900 font-bold hover:bg-cyan-400 transition-colors shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+            <button onClick={handleProgramarCita} className="w-full py-4 rounded-xl bg-amber-500 text-slate-900 font-bold hover:bg-amber-400 transition-colors shadow-[0_10px_30px_rgba(245,158,11,0.3)]">
               Cerrar y Programar Cita
             </button>
           </div>
@@ -668,15 +755,15 @@ function ExpandableModal({ item, onClose }) {
           /* Blog Modal Content */
           <div className="flex flex-col h-full">
             <div className="h-64 sm:h-80 w-full relative flex-shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a1c] to-transparent z-10"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-white to-transparent z-10"></div>
               <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
             </div>
             <div className="p-8 sm:p-12 -mt-20 relative z-20 overflow-y-auto">
-              <div className="flex items-center text-xs font-bold text-cyan-500 uppercase tracking-widest mb-3 bg-black/50 w-fit px-3 py-1 rounded-full backdrop-blur-md border border-white/10">
-                <BookOpen className="w-3 h-3 mr-1" /> Artículo <span className="mx-2 text-slate-700">|</span> <Clock className="w-3 h-3 mr-1" /> {item.readTime}
+              <div className="flex items-center text-xs font-bold text-[#047857] uppercase tracking-widest mb-3 bg-white/90 border border-slate-200 w-fit px-3 py-1 rounded-full shadow-sm">
+                <BookOpen className="w-3 h-3 mr-1" /> Artículo <span className="mx-2 text-slate-300">|</span> <Clock className="w-3 h-3 mr-1" /> {item.readTime}
               </div>
-              <h2 className="text-3xl font-extrabold text-white tracking-tight mb-6 leading-tight">{item.title}</h2>
-              <div className="text-slate-300 leading-relaxed whitespace-pre-wrap">
+              <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">{item.title}</h2>
+              <div className="text-slate-600 leading-relaxed whitespace-pre-wrap">
                 {item.fullDesc}
               </div>
             </div>
