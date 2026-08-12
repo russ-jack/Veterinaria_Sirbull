@@ -62,7 +62,10 @@ def test_disponibilidad_dia_cerrado(client, db, auth_headers):
 
 def test_disponibilidad_marca_ocupado(client, db, auth_headers):
     headers = auth_headers("Administrador")
-    # Lunes 3 de agosto de 2026
+    # Próximo lunes (evita fechas en el pasado)
+    hoy = datetime.now().date()
+    dias_para_lunes = (0 - hoy.weekday()) % 7 or 7
+    fecha = hoy + timedelta(days=dias_para_lunes)
     cliente = models.Cliente(dni="disp001", nombre="Dueño", telefono="disp001")
     db.add(cliente)
     db.commit()
@@ -70,7 +73,7 @@ def test_disponibilidad_marca_ocupado(client, db, auth_headers):
     db.add(mascota)
     db.commit()
     cita = models.Cita(
-        fecha_hora=datetime(2026, 8, 3, 9, 0),
+        fecha_hora=datetime.combine(fecha, datetime.min.time()).replace(hour=9),
         motivo="Vacunacion",
         mascota_id=mascota.id,
         estado=models.EstadoCita.PROGRAMADA,
@@ -78,7 +81,7 @@ def test_disponibilidad_marca_ocupado(client, db, auth_headers):
     db.add(cita)
     db.commit()
 
-    resp = client.get("/api/citas/disponibilidad?fecha=2026-08-03", headers=headers)
+    resp = client.get(f"/api/citas/disponibilidad?fecha={fecha.isoformat()}", headers=headers)
     assert resp.status_code == 200
     data = resp.json()
     assert data["disponible"] is True

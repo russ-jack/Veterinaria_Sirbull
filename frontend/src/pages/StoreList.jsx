@@ -161,11 +161,20 @@ export default function StoreList() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [tipoComprobante, setTipoComprobante] = useState('Boleta');
+  const [tipoDocumento, setTipoDocumento] = useState('DNI');
   const [documentoFiscal, setDocumentoFiscal] = useState('');
   const [metodoPago, setMetodoPago] = useState('Efectivo');
   const [ventaConfirmada, setVentaConfirmada] = useState(null);
   const [checkoutStatus, setCheckoutStatus] = useState(null); 
   const [checkoutError, setCheckoutError] = useState('');
+
+  const maxDigitos = { DNI: 8, RUC: 11, CE: 12 }
+  const tipoDocLabel = (doc, comprobante) => {
+    const d = (doc || '').trim()
+    if (comprobante === 'Factura') return 'RUC'
+    if (d.length === 12) return 'CE'
+    return 'DNI'
+  }
 
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [showAuthAlert, setShowAuthAlert] = useState(false);
@@ -262,16 +271,17 @@ export default function StoreList() {
     if (cart.length === 0) return;
 
     const doc = documentoFiscal.trim();
-    if (tipoComprobante === 'Factura') {
-      if (!/^\d{11}$/.test(doc)) {
-        setCheckoutError('Ingresa un RUC válido de 11 dígitos para emitir Factura');
-        return;
-      }
-    } else {
-      if (!/^\d{8}$/.test(doc)) {
-        setCheckoutError('Ingresa un DNI válido de 8 dígitos para emitir Boleta');
-        return;
-      }
+    if (tipoDocumento === 'RUC' && !/^\d{11}$/.test(doc)) {
+      setCheckoutError('Ingresa un RUC válido de 11 dígitos para emitir Factura');
+      return;
+    }
+    if (tipoDocumento === 'DNI' && !/^\d{8}$/.test(doc)) {
+      setCheckoutError('Ingresa un DNI válido de 8 dígitos para emitir Boleta');
+      return;
+    }
+    if (tipoDocumento === 'CE' && !/^20\d{10}$/.test(doc)) {
+      setCheckoutError('Ingresa un Carnet de Extranjería válido (12 dígitos, inicia con 20)');
+      return;
     }
 
     setCheckoutStatus('loading');
@@ -311,6 +321,7 @@ export default function StoreList() {
     setCheckoutStatus(null);
     setCheckoutError('');
     setDocumentoFiscal('');
+    setTipoDocumento('DNI');
     setShowCheckout(true);
     setIsCartOpen(false);
   };
@@ -940,14 +951,20 @@ export default function StoreList() {
                     <p className="text-xs text-emerald-700/70 mt-2">Preséntalo en caja al recoger tu pedido.</p>
                   </div>
 
-                  <div className="mt-6 space-y-3">
+                  <div className="mt-6 rounded-2xl border-2 border-dashed border-slate-200 p-5">
+                    <div className="text-center pb-3 border-b border-dashed border-slate-200">
+                      <p className="font-extrabold text-slate-900 tracking-wide">VETERINARIA SIRBULL</p>
+                      <p className="text-xs text-slate-500 mt-1">Av. Los Gladiolos 123, San Juan de Lurigancho</p>
+                      <p className="text-xs text-slate-500">RUC: 20513245442</p>
+                    </div>
+                    <div className="space-y-3 pt-3">
                     <div className="flex justify-between text-sm">
                       <span className="text-slate-500">Comprobante</span>
                       <span className="text-slate-900 font-bold">{ventaConfirmada.tipo_comprobante}</span>
                     </div>
                     {ventaConfirmada.documento_fiscal && (
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">{ventaConfirmada.tipo_comprobante === 'Factura' ? 'RUC' : 'DNI'}</span>
+                        <span className="text-slate-500">{tipoDocLabel(ventaConfirmada.documento_fiscal, ventaConfirmada.tipo_comprobante)}</span>
                         <span className="text-slate-900 font-bold">{ventaConfirmada.documento_fiscal}</span>
                       </div>
                     )}
@@ -962,6 +979,7 @@ export default function StoreList() {
                     <div className="flex justify-between items-center pt-3 border-t border-gray-100">
                       <span className="text-slate-900 font-bold uppercase tracking-widest text-sm">Total</span>
                       <span className="text-2xl font-black text-slate-900">${ventaConfirmada.total.toFixed(2)}</span>
+                    </div>
                     </div>
                   </div>
                 </div>
@@ -1032,7 +1050,11 @@ export default function StoreList() {
                       {['Boleta', 'Factura'].map(t => (
                         <button
                           key={t}
-                          onClick={() => setTipoComprobante(t)}
+                          onClick={() => {
+                            setTipoComprobante(t)
+                            setTipoDocumento(t === 'Factura' ? 'RUC' : 'DNI')
+                            setDocumentoFiscal('')
+                          }}
                           className={`border rounded-xl px-4 py-3 text-sm font-bold transition-colors ${tipoComprobante === t ? 'border-[#047857] bg-[#047857]/10 text-[#065F46]' : 'border-gray-200 text-slate-600 hover:border-gray-300'}`}
                         >
                           {t}
@@ -1043,18 +1065,29 @@ export default function StoreList() {
 
                   {/* Documento del comprobante */}
                   <div>
-                    <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-3">
-                      {tipoComprobante === 'Factura' ? 'RUC para Factura' : 'DNI para Boleta'}
-                    </h3>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={tipoComprobante === 'Factura' ? 11 : 8}
-                      value={documentoFiscal}
-                      onChange={e => setDocumentoFiscal(e.target.value.replace(/\D/g, ''))}
-                      placeholder={tipoComprobante === 'Factura' ? 'Ingresa tu RUC (11 dígitos)' : 'Ingresa el DNI que aparecerá en la boleta (8 dígitos)'}
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal focus:border-[#047857] focus:ring-2 focus:ring-[#047857]/20 outline-none transition"
-                    />
+                    <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-3">Tipo de documento</h3>
+                    <div className="grid grid-cols-3 gap-3">
+                      {(tipoComprobante === 'Factura' ? ['RUC'] : ['DNI', 'CE']).map(td => (
+                        <button
+                          key={td}
+                          onClick={() => setTipoDocumento(td)}
+                          className={`border rounded-xl px-3 py-3 text-sm font-bold transition-colors ${tipoDocumento === td ? 'border-[#047857] bg-[#047857]/10 text-[#065F46]' : 'border-gray-200 text-slate-600 hover:border-gray-300'}`}
+                        >
+                          {td} <span className="block text-[10px] font-normal">{maxDigitos[td]} díg.</span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="mt-3">
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={maxDigitos[tipoDocumento]}
+                        value={documentoFiscal}
+                        onChange={e => setDocumentoFiscal(e.target.value.replace(/\D/g, ''))}
+                        placeholder={`Ingresa tu ${tipoDocumento} (${maxDigitos[tipoDocumento]} dígitos)`}
+                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal focus:border-[#047857] focus:ring-2 focus:ring-[#047857]/20 outline-none transition"
+                      />
+                    </div>
                   </div>
 
                   {/* Método de pago */}

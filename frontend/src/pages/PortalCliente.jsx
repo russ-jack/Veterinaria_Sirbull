@@ -19,7 +19,10 @@ import {
   CalendarPlus,
   ChevronLeft,
   ChevronRight,
-  ShoppingBag
+  ShoppingBag,
+  Pill,
+  FlaskConical,
+  Send
 } from 'lucide-react';
 import Card from '../components/ui/Card';
 import StatusBadge from '../components/ui/StatusBadge';
@@ -57,6 +60,7 @@ const ventaEstadoInfo = {
   'Confirmada': { label: 'Listo para recoger', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
   'Entregada': { label: 'Recogida', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
   'Cancelada': { label: 'Cancelada', cls: 'bg-rose-50 text-rose-600 border-rose-200' },
+  'Anulación solicitada': { label: 'Anulación solicitada', cls: 'bg-orange-50 text-orange-700 border-orange-200' },
 };
 
 const VentaBadge = ({ estado }) => {
@@ -268,8 +272,13 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
   const [disponibilidadPorDia, setDisponibilidadPorDia] = useState({});
   const [loadingDias, setLoadingDias] = useState(false);
   const [motivo, setMotivo] = useState('');
+  const [tipo, setTipo] = useState('Consulta médica');
+  const [examenes, setExamenes] = useState([]);
+  const [examenId, setExamenId] = useState('');
   const [loading, setLoading] = useState(false);
   const fetchCounter = useRef(0);
+
+  const TIPOS_CITA = ['Consulta médica', 'Control / Seguimiento', 'Vacunación', 'Baño / Aseo', 'Examen auxiliar', 'Cirugía'];
 
   const originalHora = citaReprogramar ? (() => {
     const d = new Date(citaReprogramar.fecha_hora);
@@ -292,6 +301,12 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
         setSelectedDate(null);
         setSelectedTime('');
         setMotivo('');
+        setTipo('Consulta médica');
+        setExamenId('');
+        api
+          .get('/api/examenes-auxiliares')
+          .then((r) => setExamenes(Array.isArray(r.data) ? r.data.filter((e) => e.activo !== false) : []))
+          .catch(() => setExamenes([]));
       }
     }
   }, [isOpen, mascotas, citaReprogramar, originalHora]);
@@ -351,10 +366,11 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
     if (!selectedDate) { toast.error('Selecciona un día en el calendario'); return; }
     if (!selectedTime) { toast.error('Selecciona una hora'); return; }
     if (!motivo.trim()) { toast.error('Indica el motivo de la cita'); return; }
+    if (tipo === 'Examen auxiliar' && !examenId) { toast.error('Selecciona el examen auxiliar que deseas realizarte'); return; }
     const [hh, mm] = selectedTime.split(':').map(Number);
     const fechaHora = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate(), hh, mm);
     setLoading(true);
-    await onConfirm(mascotaId, fechaHora.toISOString(), motivo);
+    await onConfirm(mascotaId, fechaHora.toISOString(), motivo, tipo, examenId);
     setLoading(false);
   };
 
@@ -387,6 +403,46 @@ const AgendarCitaModal = ({ isOpen, onClose, mascotas, onConfirm, citaReprograma
                 </option>
               ))}
             </select>
+          </div>
+        )}
+
+        {!citaReprogramar && (
+          <div className="space-y-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              Tipo de atención <span className="text-rose-600">*</span>
+            </label>
+            <select
+              value={tipo}
+              onChange={(e) => { setTipo(e.target.value); setExamenId(''); }}
+              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+            >
+              {TIPOS_CITA.map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {!citaReprogramar && tipo === 'Examen auxiliar' && (
+          <div className="space-y-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              Examen auxiliar <span className="text-rose-600">*</span>
+            </label>
+            <select
+              value={examenId}
+              onChange={(e) => setExamenId(Number(e.target.value))}
+              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+            >
+              <option value="">Selecciona un examen...</option>
+              {examenes.map((ex) => (
+                <option key={ex.id} value={ex.id}>
+                  {ex.nombre}{ex.precio != null && ex.precio > 0 ? ` · $${Number(ex.precio).toFixed(2)}` : ''}
+                </option>
+              ))}
+            </select>
+            {examenes.length === 0 && (
+              <p className="text-xs text-slate-400">No hay exámenes disponibles por el momento.</p>
+            )}
           </div>
         )}
 
@@ -587,6 +643,9 @@ const CancelarCitaModal = ({ isOpen, onClose, cita, onConfirm }) => {
 const HistorialModal = ({ isOpen, onClose, mascota, historial, loading }) => {
   const vacunas = historial?.vacunas || [];
   const consultas = historial?.consultas || [];
+  const recetas = historial?.recetas || [];
+  const examenes = historial?.examenes || [];
+  const referencias = historial?.referencias || [];
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={`Historial de ${mascota?.nombre || ''}`} maxWidth="max-w-2xl">
@@ -641,6 +700,75 @@ const HistorialModal = ({ isOpen, onClose, mascota, historial, loading }) => {
               </div>
             )}
           </div>
+
+          <div>
+            <h3 className="text-sm font-bold text-slate-900 flex items-center mb-3">
+              <Pill className="w-4 h-4 mr-2 text-emerald-600" /> Recetas
+            </h3>
+            {recetas.length === 0 ? (
+              <p className="text-sm text-slate-400">Aún no tiene recetas registradas.</p>
+            ) : (
+              <div className="space-y-2">
+                {recetas.map((r) => (
+                  <div key={r.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="flex items-center justify-between">
+                      <p className="text-slate-900 font-semibold text-sm">{r.nombre_medicamento}</p>
+                      <p className="text-xs text-slate-400">{formatDate(r.fecha)}</p>
+                    </div>
+                    {(r.dosis || r.cantidad) && (
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        {r.dosis && <span className="font-bold text-emerald-700">{r.dosis}</span>}
+                        {r.cantidad && <span className="ml-2">{r.cantidad}</span>}
+                      </p>
+                    )}
+                    {r.indicaciones && <p className="text-xs text-slate-400 mt-1">Indicaciones: {r.indicaciones}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <h3 className="text-sm font-bold text-slate-900 flex items-center mb-3">
+              <FlaskConical className="w-4 h-4 mr-2 text-emerald-600" /> Exámenes Auxiliares
+            </h3>
+            {examenes.length === 0 ? (
+              <p className="text-sm text-slate-400">Aún no tiene exámenes registrados.</p>
+            ) : (
+              <div className="space-y-2">
+                {examenes.map((e) => (
+                  <div key={e.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="flex items-center justify-between">
+                      <p className="text-slate-900 font-semibold text-sm">{e.examen_nombre || `Examen #${e.examen_auxiliar_id}`}</p>
+                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+                        e.estado === 'REALIZADO' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'
+                      }`}>{e.estado === 'REALIZADO' ? 'Realizado' : 'Pendiente'}</span>
+                    </div>
+                    {e.resultado && <p className="text-xs text-slate-500 mt-1"><span className="font-bold text-slate-600">Resultado:</span> {e.resultado}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <h3 className="text-sm font-bold text-slate-900 flex items-center mb-3">
+              <Send className="w-4 h-4 mr-2 text-emerald-600" /> Referencias
+            </h3>
+            {referencias.length === 0 ? (
+              <p className="text-sm text-slate-400">Aún no tiene referencias.</p>
+            ) : (
+              <div className="space-y-2">
+                {referencias.map((r) => (
+                  <div key={r.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p className="text-slate-900 font-semibold text-sm">{r.centro_destino}</p>
+                    {r.especialidad && <p className="text-xs text-emerald-700 font-bold mt-0.5">{r.especialidad}</p>}
+                    <p className="text-xs text-slate-400 mt-0.5">Motivo: {r.motivo}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </Modal>
@@ -685,6 +813,25 @@ const HistorialModal = ({ isOpen, onClose, mascota, historial, loading }) => {
       accessor: 'estado',
       render: (item) => <VentaBadge estado={item.estado} />,
     },
+    {
+      header: 'Acciones',
+      accessor: 'acciones',
+      render: (item) => (
+        <div className="flex items-center space-x-2">
+          <Button variant="secondary" size="sm" onClick={() => setVentaDetalle(item)}>
+            Ver
+          </Button>
+          {(item.estado === 'Pendiente' || item.estado === 'Confirmada') && (
+            <Button variant="danger" size="sm" onClick={() => setVentaAnulacion(item)}>
+              Solicitar Anulación
+            </Button>
+          )}
+          {item.estado === 'Anulación solicitada' && (
+            <span className="text-[11px] font-bold text-orange-600">En revisión</span>
+          )}
+        </div>
+      ),
+    },
   ];
 export default function PortalCliente() {
   const toast = useToast();
@@ -694,6 +841,8 @@ export default function PortalCliente() {
   const [recordatorios, setRecordatorios] = useState([]);
   const [citas, setCitas] = useState([]);
   const [compras, setCompras] = useState([]);
+  const [ordenesMedicas, setOrdenesMedicas] = useState({ recetas: [], examenes: [], referencias: [] });
+  const [ordenesTab, setOrdenesTab] = useState('recetas');
   const [loading, setLoading] = useState(true);
 
   const [showCitaModal, setShowCitaModal] = useState(false);
@@ -703,21 +852,33 @@ export default function PortalCliente() {
   const [mascotaHistorial, setMascotaHistorial] = useState(null);
   const [historial, setHistorial] = useState({ vacunas: [], consultas: [] });
   const [loadingHistorial, setLoadingHistorial] = useState(false);
+  const [ventaDetalle, setVentaDetalle] = useState(null);
+  const [ventaAnulacion, setVentaAnulacion] = useState(null);
+  const [loadingAnulacion, setLoadingAnulacion] = useState(false);
+
+  // Payment flow state
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [pendingCita, setPendingCita] = useState(null);
+  const [currentPago, setCurrentPago] = useState(null);
+  const [selectedMetodo, setSelectedMetodo] = useState(null);
+  const [processingPago, setProcessingPago] = useState(false);
 
   const fetchAll = useCallback(async () => {
     try {
-      const [meRes, mascotasRes, citasRes, recRes, comprasRes] = await Promise.all([
+      const [meRes, mascotasRes, citasRes, recRes, comprasRes, ordenesRes] = await Promise.all([
         api.get('/api/clientes/me'),
         api.get('/api/mascotas'),
         api.get('/api/citas/mias'),
         api.get('/api/recordatorios'),
         api.get('/api/ventas/mias'),
+        api.get('/api/ordenes-medicas/mias'),
       ]);
       setCliente(meRes.data);
       setMascotas(mascotasRes.data);
       setCitas(citasRes.data);
       setRecordatorios(recRes.data);
       setCompras(comprasRes.data);
+      setOrdenesMedicas(ordenesRes.data || { recetas: [], examenes: [], referencias: [] });
     } catch (err) {
       console.error('Error fetching data', err);
       toast.error('Error al cargar los datos. Por favor intenta de nuevo.');
@@ -762,15 +923,62 @@ export default function PortalCliente() {
     reader.readAsDataURL(file);
   };
 
-  const handleConfirmCita = async (mascotaId, fechaHora, motivo) => {
+  const handleConfirmCita = async (mascotaId, fechaHora, motivo, tipo, examenId) => {
     try {
-      await api.post('/api/citas', { mascota_id: mascotaId, fecha_hora: fechaHora, motivo });
-      setShowCitaModal(false);
-      toast.success('Cita solicitada correctamente. Te confirmaremos pronto.');
-      fetchAll();
+      const payload = { mascota_id: mascotaId, fecha_hora: fechaHora, motivo };
+      if (tipo) payload.tipo = tipo;
+      if (examenId) payload.examen_auxiliar_id = examenId;
+      
+      const res = await api.post('/api/citas', payload);
+      const citaCreada = res.data;
+      
+      // Check payment config
+      const pagoConfigRes = await api.get('/api/configuracion/pago');
+      const pagoConfig = pagoConfigRes.data;
+      
+      // Si el pago es requerido, crear pago y mostrar modal
+      if (pagoConfig && pagoConfig.pago_requerido) {
+        try {
+          const metodo = (pagoConfig.metodos && pagoConfig.metodos[0]) || 'YAPE';
+          const pagoRes = await api.post(`/api/citas/${citaCreada.id}/pagos`, { metodo });
+          setCurrentPago(pagoRes.data);
+          setPendingCita(citaCreada);
+          setSelectedMetodo(metodo);
+          setShowPaymentModal(true);
+          setShowCitaModal(false);
+        } catch (err) {
+          console.error('Error al crear pago', err);
+          toast.error('Cita creada, pero no se pudo iniciar el pago: ' + (err.response?.data?.detail || err.message));
+          setShowCitaModal(false);
+          fetchAll();
+        }
+      } else {
+        // No requiere pago, la cita queda directamente en PROGRAMADA
+        setShowCitaModal(false);
+        toast.success('Cita solicitada correctamente. Te confirmaremos pronto.');
+        fetchAll();
+      }
     } catch (err) {
       console.error('Error al programar cita', err);
       toast.error(err.response?.data?.detail || 'No se pudo programar la cita.');
+    }
+  };
+
+  const handleProcessPago = async (pagoId, success = true) => {
+    setProcessingPago(true);
+    try {
+      const res = await api.post(`/api/pagos/${pagoId}/procesar`, success ? { success: true } : { success: false });
+      toast.success('Pago procesado: ' + res.data.estado);
+      setShowPaymentModal(false);
+      setCurrentPago(null);
+      setPendingCita(null);
+      fetchAll();
+      setTimeout(() => toast.success(null), 3000);
+    } catch (err) {
+      toast.error(err.response?.data?.detail || 'Error procesando pago');
+      setTimeout(() => toast.error(null), 3000);
+    } finally {
+      setProcessingPago(false);
     }
   };
 
@@ -813,6 +1021,22 @@ export default function PortalCliente() {
     }
   };
 
+  const handleSolicitarAnulacion = async () => {
+    if (!ventaAnulacion) return;
+    setLoadingAnulacion(true);
+    try {
+      await api.post(`/api/ventas/${ventaAnulacion.id}/solicitar-anulacion`);
+      setVentaAnulacion(null);
+      toast.success('Solicitud de anulación enviada. Revisaremos tu pedido.');
+      fetchAll();
+    } catch (err) {
+      console.error('Error al solicitar anulación', err);
+      toast.error(err.response?.data?.detail || 'No se pudo solicitar la anulación.');
+    } finally {
+      setLoadingAnulacion(false);
+    }
+  };
+
   const citasPendientes = citas.filter((c) => c.estado === 'Programada');
 
   const citasCount = {
@@ -849,7 +1073,12 @@ export default function PortalCliente() {
       accessor: 'mascota_nombre',
       render: (item) => <span className="text-emerald-700 font-bold">{item.mascota_nombre}</span>,
     },
-    { header: 'Motivo', accessor: 'motivo', render: (item) => <span className="text-slate-600">{item.motivo}</span> },
+    { header: 'Motivo', accessor: 'motivo', render: (item) => (
+        <div>
+          <span className="text-slate-600">{item.motivo}</span>
+          {item.tipo && <span className="block text-[11px] text-emerald-700 font-semibold mt-0.5">{item.tipo}</span>}
+        </div>
+      ) },
     {
       header: 'Estado',
       accessor: 'estado',
@@ -983,6 +1212,40 @@ export default function PortalCliente() {
                   </Button>
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[
+                    { key: 'Programada', label: 'Citas programadas', sub: 'próximas atenciones', icon: Calendar, count: citasCount.Programada, tone: 'emerald' },
+                    { key: 'Completada', label: 'Atenciones realizadas', sub: 'consultas atendidas', icon: Stethoscope, count: citasCount.Completada, tone: 'indigo' },
+                    { key: 'Cancelada', label: 'Canceladas', sub: 'no se llevaron a cabo', icon: AlertTriangle, count: citasCount.Cancelada, tone: 'rose' },
+                  ].map((c) => {
+                    const Icon = c.icon;
+                    const tones = {
+                      emerald: 'from-emerald-500 to-emerald-700 border-emerald-700',
+                      indigo: 'from-indigo-500 to-indigo-700 border-indigo-700',
+                      rose: 'from-rose-500 to-rose-700 border-rose-700',
+                    };
+                    return (
+                      <button
+                        key={c.key}
+                        type="button"
+                        onClick={() => setCitasFilter(c.key)}
+                        className={`flex items-center gap-4 rounded-2xl bg-white border border-slate-100 p-4 text-left hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-16px_rgba(4,120,87,0.35)] transition-all duration-200 ${
+                          citasFilter === c.key ? 'ring-2 ring-emerald-500/50 border-emerald-300' : ''
+                        }`}
+                      >
+                        <span className={`p-3 rounded-xl bg-gradient-to-b text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_16px_-6px_rgba(4,120,87,0.5)] shrink-0 ${tones[c.tone]}`}>
+                          <Icon className="w-5 h-5" />
+                        </span>
+                        <div>
+                          <p className="text-2xl leading-none font-black text-slate-900 tabular-nums">{c.count}</p>
+                          <p className="text-slate-700 text-xs font-bold mt-1.5">{c.label}</p>
+                          <p className="text-slate-400 text-[11px] mt-0.5">{c.sub}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
                 <div className="flex items-center gap-2 flex-wrap">
                   {citaFilterOptions.map((f) => (
                     <button
@@ -1039,6 +1302,155 @@ export default function PortalCliente() {
                 ) : (
                   <DataTable columns={comprasColumns} data={compras} emptyMessage="Aún no tienes compras." />
                 )}
+              </section>
+
+              {/* Mis Órdenes Médicas */}
+              <section id="mis-ordenes" className="scroll-mt-32 space-y-4">
+                <div className="flex items-end justify-between gap-3 flex-wrap">
+                  <div>
+                    <h3 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3">
+                      <span className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700">
+                        <FileText className="w-5 h-5" />
+                      </span>
+                      Mis Órdenes Médicas
+                    </h3>
+                    <p className="text-sm text-slate-400 mt-1 ml-12 font-medium">
+                      Recetas, exámenes auxiliares y referencias de tus mascotas.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 flex-wrap">
+                  {[
+                    { key: 'recetas', label: 'Recetas', icon: Pill, count: ordenesMedicas.recetas.length },
+                    { key: 'examenes', label: 'Exámenes Auxiliares', icon: FlaskConical, count: ordenesMedicas.examenes.length },
+                    { key: 'referencias', label: 'Referencias', icon: Send, count: ordenesMedicas.referencias.length },
+                  ].map((t) => {
+                    const Icon = t.icon;
+                    return (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => setOrdenesTab(t.key)}
+                        className={`inline-flex items-center gap-1.5 text-xs font-bold rounded-full px-3.5 py-1.5 border transition-all duration-200 ${
+                          ordenesTab === t.key
+                            ? 'bg-gradient-to-b from-emerald-600 to-emerald-700 text-white border-emerald-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_6px_-1px_rgba(4,120,87,0.4)]'
+                            : 'bg-white text-slate-500 border-slate-200 hover:border-emerald-300 hover:text-emerald-800'
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        {t.label}
+                        <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${ordenesTab === t.key ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                          {t.count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="space-y-2.5">
+                  {ordenesTab === 'recetas' && (
+                    ordenesMedicas.recetas.length === 0 ? (
+                      <Card className="text-center py-8 bg-white border-slate-100">
+                        <div className="mx-auto mb-3 w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center">
+                          <Pill className="w-6 h-6 text-emerald-600" />
+                        </div>
+                        <p className="text-slate-500">Aún no tienes recetas registradas.</p>
+                      </Card>
+                    ) : (
+                      ordenesMedicas.recetas.map((r) => (
+                        <Card key={r.id} variant="secondary" className="p-4 bg-white border-slate-100">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                              <p className="text-sm font-bold text-slate-900">{r.nombre_medicamento}</p>
+                              <p className="text-xs text-slate-400 mt-0.5">
+                                {r.mascota_nombre && <span className="text-emerald-700 font-semibold">{r.mascota_nombre}</span>}
+                                {r.fecha ? ` · ${formatDate(r.fecha)}` : ''}
+                              </p>
+                            </div>
+                            {r.dosis && <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-lg">{r.dosis}</span>}
+                          </div>
+                          {(r.cantidad || r.indicaciones) && (
+                            <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                              {r.cantidad && <p><span className="font-bold text-slate-600">Cantidad:</span> {r.cantidad}</p>}
+                              {r.indicaciones && <p><span className="font-bold text-slate-600">Indicaciones:</span> {r.indicaciones}</p>}
+                            </div>
+                          )}
+                        </Card>
+                      ))
+                    )
+                  )}
+
+                  {ordenesTab === 'examenes' && (
+                    ordenesMedicas.examenes.length === 0 ? (
+                      <Card className="text-center py-8 bg-white border-slate-100">
+                        <div className="mx-auto mb-3 w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+                          <FlaskConical className="w-6 h-6 text-indigo-600" />
+                        </div>
+                        <p className="text-slate-500">Aún no tienes exámenes auxiliares.</p>
+                      </Card>
+                    ) : (
+                      ordenesMedicas.examenes.map((e) => {
+                        const badge = {
+                          PENDIENTE: { label: 'Pendiente', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+                          REALIZADO: { label: 'Realizado', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+                          ANULADA: { label: 'Anulado', cls: 'bg-rose-50 text-rose-600 border-rose-200' },
+                        }[e.estado] || { label: e.estado, cls: 'bg-slate-50 text-slate-600 border-slate-200' };
+                        return (
+                          <Card key={e.id} variant="secondary" className="p-4 bg-white border-slate-100">
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div>
+                                <p className="text-sm font-bold text-slate-900">{e.examen_nombre || `Examen #${e.examen_auxiliar_id}`}</p>
+                                <p className="text-xs text-slate-400 mt-0.5">
+                                  {e.mascota_nombre && <span className="text-emerald-700 font-semibold">{e.mascota_nombre}</span>}
+                                  {e.fecha ? ` · ${formatDate(e.fecha)}` : ''}
+                                </p>
+                              </div>
+                              <span className={`inline-block px-2 py-0.5 rounded-full text-[0.75rem] font-bold border ${badge.cls}`}>{badge.label}</span>
+                            </div>
+                            {e.resultado && (
+                              <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                                <p><span className="font-bold text-slate-600">Resultado:</span> {e.resultado}</p>
+                              </div>
+                            )}
+                            {e.observaciones && (
+                              <p className="text-xs text-slate-400 mt-1"><span className="font-bold text-slate-500">Obs.:</span> {e.observaciones}</p>
+                            )}
+                          </Card>
+                        );
+                      })
+                    )
+                  )}
+
+                  {ordenesTab === 'referencias' && (
+                    ordenesMedicas.referencias.length === 0 ? (
+                      <Card className="text-center py-8 bg-white border-slate-100">
+                        <div className="mx-auto mb-3 w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center">
+                          <Send className="w-6 h-6 text-teal-600" />
+                        </div>
+                        <p className="text-slate-500">Aún no tienes referencias médicas.</p>
+                      </Card>
+                    ) : (
+                      ordenesMedicas.referencias.map((ref) => (
+                        <Card key={ref.id} variant="secondary" className="p-4 bg-white border-slate-100">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                              <p className="text-sm font-bold text-slate-900">{ref.centro_destino}</p>
+                              <p className="text-xs text-slate-400 mt-0.5">
+                                {ref.mascota_nombre && <span className="text-emerald-700 font-semibold">{ref.mascota_nombre}</span>}
+                                {ref.fecha ? ` · ${formatDate(ref.fecha)}` : ''}
+                              </p>
+                            </div>
+                            {ref.especialidad && (
+                              <span className="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-100 px-2 py-1 rounded-lg">{ref.especialidad}</span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-500 mt-2"><span className="font-bold text-slate-600">Motivo:</span> {ref.motivo}</p>
+                        </Card>
+                      ))
+                    )
+                  )}
+                </div>
               </section>
 
               {/* Mis Mascotas */}
@@ -1157,6 +1569,84 @@ export default function PortalCliente() {
         historial={historial}
         loading={loadingHistorial}
       />
+
+      <Modal
+        isOpen={!!ventaDetalle}
+        onClose={() => setVentaDetalle(null)}
+        title={`Detalle de compra ${ventaDetalle?.codigo_recojo || ''}`}
+        maxWidth="max-w-xl"
+      >
+        {ventaDetalle && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Fecha</p>
+                <p className="font-semibold text-slate-900">{formatDateTime(ventaDetalle.fecha)}</p>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Estado</p>
+                <VentaBadge estado={ventaDetalle.estado} />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Comprobante</p>
+                <p className="font-semibold text-slate-900">{ventaDetalle.comprobante || ventaDetalle.tipo_comprobante}</p>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Método de pago</p>
+                <p className="font-semibold text-slate-900">{ventaDetalle.metodo_pago}</p>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-100 pt-4">
+              <h4 className="text-sm font-bold text-slate-900 mb-3">Productos</h4>
+              <div className="space-y-2">
+                {(ventaDetalle.detalles || []).map((d) => (
+                  <div key={d.id} className="flex justify-between items-center p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div>
+                      <p className="font-semibold text-slate-900 text-sm">{d.producto_nombre || `Producto #${d.producto_id}`}</p>
+                      <p className="text-xs text-slate-400">{d.cantidad} × ${d.precio_unitario.toFixed(2)}</p>
+                    </div>
+                    <span className="font-bold text-slate-900 text-sm">${d.subtotal.toFixed(2)}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex justify-between items-center mt-4 pt-3 border-t border-slate-100">
+                <span className="font-bold text-slate-900">Total</span>
+                <span className="text-xl font-black text-emerald-700">${ventaDetalle.total.toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal
+        isOpen={!!ventaAnulacion}
+        onClose={() => setVentaAnulacion(null)}
+        title="Solicitar Anulación"
+        maxWidth="max-w-md"
+      >
+        {ventaAnulacion && (
+          <div className="space-y-5">
+            <div className="flex items-start space-x-3 p-4 rounded-2xl bg-orange-50 border border-orange-200">
+              <AlertTriangle className="w-5 h-5 text-orange-600 mt-0.5 shrink-0" />
+              <div>
+                <p className="text-slate-900 font-semibold text-sm">
+                  Compra {ventaAnulacion.codigo_recojo} · ${ventaAnulacion.total.toFixed(2)}
+                </p>
+                <p className="text-xs text-slate-500 mt-1">
+                  Tu solicitud quedará en revisión. Si la aprobamos, se cancelará la venta y se devolverá el stock.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end space-x-2">
+              <Button variant="secondary" onClick={() => setVentaAnulacion(null)}>Cerrar</Button>
+              <Button variant="danger" onClick={handleSolicitarAnulacion} isLoading={loadingAnulacion}>
+                Confirmar Solicitud
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
       </div>
     </div>
   );

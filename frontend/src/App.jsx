@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link, useLocation, Navigate } from 'react-router-dom'
 import api from './api/axiosConfig'
 import { useAuthStore } from './store/authStore'
-import { Activity, Calendar, Users, Package, LayoutDashboard, LogOut, ShoppingCart, BarChart2, ClipboardList, Menu, X } from 'lucide-react'
+import { Activity, Calendar, Users, Package, LayoutDashboard, LogOut, ShoppingCart, BarChart2, ClipboardList, Menu, X, FlaskConical } from 'lucide-react'
 import Login from './pages/Login'
 import Clientes from './pages/Clientes'
 import Citas from './pages/Citas'
@@ -12,8 +12,10 @@ import Ventas from './pages/Ventas'
 import Reportes from './pages/Reportes'
 import Auditoria from './pages/Auditoria'
 import Usuarios from './pages/Usuarios'
+import ExamenesAuxiliares from './pages/ExamenesAuxiliares'
 import Landing from './pages/Landing'
 import PortalCliente from './pages/PortalCliente'
+import ResetPassword from './pages/ResetPassword'
 import BlogList from './pages/BlogList'
 import BlogPost from './pages/BlogPost'
 import StoreList from './pages/StoreList'
@@ -71,13 +73,16 @@ function Layout({ children }) {
           <Link to="/historial" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/historial')}`}>
             <Activity className="w-5 h-5 mr-3" /> Historial Clínico
           </Link>
+          <Link to="/examenes-auxiliares" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/examenes-auxiliares')}`}>
+            <FlaskConical className="w-5 h-5 mr-3" /> Exámenes Auxiliares
+          </Link>
           <Link to="/inventario" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/inventario')}`}>
             <Package className="w-5 h-5 mr-3" /> Inventario
           </Link>
           <Link to="/ventas" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/ventas')}`}>
             <ShoppingCart className="w-5 h-5 mr-3" /> Ventas / POS
           </Link>
-          <RoleGate allowedRoles={['Administrador', 'Veterinario']}>
+          <RoleGate allowedRoles={['Administrador', 'Recepcionista']}>
             <Link to="/reportes" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/reportes')}`}>
               <BarChart2 className="w-5 h-5 mr-3" /> Reportes
             </Link>
@@ -142,6 +147,7 @@ function AnimatedRoutes() {
       <ScrollToTop />
       <Routes location={location}>
       <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+      <Route path="/reset-password" element={<PageTransition><ResetPassword /></PageTransition>} />
       <Route path="/" element={<PageTransition><Landing /></PageTransition>} />
       <Route path="/blog" element={<PageTransition><BlogList /></PageTransition>} />
       <Route path="/blog/:slug" element={<PageTransition><BlogPost /></PageTransition>} />
@@ -177,6 +183,13 @@ function AnimatedRoutes() {
           <Layout><PageTransition><Historial /></PageTransition></Layout>
         </ProtectedRoute>
       } />
+      <Route path="/examenes-auxiliares" element={
+        <ProtectedRoute>
+          <RoleGate allowedRoles={['Administrador', 'Veterinario', 'Recepcionista']}>
+            <Layout><PageTransition><ExamenesAuxiliares /></PageTransition></Layout>
+          </RoleGate>
+        </ProtectedRoute>
+      } />
       <Route path="/inventario" element={
         <ProtectedRoute>
           <Layout><PageTransition><Inventario /></PageTransition></Layout>
@@ -189,7 +202,9 @@ function AnimatedRoutes() {
       } />
       <Route path="/reportes" element={
         <ProtectedRoute>
-          <Layout><PageTransition><Reportes /></PageTransition></Layout>
+          <RoleGate allowedRoles={['Administrador', 'Recepcionista']}>
+            <Layout><PageTransition><Reportes /></PageTransition></Layout>
+          </RoleGate>
         </ProtectedRoute>
       } />
       <Route path="/auditoria" element={

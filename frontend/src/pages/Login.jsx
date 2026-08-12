@@ -59,7 +59,12 @@ export default function Login() {
     setForgotMsg('')
     try {
       const res = await api.post('/api/recuperar-password', { email: forgotEmail })
-      setForgotMsg(res.data.detail || 'Si el correo está registrado, recibirás un enlace.')
+      const data = res.data
+      if (data?.reset_url) {
+        window.location.href = data.reset_url
+      } else {
+        setForgotMsg(data.detail || 'Si el correo está registrado, recibirás un enlace.')
+      }
     } catch (err) {
       setForgotMsg('Error al procesar la solicitud.')
     } finally {
@@ -99,14 +104,14 @@ export default function Login() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <Input
-                label="Usuario / ID"
+                label="Usuario o correo electrónico"
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
                 icon={User}
                 labelClassName="text-sm font-medium text-slate-600 normal-case tracking-normal"
-                placeholder="Ingresa tu usuario"
+                placeholder="usuario o tucorreo@ejemplo.com"
               />
               
               <Input
@@ -180,6 +185,9 @@ export default function Login() {
               {forgotMsg}
             </div>
           )}
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Modo demostración: si el correo existe, te redirigiremos automáticamente a la página para cambiar tu contraseña.
+          </p>
           <div className="flex justify-end space-x-3 pt-4">
             <button
               type="button"

@@ -5,10 +5,15 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from main import app, get_db
+import main
 from database import Base
 import models
 from auth import get_password_hash, create_access_token
 from datetime import timedelta
+
+# El rate limiter (5/min por IP) interfiere con la suite completa de tests,
+# que comparte la misma IP de TestClient y hace muchos POST /token.
+main.limiter.enabled = False
 
 # In-memory SQLite for testing
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
@@ -54,9 +59,9 @@ def client(db):
 @pytest.fixture
 def create_test_users(db):
     users = [
-        models.Usuario(username="admin_test", hashed_password=get_password_hash("pass"), rol=models.RolEnum.ADMIN),
-        models.Usuario(username="vet_test", hashed_password=get_password_hash("pass"), rol=models.RolEnum.VETERINARIO),
-        models.Usuario(username="recep_test", hashed_password=get_password_hash("pass"), rol=models.RolEnum.RECEPCIONISTA)
+        models.Usuario(username="admin_test", hashed_password=get_password_hash("pass"), rol=models.RolEnum.ADMIN, email="admin@test.pe"),
+        models.Usuario(username="vet_test", hashed_password=get_password_hash("pass"), rol=models.RolEnum.VETERINARIO, email="vet@test.pe"),
+        models.Usuario(username="recep_test", hashed_password=get_password_hash("pass"), rol=models.RolEnum.RECEPCIONISTA, email="recep@test.pe")
     ]
     db.add_all(users)
     db.commit()

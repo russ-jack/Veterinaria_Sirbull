@@ -58,7 +58,7 @@ export default function Layout({ children }) {
           <NavLink to="/ventas" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/ventas')}`}>
             <ShoppingCart className="w-5 h-5 mr-3" /> Ventas / POS
           </NavLink>
-          <RoleGate allowedRoles={['Administrador', 'Veterinario']}>
+          <RoleGate allowedRoles={['Administrador', 'Recepcionista']}>
             <NavLink to="/reportes" className={`flex items-center p-3 rounded-xl font-bold transition-all ${isActive('/reportes')}`}>
               <BarChart2 className="w-5 h-5 mr-3" /> Reportes
             </NavLink>

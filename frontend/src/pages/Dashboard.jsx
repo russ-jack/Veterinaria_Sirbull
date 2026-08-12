@@ -4,12 +4,20 @@ import api from '../api/axiosConfig'
 import StatCard from '../components/ui/StatCard'
 import DataTable from '../components/ui/DataTable'
 import PageHeader from '../components/ui/PageHeader'
+import Modal from '../components/ui/Modal'
+import Input from '../components/ui/Input'
+import Button from '../components/ui/Button'
+import { useToast } from '../components/ui/ToastProvider'
 
 export default function Dashboard() {
+  const toast = useToast();
   const [stats, setStats] = useState({ citas_hoy: 0, vacunas_pendientes: 0, alertas_stock: 0 })
   const [citas, setCitas] = useState([])
   const [recordatorios, setRecordatorios] = useState([])
   const [loading, setLoading] = useState(true)
+  const [showPagoConfig, setShowPagoConfig] = useState(false)
+  const [pagoCfg, setPagoCfg] = useState(null)
+  const [savingPagoCfg, setSavingPagoCfg] = useState(false)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -30,6 +38,32 @@ export default function Dashboard() {
     }
     fetchData()
   }, [])
+
+  const openPagoConfig = async () => {
+    try {
+      const res = await api.get('/api/configuracion/pago')
+      setPagoCfg(res.data)
+      setShowPagoConfig(true)
+    } catch (err) {
+      toast.error('No se pudo cargar configuración de pago')
+    }
+  }
+
+  const savePagoConfig = async () => {
+    try {
+      setSavingPagoCfg(true)
+      // Normalize metodos as array
+      const payload = { ...pagoCfg }
+      if (typeof payload.metodos === 'string') payload.metodos = payload.metodos.split(',').map(s => s.trim()).filter(Boolean)
+      await api.put('/api/configuracion/pago', payload)
+      toast.success('Configuración de pago guardada')
+      setShowPagoConfig(false)
+    } catch (err) {
+      toast.error(err.response?.data?.detail || 'Error guardando configuración')
+    } finally {
+      setSavingPagoCfg(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -75,6 +109,10 @@ export default function Dashboard() {
         description="Resumen de operaciones del día (Conectado al Backend)"
       />
 
+      <div className="mb-4">
+        <Button variant="secondary" onClick={openPagoConfig}>Configurar pagos</Button>
+      </div>
+
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <StatCard title="Citas de Hoy" value={stats.citas_hoy} trend={5} />
@@ -109,6 +147,32 @@ export default function Dashboard() {
           />
         </div>
       </div>
+      <Modal isOpen={showPagoConfig} onClose={() => setShowPagoConfig(false)} title="Configuración de Pagos" maxWidth="max-w-2xl">
+        {pagoCfg ? (
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <label className="flex items-center space-x-2"><input type="checkbox" checked={pagoCfg.pago_requerido} onChange={(e) => setPagoCfg({...pagoCfg, pago_requerido: e.target.checked})} /> <span>Pago requerido para citar</span></label>
+              <Input label="Costo por defecto (costo_cita)" type="number" value={pagoCfg.costo_cita} onChange={(e) => setPagoCfg({...pagoCfg, costo_cita: Number(e.target.value)})} />
+            </div>
+            <div>
+              <label className="block text-sm font-bold mb-1">Métodos (coma-separados)</label>
+              <input className="w-full px-3 py-2 border rounded" value={Array.isArray(pagoCfg.metodos) ? pagoCfg.metodos.join(',') : (pagoCfg.metodos || '')} onChange={(e) => setPagoCfg({...pagoCfg, metodos: e.target.value})} />
+            </div>
+            <div>
+              <label className="block text-sm font-bold mb-1">Precios por tipo (JSON)</label>
+              <textarea className="w-full px-3 py-2 border rounded h-36 font-mono text-sm" value={JSON.stringify(pagoCfg.tipos || {}, null, 2)} onChange={(e) => {
+                try { setPagoCfg({...pagoCfg, tipos: JSON.parse(e.target.value)}); } catch (err) { /* ignore parse until save */ }
+              }} />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="ghost" onClick={() => setShowPagoConfig(false)}>Cerrar</Button>
+              <Button variant="primary" onClick={savePagoConfig} disabled={savingPagoCfg}>{savingPagoCfg ? 'Guardando...' : 'Guardar'}</Button>
+            </div>
+          </div>
+        ) : (
+          <div>Cargando...</div>
+        )}
+      </Modal>
     </div>
   )
 }

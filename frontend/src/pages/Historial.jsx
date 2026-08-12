@@ -339,7 +339,7 @@ export default function Historial() {
               <option value="" disabled>Selecciona un producto...</option>
               {productosConStock.map(p => (
                 <option key={p.id} value={p.id}>
-                  {p.nombre}{p.codigo ? ` (${p.codigo})` : ''} - Stock: {p.stock}
+                  {p.nombre}{p.sku ? ` (${p.sku})` : ''} - Stock: {p.stock}
                 </option>
               ))}
             </select>

@@ -11,6 +11,7 @@ services:
     environment:
       - DB_URL=postgresql://sirbull_user:sirbull_pass@db:5432/sirbull_db
       - SECRET_KEY=${SECRET_KEY:-fallback-dev-sirbull-2026}
+      - APP_ENV=prod
     depends_on:
       db:
         condition: service_healthy

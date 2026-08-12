@@ -1,0 +1,208 @@
+Table Usuario {
+  id INTEGER [primary key, not null]
+  username VARCHAR [unique]
+  hashed_password VARCHAR
+  rol enum(ADMIN, VETERINARIO, RECEPCIONISTA, CLIENTE) [default: 'Recepcionista']
+  is_active BOOLEAN [default: true]
+  email VARCHAR
+}
+
+Table Cliente {
+  id INTEGER [primary key, not null]
+  dni VARCHAR [unique]
+  nombre VARCHAR
+  telefono VARCHAR [unique]
+  email VARCHAR
+  usuario_id INTEGER
+  foto_url VARCHAR
+}
+
+Table Mascota {
+  id INTEGER [primary key, not null]
+  nombre VARCHAR
+  especie VARCHAR
+  raza VARCHAR
+  fecha_nacimiento DATE
+  foto_url VARCHAR
+  activo BOOLEAN [default: true]
+  cliente_id INTEGER
+}
+
+Table Cita {
+  id INTEGER [primary key, not null]
+  fecha_hora DATETIME
+  motivo VARCHAR
+  estado enum(PROGRAMADA, COMPLETADA, CANCELADA) [default: 'Programada']
+  motivo_cancelacion VARCHAR
+  mascota_id INTEGER
+  veterinario_id INTEGER
+}
+
+Table Consulta {
+  id INTEGER [primary key, not null]
+  fecha DATETIME
+  diagnostico VARCHAR
+  tratamiento VARCHAR
+  peso FLOAT
+  veterinario_id INTEGER
+  mascota_id INTEGER
+  cita_id INTEGER
+}
+
+Table Vacuna {
+  id INTEGER [primary key, not null]
+  tipo VARCHAR
+  fecha_aplicacion DATE
+  proxima_dosis DATE
+  producto_id INTEGER
+  intervalo_dias INTEGER
+  mascota_id INTEGER
+  veterinario_id INTEGER
+}
+
+Table Proveedor {
+  id INTEGER [primary key, not null]
+  ruc VARCHAR [unique]
+  nombre VARCHAR
+  telefono VARCHAR
+  direccion VARCHAR
+  email VARCHAR
+}
+
+Table Categoria {
+  id INTEGER [primary key, not null]
+  nombre VARCHAR [unique]
+}
+
+Table Familia {
+  id INTEGER [primary key, not null]
+  nombre VARCHAR [unique]
+}
+
+Table Marca {
+  id INTEGER [primary key, not null]
+  nombre VARCHAR [unique]
+}
+
+Table Producto {
+  id INTEGER [primary key, not null]
+  sku VARCHAR [unique]
+  codigo_barra VARCHAR
+  imagen TEXT
+  nombre VARCHAR
+  descripcion VARCHAR
+  precio FLOAT
+  stock INTEGER [default: 0]
+  stock_minimo INTEGER [default: 5]
+  fecha_vencimiento DATE
+  estado_almacen enum(DISPONIBLE, NO_DISPONIBLE, DANIADO, VENCIDO) [default: 'Disponible']
+  proveedor_id INTEGER
+  categoria_id INTEGER
+  familia_id INTEGER
+  marca_id INTEGER
+}
+
+Table MovimientoStock {
+  id INTEGER [primary key, not null]
+  producto_id INTEGER
+  fecha DATETIME
+  tipo_movimiento VARCHAR
+  cantidad INTEGER [default: 0]
+  estado_anterior VARCHAR
+  estado_nuevo VARCHAR
+  observacion VARCHAR
+  referencia VARCHAR
+  usuario_id INTEGER
+}
+
+Table Ingreso {
+  id INTEGER [primary key, not null]
+  fecha DATETIME
+  proveedor_id INTEGER
+  tipo_pago VARCHAR
+  numero_factura VARCHAR
+  total FLOAT [default: 0.0]
+  usuario_id INTEGER
+}
+
+Table IngresoDetalle {
+  id INTEGER [primary key, not null]
+  ingreso_id INTEGER
+  producto_id INTEGER
+  cantidad INTEGER
+  precio_unitario FLOAT
+  subtotal FLOAT
+}
+
+Table Venta {
+  id INTEGER [primary key, not null]
+  fecha DATETIME
+  cliente_id INTEGER
+  usuario_id INTEGER
+  total FLOAT [default: 0.0]
+  metodo_pago VARCHAR
+  tipo_comprobante VARCHAR [default: 'Boleta']
+  documento_fiscal VARCHAR
+  codigo_recojo VARCHAR
+  estado enum(PENDIENTE, CONFIRMADA, ENTREGADA, CANCELADA) [default: 'Pendiente']
+}
+
+Table DetalleVenta {
+  id INTEGER [primary key, not null]
+  venta_id INTEGER
+  producto_id INTEGER
+  cantidad INTEGER
+  precio_unitario FLOAT
+  subtotal FLOAT
+}
+
+Table Auditoria {
+  id INTEGER [primary key, not null]
+  usuario_id INTEGER
+  accion VARCHAR
+  endpoint VARCHAR
+  resource_id VARCHAR
+  timestamp DATETIME
+  detalle VARCHAR
+}
+
+Table Configuracion {
+  clave VARCHAR [primary key, not null]
+  valor VARCHAR
+}
+
+Table PasswordResetToken {
+  id INTEGER [primary key, not null]
+  usuario_id INTEGER
+  token_hash VARCHAR [unique]
+  expires_at DATETIME
+  used BOOLEAN [default: false]
+  created_at DATETIME
+}
+
+Ref: Cliente.usuario_id > Usuario.id
+Ref: Mascota.cliente_id > Cliente.id
+Ref: Cita.mascota_id > Mascota.id
+Ref: Cita.veterinario_id > Usuario.id
+Ref: Consulta.veterinario_id > Usuario.id
+Ref: Consulta.mascota_id > Mascota.id
+Ref: Consulta.cita_id > Cita.id
+Ref: Vacuna.producto_id > Producto.id
+Ref: Vacuna.mascota_id > Mascota.id
+Ref: Vacuna.veterinario_id > Usuario.id
+Ref: Producto.proveedor_id > Proveedor.id
+Ref: Producto.categoria_id > Categoria.id
+Ref: Producto.familia_id > Familia.id
+Ref: Producto.marca_id > Marca.id
+Ref: MovimientoStock.producto_id > Producto.id
+Ref: MovimientoStock.usuario_id > Usuario.id
+Ref: Ingreso.proveedor_id > Proveedor.id
+Ref: Ingreso.usuario_id > Usuario.id
+Ref: IngresoDetalle.ingreso_id > Ingreso.id
+Ref: IngresoDetalle.producto_id > Producto.id
+Ref: Venta.cliente_id > Cliente.id
+Ref: Venta.usuario_id > Usuario.id
+Ref: DetalleVenta.venta_id > Venta.id
+Ref: DetalleVenta.producto_id > Producto.id
+Ref: Auditoria.usuario_id > Usuario.id
+Ref: PasswordResetToken.usuario_id > Usuario.id

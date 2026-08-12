@@ -10,8 +10,8 @@ def setup_vacuna_data(db):
     mascota = models.Mascota(nombre="Rocky", especie="Perro", cliente_id=cliente.id)
     db.add(mascota)
     db.commit()
-    producto = models.Producto(codigo="VAC-A", nombre="Vacuna Antirrabica", precio=15.0, stock=10)
-    producto_sin_stock = models.Producto(codigo="VAC-B", nombre="Vacuna Sin Stock", precio=15.0, stock=0)
+    producto = models.Producto(sku="VAC-A", nombre="Vacuna Antirrabica", precio=15.0, stock=10)
+    producto_sin_stock = models.Producto(sku="VAC-B", nombre="Vacuna Sin Stock", precio=15.0, stock=0)
     db.add_all([producto, producto_sin_stock])
     db.commit()
     return {

@@ -25,7 +25,7 @@ def test_crud_producto(client, auth_headers):
     headers = auth_headers("Administrador")
     
     # Create
-    payload = {"codigo": "VAC-001", "nombre": "Vacuna Antirrábica", "precio": 15.0, "stock": 50, "stock_minimo": 10}
+    payload = {"sku": "VAC-001", "nombre": "Vacuna Antirrábica", "precio": 15.0, "stock": 50, "stock_minimo": 10}
     resp = client.post("/api/productos", headers=headers, json=payload)
     assert resp.status_code == 200
     prod_id = resp.json()["id"]
